@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  id="Defs_TravelAgency"
+                  targetNamespace="http://rggu.ru/bpmn/travel-agency">
+
+  <bpmn:collaboration id="Collab_TravelAgency">
+    <bpmn:participant id="Part_Client" name="Клиент (Турист)" processRef="Proc_Client"/>
+    <bpmn:participant id="Part_Agency" name="Туристическое агентство" processRef="Proc_Agency"/>
+    <bpmn:messageFlow id="MF_TourReq" name="Заявка на подбор тура" sourceRef="Part_Client" targetRef="Evt_ClientReq"/>
+    <bpmn:messageFlow id="MF_Contract" name="Договор и счёт на оплату" sourceRef="Task_RegBooking" targetRef="Part_Client"/>
+    <bpmn:messageFlow id="MF_Payment" name="Оплата тура" sourceRef="Part_Client" targetRef="Evt_PayRecv"/>
+    <bpmn:messageFlow id="MF_Receipt" name="Чек об оплате" sourceRef="Task_FixPayment" targetRef="Part_Client"/>
+    <bpmn:messageFlow id="MF_Voucher" name="Ваучер, билеты, полис" sourceRef="Task_IssuePack" targetRef="Part_Client"/>
+  </bpmn:collaboration>
+
+  <bpmn:process id="Proc_Client" isExecutable="false"/>
+
+  <bpmn:process id="Proc_Agency" isExecutable="true">
+    <bpmn:laneSet id="LaneSet_Agency">
+      <bpmn:lane id="Lane_Director" name="Директор">
+        <bpmn:flowNodeRef>Evt_ShiftStart</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ApprovePromos</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AnalyzeRev</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ApproveReport</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Evt_ShiftEnd</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Manager" name="Менеджер по бронированию">
+        <bpmn:flowNodeRef>Evt_ClientReq</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_RecvPlan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AskClient</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_CheckQuota</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gw_QuotaAvail</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_PickAlt</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_RegBooking</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Evt_PayRecv</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_FixPayment</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Evt_EndOfShiftTimer</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ShiftReport</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Visa" name="Специалист по визам">
+        <bpmn:flowNodeRef>Task_CheckDocs</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gw_NeedVisa</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_PrepVisa</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gw_ReadyToIssue</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_IssuePack</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Evt_PackIssued</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+
+    <bpmn:dataObject id="DO_SalesPlan" name="План продаж и акции"/>
+    <bpmn:dataObjectReference id="DOR_SalesPlan" name="План продаж и акции" dataObjectRef="DO_SalesPlan"/>
+    <bpmn:dataObject id="DO_Report" name="Сводный отчёт"/>
+    <bpmn:dataObjectReference id="DOR_Report" name="Сводный отчёт" dataObjectRef="DO_Report"/>
+
+    <!-- Director -->
+    <bpmn:startEvent id="Evt_ShiftStart" name="Начало смены">
+      <bpmn:outgoing>SF_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Task_ApprovePromos" name="Утверждение акций, комиссий и квот туров">
+      <bpmn:incoming>SF_1</bpmn:incoming>
+      <bpmn:outgoing>SF_2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_AnalyzeRev" name="Анализ выручки, маржи и загрузки менеджеров">
+      <bpmn:incoming>SF_16</bpmn:incoming>
+      <bpmn:outgoing>SF_17</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_ApproveReport" name="Утверждение отчёта и корректировка квот туров">
+      <bpmn:incoming>SF_17</bpmn:incoming>
+      <bpmn:outgoing>SF_18</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="Evt_ShiftEnd" name="Смена закрыта">
+      <bpmn:incoming>SF_18</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <!-- Manager -->
+    <bpmn:startEvent id="Evt_ClientReq" name="Запрос клиента">
+      <bpmn:outgoing>SF_4</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_ClientReq"/>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Task_RecvPlan" name="Получение плана продаж и актуальных акций">
+      <bpmn:incoming>SF_2</bpmn:incoming>
+      <bpmn:outgoing>SF_3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_AskClient" name="Опрос туриста и подбор параметров тура">
+      <bpmn:incoming>SF_3</bpmn:incoming>
+      <bpmn:incoming>SF_4</bpmn:incoming>
+      <bpmn:outgoing>SF_5</bpmn:outgoing>
+      <bpmn:outgoing>SF_14a</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_CheckQuota" name="Проверка квот мест у туроператора в ИС">
+      <bpmn:incoming>SF_5</bpmn:incoming>
+      <bpmn:incoming>SF_AltLoop</bpmn:incoming>
+      <bpmn:outgoing>SF_6</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gw_QuotaAvail" name="Места доступны?">
+      <bpmn:incoming>SF_6</bpmn:incoming>
+      <bpmn:outgoing>SF_QuotaYes</bpmn:outgoing>
+      <bpmn:outgoing>SF_QuotaNo</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_PickAlt" name="Подбор альтернативных дат или отелей">
+      <bpmn:incoming>SF_QuotaNo</bpmn:incoming>
+      <bpmn:outgoing>SF_AltLoop</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_RegBooking" name="Регистрация клиента и оформление бронирования">
+      <bpmn:incoming>SF_QuotaYes</bpmn:incoming>
+      <bpmn:outgoing>SF_ToPay</bpmn:outgoing>
+      <bpmn:outgoing>SF_ToDocs</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:intermediateCatchEvent id="Evt_PayRecv" name="Поступление оплаты">
+      <bpmn:incoming>SF_ToPay</bpmn:incoming>
+      <bpmn:outgoing>SF_7</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_PayRecv"/>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:serviceTask id="Task_FixPayment" name="Фиксация оплаты в ИС и печать кассового чека">
+      <bpmn:incoming>SF_7</bpmn:incoming>
+      <bpmn:outgoing>SF_Paid</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:intermediateCatchEvent id="Evt_EndOfShiftTimer" name="Конец смены">
+      <bpmn:incoming>SF_14a</bpmn:incoming>
+      <bpmn:outgoing>SF_15</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TED_Shift"/>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:serviceTask id="Task_ShiftReport" name="Формирование сменного отчёта по продажам туров">
+      <bpmn:incoming>SF_15</bpmn:incoming>
+      <bpmn:outgoing>SF_16</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <!-- Visa Specialist -->
+    <bpmn:serviceTask id="Task_CheckDocs" name="Проверка паспорта и визовых требований в ИС">
+      <bpmn:incoming>SF_ToDocs</bpmn:incoming>
+      <bpmn:outgoing>SF_8</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gw_NeedVisa" name="Требуется виза?">
+      <bpmn:incoming>SF_8</bpmn:incoming>
+      <bpmn:outgoing>SF_VisaYes</bpmn:outgoing>
+      <bpmn:outgoing>SF_VisaNo</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_PrepVisa" name="Подготовка визовой анкеты и медстраховки">
+      <bpmn:incoming>SF_VisaYes</bpmn:incoming>
+      <bpmn:outgoing>SF_VisaReady</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gw_ReadyToIssue" name="Оплата и виза готовы?">
+      <bpmn:incoming>SF_Paid</bpmn:incoming>
+      <bpmn:incoming>SF_VisaReady</bpmn:incoming>
+      <bpmn:incoming>SF_VisaNo</bpmn:incoming>
+      <bpmn:outgoing>SF_Issue</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_IssuePack" name="Формирование ваучера, билетов и выдача пакета">
+      <bpmn:incoming>SF_Issue</bpmn:incoming>
+      <bpmn:outgoing>SF_Done</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="Evt_PackIssued" name="Турпакет выдан">
+      <bpmn:incoming>SF_Done</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <!-- Sequence Flows -->
+    <bpmn:sequenceFlow id="SF_1" sourceRef="Evt_ShiftStart" targetRef="Task_ApprovePromos"/>
+    <bpmn:sequenceFlow id="SF_2" sourceRef="Task_ApprovePromos" targetRef="Task_RecvPlan"/>
+    <bpmn:sequenceFlow id="SF_3" sourceRef="Task_RecvPlan" targetRef="Task_AskClient"/>
+    <bpmn:sequenceFlow id="SF_4" sourceRef="Evt_ClientReq" targetRef="Task_AskClient"/>
+    <bpmn:sequenceFlow id="SF_5" sourceRef="Task_AskClient" targetRef="Task_CheckQuota"/>
+    <bpmn:sequenceFlow id="SF_6" sourceRef="Task_CheckQuota" targetRef="Gw_QuotaAvail"/>
+    <bpmn:sequenceFlow id="SF_QuotaYes" name="Да" sourceRef="Gw_QuotaAvail" targetRef="Task_RegBooking"/>
+    <bpmn:sequenceFlow id="SF_QuotaNo" name="Нет" sourceRef="Gw_QuotaAvail" targetRef="Task_PickAlt"/>
+    <bpmn:sequenceFlow id="SF_AltLoop" sourceRef="Task_PickAlt" targetRef="Task_CheckQuota"/>
+    <bpmn:sequenceFlow id="SF_ToPay" sourceRef="Task_RegBooking" targetRef="Evt_PayRecv"/>
+    <bpmn:sequenceFlow id="SF_ToDocs" sourceRef="Task_RegBooking" targetRef="Task_CheckDocs"/>
+    <bpmn:sequenceFlow id="SF_7" sourceRef="Evt_PayRecv" targetRef="Task_FixPayment"/>
+    <bpmn:sequenceFlow id="SF_Paid" name="Оплачено" sourceRef="Task_FixPayment" targetRef="Gw_ReadyToIssue"/>
+    <bpmn:sequenceFlow id="SF_8" sourceRef="Task_CheckDocs" targetRef="Gw_NeedVisa"/>
+    <bpmn:sequenceFlow id="SF_VisaYes" name="Да" sourceRef="Gw_NeedVisa" targetRef="Task_PrepVisa"/>
+    <bpmn:sequenceFlow id="SF_VisaNo" name="Нет (без визы)" sourceRef="Gw_NeedVisa" targetRef="Gw_ReadyToIssue"/>
+    <bpmn:sequenceFlow id="SF_VisaReady" sourceRef="Task_PrepVisa" targetRef="Gw_ReadyToIssue"/>
+    <bpmn:sequenceFlow id="SF_Issue" sourceRef="Gw_ReadyToIssue" targetRef="Task_IssuePack"/>
+    <bpmn:sequenceFlow id="SF_Done" sourceRef="Task_IssuePack" targetRef="Evt_PackIssued"/>
+    <bpmn:sequenceFlow id="SF_14a" sourceRef="Task_AskClient" targetRef="Evt_EndOfShiftTimer"/>
+    <bpmn:sequenceFlow id="SF_15" sourceRef="Evt_EndOfShiftTimer" targetRef="Task_ShiftReport"/>
+    <bpmn:sequenceFlow id="SF_16" name="Сменный отчёт" sourceRef="Task_ShiftReport" targetRef="Task_AnalyzeRev"/>
+    <bpmn:sequenceFlow id="SF_17" sourceRef="Task_AnalyzeRev" targetRef="Task_ApproveReport"/>
+    <bpmn:sequenceFlow id="SF_18" sourceRef="Task_ApproveReport" targetRef="Evt_ShiftEnd"/>
+  </bpmn:process>
+
+  <bpmndi:BPMNDiagram id="Diag_TravelAgency">
+    <bpmndi:BPMNPlane id="Plane_TravelAgency" bpmnElement="Collab_TravelAgency">
+      <bpmndi:BPMNShape id="Shape_Part_Client" bpmnElement="Part_Client" isHorizontal="true">
+        <dc:Bounds x="20" y="20" width="2460" height="60"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Part_Agency" bpmnElement="Part_Agency" isHorizontal="true">
+        <dc:Bounds x="20" y="110" width="2460" height="690"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Dir" bpmnElement="Lane_Director" isHorizontal="true">
+        <dc:Bounds x="50" y="110" width="2430" height="170"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Mgr" bpmnElement="Lane_Manager" isHorizontal="true">
+        <dc:Bounds x="50" y="280" width="2430" height="270"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Visa" bpmnElement="Lane_Visa" isHorizontal="true">
+        <dc:Bounds x="50" y="550" width="2430" height="250"/>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="S_Evt_ShiftStart" bpmnElement="Evt_ShiftStart"><dc:Bounds x="180" y="175" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_ApprovePromos" bpmnElement="Task_ApprovePromos"><dc:Bounds x="340" y="155" width="210" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Evt_ClientReq" bpmnElement="Evt_ClientReq"><dc:Bounds x="150" y="345" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_AskClient" bpmnElement="Task_AskClient"><dc:Bounds x="240" y="325" width="190" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_RecvPlan" bpmnElement="Task_RecvPlan"><dc:Bounds x="340" y="445" width="200" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_CheckQuota" bpmnElement="Task_CheckQuota"><dc:Bounds x="500" y="325" width="190" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Gw_QuotaAvail" bpmnElement="Gw_QuotaAvail" isMarkerVisible="true"><dc:Bounds x="750" y="337" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_PickAlt" bpmnElement="Task_PickAlt"><dc:Bounds x="680" y="445" width="190" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_RegBooking" bpmnElement="Task_RegBooking"><dc:Bounds x="880" y="325" width="210" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_CheckDocs" bpmnElement="Task_CheckDocs"><dc:Bounds x="880" y="635" width="210" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Evt_PayRecv" bpmnElement="Evt_PayRecv"><dc:Bounds x="1160" y="345" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_FixPayment" bpmnElement="Task_FixPayment"><dc:Bounds x="1250" y="325" width="200" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Evt_EndOfShiftTimer" bpmnElement="Evt_EndOfShiftTimer"><dc:Bounds x="1150" y="460" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_ShiftReport" bpmnElement="Task_ShiftReport"><dc:Bounds x="1250" y="442" width="210" height="72"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_AnalyzeRev" bpmnElement="Task_AnalyzeRev"><dc:Bounds x="1350" y="155" width="210" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_ApproveReport" bpmnElement="Task_ApproveReport"><dc:Bounds x="1630" y="155" width="210" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Evt_ShiftEnd" bpmnElement="Evt_ShiftEnd"><dc:Bounds x="1920" y="175" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Gw_NeedVisa" bpmnElement="Gw_NeedVisa" isMarkerVisible="true"><dc:Bounds x="1160" y="647" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_PrepVisa" bpmnElement="Task_PrepVisa"><dc:Bounds x="1280" y="575" width="200" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Gw_ReadyToIssue" bpmnElement="Gw_ReadyToIssue" isMarkerVisible="true"><dc:Bounds x="1550" y="647" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_IssuePack" bpmnElement="Task_IssuePack"><dc:Bounds x="1690" y="635" width="220" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Evt_PackIssued" bpmnElement="Evt_PackIssued"><dc:Bounds x="1980" y="655" width="36" height="36"/></bpmndi:BPMNShape>
+
+      <bpmndi:BPMNEdge id="E_SF_1" bpmnElement="SF_1"><di:waypoint x="216" y="193"/><di:waypoint x="340" y="193"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_2" bpmnElement="SF_2"><di:waypoint x="445" y="230"/><di:waypoint x="445" y="445"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_3" bpmnElement="SF_3"><di:waypoint x="340" y="480"/><di:waypoint x="305" y="480"/><di:waypoint x="305" y="400"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_4" bpmnElement="SF_4"><di:waypoint x="186" y="363"/><di:waypoint x="240" y="363"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_5" bpmnElement="SF_5"><di:waypoint x="430" y="363"/><di:waypoint x="500" y="363"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_6" bpmnElement="SF_6"><di:waypoint x="690" y="363"/><di:waypoint x="750" y="363"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_QuotaYes" bpmnElement="SF_QuotaYes"><di:waypoint x="800" y="363"/><di:waypoint x="880" y="363"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_QuotaNo" bpmnElement="SF_QuotaNo"><di:waypoint x="775" y="387"/><di:waypoint x="775" y="445"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_AltLoop" bpmnElement="SF_AltLoop"><di:waypoint x="680" y="480"/><di:waypoint x="640" y="480"/><di:waypoint x="640" y="400"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_ToPay" bpmnElement="SF_ToPay"><di:waypoint x="1090" y="363"/><di:waypoint x="1160" y="363"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_ToDocs" bpmnElement="SF_ToDocs"><di:waypoint x="985" y="400"/><di:waypoint x="985" y="635"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_7" bpmnElement="SF_7"><di:waypoint x="1196" y="363"/><di:waypoint x="1250" y="363"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_Paid" bpmnElement="SF_Paid"><di:waypoint x="1450" y="363"/><di:waypoint x="1575" y="363"/><di:waypoint x="1575" y="647"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_8" bpmnElement="SF_8"><di:waypoint x="1090" y="672"/><di:waypoint x="1160" y="672"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_VisaYes" bpmnElement="SF_VisaYes"><di:waypoint x="1185" y="647"/><di:waypoint x="1185" y="610"/><di:waypoint x="1280" y="610"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_VisaNo" bpmnElement="SF_VisaNo"><di:waypoint x="1210" y="672"/><di:waypoint x="1550" y="672"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_VisaReady" bpmnElement="SF_VisaReady"><di:waypoint x="1480" y="610"/><di:waypoint x="1575" y="610"/><di:waypoint x="1575" y="647"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_Issue" bpmnElement="SF_Issue"><di:waypoint x="1600" y="672"/><di:waypoint x="1690" y="672"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_Done" bpmnElement="SF_Done"><di:waypoint x="1910" y="672"/><di:waypoint x="1980" y="672"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_14a" bpmnElement="SF_14a"><di:waypoint x="430" y="385"/><di:waypoint x="460" y="385"/><di:waypoint x="460" y="530"/><di:waypoint x="1168" y="530"/><di:waypoint x="1168" y="496"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_15" bpmnElement="SF_15"><di:waypoint x="1186" y="478"/><di:waypoint x="1250" y="478"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_16" bpmnElement="SF_16"><di:waypoint x="1310" y="442"/><di:waypoint x="1310" y="193"/><di:waypoint x="1350" y="193"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_17" bpmnElement="SF_17"><di:waypoint x="1560" y="193"/><di:waypoint x="1630" y="193"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_18" bpmnElement="SF_18"><di:waypoint x="1840" y="193"/><di:waypoint x="1920" y="193"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

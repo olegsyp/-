@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="920" viewBox="0 0 1520 920" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="open_arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#1f2937" stroke-width="1.6"/>
+    </marker>
+  </defs>
+  <rect width="1520" height="920" fill="#ffffff"/>
+
+  <!-- System Boundary -->
+  <rect x="210" y="30" width="1100" height="860" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.4"/>
+  <text x="760" y="62" text-anchor="middle" font-size="19" font-weight="700" fill="#115e59">System: ИС «Проектирование информационной системы ветеринарной клиники»</text>
+
+  <!-- Actor 1: Директор / Главврач (Left Top) -->
+  <circle cx="105" cy="151" r="16" fill="#ccfbf1" stroke="#115e59" stroke-width="2.2"/>
+  <line x1="105" y1="167" x2="105" y2="205" stroke="#115e59" stroke-width="2.2"/>
+  <line x1="83" y1="181" x2="127" y2="181" stroke="#115e59" stroke-width="2.2"/>
+  <line x1="105" y1="205" x2="87" y2="235" stroke="#115e59" stroke-width="2.2"/>
+  <line x1="105" y1="205" x2="123" y2="235" stroke="#115e59" stroke-width="2.2"/>
+  <text x="105" y="257" text-anchor="middle" font-size="15" font-weight="700" fill="#111827">Главный врач</text>
+  <text x="105" y="274" text-anchor="middle" font-size="13" fill="#374151">(Директор)</text>
+
+  <!-- Actor 2: Администратор (Left Bottom) -->
+  <circle cx="105" cy="606" r="16" fill="#ccfbf1" stroke="#115e59" stroke-width="2.2"/>
+  <line x1="105" y1="622" x2="105" y2="660" stroke="#115e59" stroke-width="2.2"/>
+  <line x1="83" y1="636" x2="127" y2="636" stroke="#115e59" stroke-width="2.2"/>
+  <line x1="105" y1="660" x2="87" y2="690" stroke="#115e59" stroke-width="2.2"/>
+  <line x1="105" y1="660" x2="123" y2="690" stroke="#115e59" stroke-width="2.2"/>
+  <text x="105" y="712" text-anchor="middle" font-size="15" font-weight="700" fill="#111827">Администратор</text>
+  <text x="105" y="731" text-anchor="middle" font-size="13" fill="#374151">регистратуры</text>
+
+  <!-- Actor 3: Владелец животного (Right Top) -->
+  <circle cx="1415" cy="166" r="16" fill="#ccfbf1" stroke="#115e59" stroke-width="2.2"/>
+  <line x1="1415" y1="182" x2="1415" y2="220" stroke="#115e59" stroke-width="2.2"/>
+  <line x1="1393" y1="196" x2="1437" y2="196" stroke="#115e59" stroke-width="2.2"/>
+  <line x1="1415" y1="220" x2="1397" y2="250" stroke="#115e59" stroke-width="2.2"/>
+  <line x1="1415" y1="220" x2="1433" y2="250" stroke="#115e59" stroke-width="2.2"/>
+  <text x="1415" y="272" text-anchor="middle" font-size="15" font-weight="700" fill="#111827">Владелец</text>
+  <text x="1415" y="291" text-anchor="middle" font-size="13" fill="#374151">животного (Клиент)</text>
+
+  <!-- Actor 4: Ветеринарный врач (Right Bottom) -->
+  <circle cx="1415" cy="621" r="16" fill="#ccfbf1" stroke="#115e59" stroke-width="2.2"/>
+  <line x1="1415" y1="637" x2="1415" y2="675" stroke="#115e59" stroke-width="2.2"/>
+  <line x1="1393" y1="651" x2="1437" y2="651" stroke="#115e59" stroke-width="2.2"/>
+  <line x1="1415" y1="675" x2="1397" y2="705" stroke="#115e59" stroke-width="2.2"/>
+  <line x1="1415" y1="675" x2="1433" y2="705" stroke="#115e59" stroke-width="2.2"/>
+  <text x="1415" y="727" text-anchor="middle" font-size="15" font-weight="700" fill="#111827">Ветеринарный</text>
+  <text x="1415" y="746" text-anchor="middle" font-size="13" fill="#374151">врач (специалист)</text>
+
+  <!-- Use Cases: Главврач (Left Top) -->
+  <ellipse cx="395" cy="125" rx="145" ry="36" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+  <text x="395" y="121" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">Управление прейскурантом</text>
+  <text x="395" y="140" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">услуг и тарифами</text>
+
+  <ellipse cx="395" cy="220" rx="145" ry="36" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+  <text x="395" y="216" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">Контроль сменной и</text>
+  <text x="395" y="235" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">финансовой отчётности</text>
+
+  <ellipse cx="395" cy="315" rx="145" ry="36" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+  <text x="395" y="311" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">Формирование отчёта</text>
+  <text x="395" y="330" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">по расходу вакцин для надзора</text>
+
+  <!-- Use Cases: Администратор (Left Bottom) -->
+  <ellipse cx="395" cy="480" rx="150" ry="36" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+  <text x="395" y="476" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">Регистрация владельца и</text>
+  <text x="395" y="495" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">оформление ЭМК питомца</text>
+
+  <ellipse cx="395" cy="585" rx="150" ry="36" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+  <text x="395" y="581" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">Запись питомца на приём</text>
+  <text x="395" y="600" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">к профильному ветврачу</text>
+
+  <ellipse cx="780" cy="585" rx="130" ry="34" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+  <text x="780" y="581" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">Перенос или отмена</text>
+  <text x="780" y="600" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">записи на приём</text>
+
+  <ellipse cx="395" cy="695" rx="150" ry="36" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+  <text x="395" y="691" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">Оформление счёта и</text>
+  <text x="395" y="710" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">приём оплаты услуг клиники</text>
+
+  <ellipse cx="395" cy="800" rx="150" ry="36" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+  <text x="395" y="796" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">Формирование сменного</text>
+  <text x="395" y="815" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">кассового отчёта</text>
+
+  <!-- Use Cases: Владелец животного (Right Top) -->
+  <ellipse cx="1130" cy="130" rx="140" ry="36" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+  <text x="1130" y="126" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">Просмотр прейскуранта</text>
+  <text x="1130" y="145" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">услуг и графика работы</text>
+
+  <ellipse cx="1130" cy="245" rx="140" ry="36" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+  <text x="1130" y="241" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">Подача онлайн-заявки</text>
+  <text x="1130" y="260" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">на приём к ветврачу</text>
+
+  <ellipse cx="725" cy="245" rx="140" ry="35" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+  <text x="725" y="241" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">Безналичная онлайн-оплата</text>
+  <text x="725" y="260" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">ветеринарных услуг</text>
+
+  <ellipse cx="1130" cy="355" rx="140" ry="36" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+  <text x="1130" y="351" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">Получение электронной</text>
+  <text x="1130" y="370" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">выписки и листа назначений</text>
+
+  <!-- Use Cases: Ветеринарный врач (Right Bottom) -->
+  <ellipse cx="1130" cy="565" rx="140" ry="36" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+  <text x="1130" y="561" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">Ведение протокола приёма</text>
+  <text x="1130" y="580" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">и истории болезни (ЭМК)</text>
+
+  <ellipse cx="765" cy="705" rx="145" ry="36" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+  <text x="765" y="701" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">Внесение диагноза и</text>
+  <text x="765" y="720" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">назначение исследований</text>
+
+  <ellipse cx="1130" cy="700" rx="140" ry="36" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+  <text x="1130" y="696" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">Регистрация вакцинации</text>
+  <text x="1130" y="715" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">и чипирования питомца</text>
+
+  <ellipse cx="1130" cy="810" rx="140" ry="36" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+  <text x="1130" y="806" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">Списание медикаментов</text>
+  <text x="1130" y="825" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">и биопрепаратов в ИС</text>
+
+  <!-- Association lines (Actors -> Use Cases) -->
+  <line x1="127" y1="178" x2="255" y2="125" stroke="#1f2937" stroke-width="1.8"/>
+  <line x1="127" y1="195" x2="250" y2="220" stroke="#1f2937" stroke-width="1.8"/>
+  <line x1="127" y1="212" x2="255" y2="315" stroke="#1f2937" stroke-width="1.8"/>
+
+  <line x1="127" y1="625" x2="250" y2="480" stroke="#1f2937" stroke-width="1.8"/>
+  <line x1="127" y1="645" x2="245" y2="585" stroke="#1f2937" stroke-width="1.8"/>
+  <line x1="127" y1="660" x2="245" y2="695" stroke="#1f2937" stroke-width="1.8"/>
+  <line x1="127" y1="680" x2="250" y2="800" stroke="#1f2937" stroke-width="1.8"/>
+
+  <line x1="1393" y1="192" x2="1265" y2="130" stroke="#1f2937" stroke-width="1.8"/>
+  <line x1="1393" y1="210" x2="1270" y2="245" stroke="#1f2937" stroke-width="1.8"/>
+  <line x1="1393" y1="232" x2="1265" y2="355" stroke="#1f2937" stroke-width="1.8"/>
+
+  <line x1="1393" y1="645" x2="1265" y2="565" stroke="#1f2937" stroke-width="1.8"/>
+  <line x1="1393" y1="665" x2="1270" y2="700" stroke="#1f2937" stroke-width="1.8"/>
+  <line x1="1393" y1="685" x2="1265" y2="810" stroke="#1f2937" stroke-width="1.8"/>
+
+  <!-- Include / Extend relationships -->
+  <!-- UC5 (Запись) -> UC6 (Перенос/отмена): extend -->
+  <line x1="650" y1="585" x2="545" y2="585" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#open_arrow)"/>
+  <text x="600" y="575" text-anchor="middle" font-size="12" font-weight="600" fill="#0f766e">&lt;&lt;extend&gt;&gt;</text>
+
+  <!-- UC10 (Онлайн-заявка) -> UC9 (Каталог услуг): include -->
+  <line x1="1130" y1="209" x2="1130" y2="166" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#open_arrow)"/>
+  <text x="1175" y="192" text-anchor="middle" font-size="12" font-weight="600" fill="#0f766e">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- UC10 (Онлайн-заявка) -> UC11 (Оплата): extend -->
+  <line x1="865" y1="245" x2="990" y2="245" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#open_arrow)"/>
+  <text x="925" y="235" text-anchor="middle" font-size="12" font-weight="600" fill="#0f766e">&lt;&lt;extend&gt;&gt;</text>
+
+  <!-- UC13 (Протокол приёма) -> UC14 (Диагноз): include -->
+  <line x1="1010" y1="595" x2="890" y2="685" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#open_arrow)"/>
+  <text x="970" y="630" text-anchor="middle" font-size="12" font-weight="600" fill="#0f766e">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- UC15 (Вакцинация) -> UC13 (Протокол): extend -->
+  <line x1="1130" y1="664" x2="1130" y2="601" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#open_arrow)"/>
+  <text x="1175" y="638" text-anchor="middle" font-size="12" font-weight="600" fill="#0f766e">&lt;&lt;extend&gt;&gt;</text>
+</svg>

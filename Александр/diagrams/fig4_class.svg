@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1580" height="940" viewBox="0 0 1580 940">
+  <rect width="1580" height="940" fill="#ffffff"/>
+  <defs>
+    <marker id="comp" viewBox="0 0 18 12" refX="1" refY="6" markerWidth="14" markerHeight="10" orient="auto">
+      <polygon points="1,6 9,1 17,6 9,11" fill="#1e293b" stroke="#1e293b" stroke-width="1.4"/>
+    </marker>
+    <marker id="aggr" viewBox="0 0 18 12" refX="1" refY="6" markerWidth="14" markerHeight="10" orient="auto">
+      <polygon points="1,6 9,1 17,6 9,11" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+    </marker>
+  </defs>
+  <path d="M 320 125 L 460 125" fill="none" stroke="#1e293b" stroke-width="2" marker-start="url(#aggr)"/>
+  <text x="390" y="115" font-family="DejaVu Sans" font-size="13" font-weight="600" fill="#1e293b" text-anchor="middle">включает</text>
+  <text x="335" y="145" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">1</text>
+  <text x="440" y="145" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">1..*</text>
+  <path d="M 320 400 L 395 400 L 395 175 L 460 175" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <text x="395" y="290" font-family="DejaVu Sans" font-size="13" font-weight="600" fill="#1e293b" text-anchor="middle">назначается</text>
+  <text x="335" y="390" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">1</text>
+  <text x="442" y="195" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">0..*</text>
+  <path d="M 640 238 L 640 385" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <text x="685" y="315" font-family="DejaVu Sans" font-size="13" font-weight="600" fill="#1e293b" text-anchor="middle">формирует</text>
+  <text x="624" y="256" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">1</text>
+  <text x="620" y="372" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">0..*</text>
+  <path d="M 1065 238 L 1065 335 L 740 335 L 740 385" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <text x="910" y="325" font-family="DejaVu Sans" font-size="13" font-weight="600" fill="#1e293b" text-anchor="middle">определяет</text>
+  <text x="1082" y="256" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">1</text>
+  <text x="722" y="372" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">0..*</text>
+  <path d="M 1415 238 L 1415 355 L 800 355 L 800 385" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <text x="1230" y="345" font-family="DejaVu Sans" font-size="13" font-weight="600" fill="#1e293b" text-anchor="middle">относится к</text>
+  <text x="1432" y="256" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">1</text>
+  <text x="820" y="372" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">0..*</text>
+  <path d="M 1140 385 L 1140 238" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <text x="1175" y="310" font-family="DejaVu Sans" font-size="13" font-weight="600" fill="#1e293b" text-anchor="middle">питает</text>
+  <text x="1158" y="370" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">1..*</text>
+  <text x="1158" y="256" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">0..*</text>
+  <path d="M 680 603 L 680 710" fill="none" stroke="#1e293b" stroke-width="2" marker-start="url(#comp)"/>
+  <text x="730" y="660" font-family="DejaVu Sans" font-size="13" font-weight="600" fill="#1e293b" text-anchor="middle">согласуется</text>
+  <text x="662" y="625" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">1</text>
+  <text x="660" y="696" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">1..*</text>
+  <path d="M 490 238 L 490 790 L 520 790" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <text x="445" y="620" font-family="DejaVu Sans" font-size="13" font-weight="600" fill="#1e293b" text-anchor="middle">выполняет</text>
+  <text x="472" y="256" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">1</text>
+  <text x="502" y="778" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">0..*</text>
+  <path d="M 840 530 L 1220 530 L 1220 710" fill="none" stroke="#1e293b" stroke-width="2" marker-start="url(#comp)"/>
+  <text x="1040" y="520" font-family="DejaVu Sans" font-size="13" font-weight="600" fill="#1e293b" text-anchor="middle">журналируется</text>
+  <text x="862" y="550" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">1</text>
+  <text x="1200" y="696" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">0..*</text>
+  <rect x="50" y="40" width="270" height="178" fill="#dbeafe" stroke="#1e40af" stroke-width="2"/>
+  <rect x="50" y="40" width="270" height="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/>
+  <text x="185.0" y="63" font-family="DejaVu Sans" font-size="15.5" font-weight="700" fill="#0f172a" text-anchor="middle">Department</text>
+  <line x1="50" y1="164" x2="320" y2="164" stroke="#1e40af" stroke-width="1.6"/>
+  <text x="60" y="94" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- id: int</text>
+  <text x="60" y="114" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- code: String</text>
+  <text x="60" y="134" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- name: String</text>
+  <text x="60" y="154" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- headId: int</text>
+  <text x="60" y="184" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#0f172a" text-anchor="start">+ getEmployees()</text>
+  <text x="60" y="204" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#0f172a" text-anchor="start">+ getReports()</text>
+  <rect x="50" y="320" width="270" height="178" fill="#dbeafe" stroke="#1e40af" stroke-width="2"/>
+  <rect x="50" y="320" width="270" height="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/>
+  <text x="185.0" y="343" font-family="DejaVu Sans" font-size="15.5" font-weight="700" fill="#0f172a" text-anchor="middle">Role</text>
+  <line x1="50" y1="444" x2="320" y2="444" stroke="#1e40af" stroke-width="1.6"/>
+  <text x="60" y="374" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- id: int</text>
+  <text x="60" y="394" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- title: String</text>
+  <text x="60" y="414" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- accessLevel: int</text>
+  <text x="60" y="434" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- canApprove: bool</text>
+  <text x="60" y="464" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#0f172a" text-anchor="start">+ hasPermission()</text>
+  <text x="60" y="484" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#0f172a" text-anchor="start">+ updateRights()</text>
+  <rect x="460" y="40" width="290" height="198" fill="#dbeafe" stroke="#1e40af" stroke-width="2"/>
+  <rect x="460" y="40" width="290" height="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/>
+  <text x="605.0" y="63" font-family="DejaVu Sans" font-size="15.5" font-weight="700" fill="#0f172a" text-anchor="middle">Employee</text>
+  <line x1="460" y1="184" x2="750" y2="184" stroke="#1e40af" stroke-width="1.6"/>
+  <text x="470" y="94" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- id: int</text>
+  <text x="470" y="114" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- fullName: String</text>
+  <text x="470" y="134" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- email: String</text>
+  <text x="470" y="154" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- departmentId: int</text>
+  <text x="470" y="174" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- roleId: int</text>
+  <text x="470" y="204" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#0f172a" text-anchor="start">+ createReport()</text>
+  <text x="470" y="224" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#0f172a" text-anchor="start">+ signDocument()</text>
+  <rect x="920" y="40" width="290" height="198" fill="#dbeafe" stroke="#1e40af" stroke-width="2"/>
+  <rect x="920" y="40" width="290" height="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/>
+  <text x="1065.0" y="63" font-family="DejaVu Sans" font-size="15.5" font-weight="700" fill="#0f172a" text-anchor="middle">ReportTemplate</text>
+  <line x1="920" y1="184" x2="1210" y2="184" stroke="#1e40af" stroke-width="1.6"/>
+  <text x="930" y="94" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- id: int</text>
+  <text x="930" y="114" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- name: String</text>
+  <text x="930" y="134" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- format: String</text>
+  <text x="930" y="154" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- version: String</text>
+  <text x="930" y="174" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- schemaRules: Text</text>
+  <text x="930" y="204" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#0f172a" text-anchor="start">+ validateRules()</text>
+  <text x="930" y="224" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#0f172a" text-anchor="start">+ renderPreview()</text>
+  <rect x="1290" y="40" width="250" height="198" fill="#dbeafe" stroke="#1e40af" stroke-width="2"/>
+  <rect x="1290" y="40" width="250" height="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/>
+  <text x="1415.0" y="63" font-family="DejaVu Sans" font-size="15.5" font-weight="700" fill="#0f172a" text-anchor="middle">ReportPeriod</text>
+  <line x1="1290" y1="184" x2="1540" y2="184" stroke="#1e40af" stroke-width="1.6"/>
+  <text x="1300" y="94" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- id: int</text>
+  <text x="1300" y="114" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- name: String</text>
+  <text x="1300" y="134" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- startDate: Date</text>
+  <text x="1300" y="154" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- endDate: Date</text>
+  <text x="1300" y="174" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- isClosed: bool</text>
+  <text x="1300" y="204" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#0f172a" text-anchor="start">+ openPeriod()</text>
+  <text x="1300" y="224" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#0f172a" text-anchor="start">+ closePeriod()</text>
+  <rect x="520" y="385" width="320" height="218" fill="#dbeafe" stroke="#1e40af" stroke-width="2"/>
+  <rect x="520" y="385" width="320" height="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/>
+  <text x="680.0" y="408" font-family="DejaVu Sans" font-size="15.5" font-weight="700" fill="#0f172a" text-anchor="middle">ReportDocument</text>
+  <line x1="520" y1="549" x2="840" y2="549" stroke="#1e40af" stroke-width="1.6"/>
+  <text x="530" y="439" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- id: int</text>
+  <text x="530" y="459" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- docNumber: String</text>
+  <text x="530" y="479" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- status: String</text>
+  <text x="530" y="499" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- createdAt: DateTime</text>
+  <text x="530" y="519" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- templateId: int</text>
+  <text x="530" y="539" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- periodId: int</text>
+  <text x="530" y="569" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#0f172a" text-anchor="start">+ generate()</text>
+  <text x="530" y="589" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#0f172a" text-anchor="start">+ validate()</text>
+  <text x="530" y="609" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#0f172a" text-anchor="start">+ submitForApproval()</text>
+  <rect x="920" y="385" width="290" height="178" fill="#dbeafe" stroke="#1e40af" stroke-width="2"/>
+  <rect x="920" y="385" width="290" height="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/>
+  <text x="1065.0" y="408" font-family="DejaVu Sans" font-size="15.5" font-weight="700" fill="#0f172a" text-anchor="middle">DataSource</text>
+  <line x1="920" y1="509" x2="1210" y2="509" stroke="#1e40af" stroke-width="1.6"/>
+  <text x="930" y="439" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- id: int</text>
+  <text x="930" y="459" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- sourceName: String</text>
+  <text x="930" y="479" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- connType: String</text>
+  <text x="930" y="499" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- endpoint: String</text>
+  <text x="930" y="529" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#0f172a" text-anchor="start">+ fetchData()</text>
+  <text x="930" y="549" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#0f172a" text-anchor="start">+ testConnection()</text>
+  <rect x="520" y="710" width="320" height="188" fill="#dbeafe" stroke="#1e40af" stroke-width="2"/>
+  <rect x="520" y="710" width="320" height="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/>
+  <text x="680.0" y="733" font-family="DejaVu Sans" font-size="15.5" font-weight="700" fill="#0f172a" text-anchor="middle">ApprovalStep</text>
+  <line x1="520" y1="854" x2="840" y2="854" stroke="#1e40af" stroke-width="1.6"/>
+  <text x="530" y="764" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- id: int</text>
+  <text x="530" y="784" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- stepOrder: int</text>
+  <text x="530" y="804" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- decision: String</text>
+  <text x="530" y="824" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- comment: String</text>
+  <text x="530" y="844" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- decidedAt: DateTime</text>
+  <text x="530" y="874" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#0f172a" text-anchor="start">+ approve()</text>
+  <text x="530" y="894" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#0f172a" text-anchor="start">+ rejectWithComment()</text>
+  <rect x="1060" y="710" width="320" height="188" fill="#dbeafe" stroke="#1e40af" stroke-width="2"/>
+  <rect x="1060" y="710" width="320" height="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/>
+  <text x="1220.0" y="733" font-family="DejaVu Sans" font-size="15.5" font-weight="700" fill="#0f172a" text-anchor="middle">ExportLog</text>
+  <line x1="1060" y1="854" x2="1380" y2="854" stroke="#1e40af" stroke-width="1.6"/>
+  <text x="1070" y="764" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- id: int</text>
+  <text x="1070" y="784" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- exportFormat: String</text>
+  <text x="1070" y="804" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- filePath: String</text>
+  <text x="1070" y="824" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- exportedAt: DateTime</text>
+  <text x="1070" y="844" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- checksum: String</text>
+  <text x="1070" y="874" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#0f172a" text-anchor="start">+ exportFile()</text>
+  <text x="1070" y="894" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#0f172a" text-anchor="start">+ archiveDocument()</text>
+</svg>

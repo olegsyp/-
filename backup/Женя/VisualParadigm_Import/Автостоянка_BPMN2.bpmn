@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  id="Defs_Parking"
+                  targetNamespace="http://rggu.ru/bpmn/parking">
+
+  <bpmn:collaboration id="Collab_Parking">
+    <bpmn:participant id="Part_Client" name="Клиент (Водитель)" processRef="Proc_Client"/>
+    <bpmn:participant id="Part_Parking" name="Автостоянка" processRef="Proc_Parking"/>
+    <bpmn:messageFlow id="MF_EntryReq" name="Запрос на въезд" sourceRef="Part_Client" targetRef="Evt_CarArrive"/>
+    <bpmn:messageFlow id="MF_Contract" name="Договор / карта" sourceRef="Task_RegSub" targetRef="Part_Client"/>
+    <bpmn:messageFlow id="MF_ExitReq" name="Запрос на выезд" sourceRef="Part_Client" targetRef="Evt_ExitApproach"/>
+    <bpmn:messageFlow id="MF_Receipt" name="Чек об оплате" sourceRef="Task_CalcPay" targetRef="Part_Client"/>
+    <bpmn:messageFlow id="MF_ExitAllow" name="Выезд разрешён" sourceRef="Task_ExitOpen" targetRef="Part_Client"/>
+  </bpmn:collaboration>
+
+  <bpmn:process id="Proc_Client" isExecutable="false"/>
+
+  <bpmn:process id="Proc_Parking" isExecutable="true">
+    <bpmn:laneSet id="LaneSet_Parking">
+      <bpmn:lane id="Lane_Director" name="Директор">
+        <bpmn:flowNodeRef>Evt_ShiftStart</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ApproveTariffs</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AnalyzeRevenue</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ApproveReport</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Evt_ShiftEnd</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Admin" name="Администратор">
+        <bpmn:flowNodeRef>Task_RecvTasks</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AskClient</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gw_ServiceChoice</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_RegSub</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_IssueTicket</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_CalcPay</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Evt_EndOfShiftTimer</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ShiftReport</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Gate" name="Контролёр КПП">
+        <bpmn:flowNodeRef>Evt_CarArrive</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_CheckPlate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gw_HasSub</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_CheckSpotIS</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_OpenBarrierIn</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ControlSpot</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Evt_ExitApproach</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gw_NeedPay</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gw_PayConfirmed</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ExitOpen</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Evt_CarLeft</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+
+    <bpmn:dataObject id="DO_Tariff" name="Тарифный план"/>
+    <bpmn:dataObjectReference id="DOR_Tariff" name="Тарифный план" dataObjectRef="DO_Tariff"/>
+    <bpmn:dataObject id="DO_Report" name="Сводный отчёт"/>
+    <bpmn:dataObjectReference id="DOR_Report" name="Сводный отчёт" dataObjectRef="DO_Report"/>
+
+    <!-- Director -->
+    <bpmn:startEvent id="Evt_ShiftStart" name="Начало смены">
+      <bpmn:outgoing>SF_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Task_ApproveTariffs" name="Утверждение тарифов и графика работы">
+      <bpmn:incoming>SF_1</bpmn:incoming>
+      <bpmn:outgoing>SF_2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_AnalyzeRevenue" name="Анализ выручки и загруженности стоянки">
+      <bpmn:incoming>SF_15</bpmn:incoming>
+      <bpmn:outgoing>SF_16</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_ApproveReport" name="Утверждение отчёта и корректировка планов">
+      <bpmn:incoming>SF_16</bpmn:incoming>
+      <bpmn:outgoing>SF_17</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="Evt_ShiftEnd" name="Смена закрыта">
+      <bpmn:incoming>SF_17</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <!-- Gatekeeper & Entry -->
+    <bpmn:startEvent id="Evt_CarArrive" name="Подъезд ТС к въезду">
+      <bpmn:outgoing>SF_3</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_Arrive"/>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Task_CheckPlate" name="Фиксация госномера и проверка пропуска">
+      <bpmn:incoming>SF_3</bpmn:incoming>
+      <bpmn:outgoing>SF_4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gw_HasSub" name="Есть активный абонемент?">
+      <bpmn:incoming>SF_4</bpmn:incoming>
+      <bpmn:outgoing>SF_5_Yes</bpmn:outgoing>
+      <bpmn:outgoing>SF_5_No</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Task_CheckSpotIS" name="Проверка закреплённого места в ИС">
+      <bpmn:incoming>SF_5_Yes</bpmn:incoming>
+      <bpmn:outgoing>SF_6</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <!-- Admin -->
+    <bpmn:userTask id="Task_RecvTasks" name="Получение задач и тарифов на смену">
+      <bpmn:incoming>SF_2</bpmn:incoming>
+      <bpmn:outgoing>SF_7</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_AskClient" name="Опрос клиента и подбор тарифа">
+      <bpmn:incoming>SF_5_No</bpmn:incoming>
+      <bpmn:incoming>SF_7</bpmn:incoming>
+      <bpmn:outgoing>SF_8</bpmn:outgoing>
+      <bpmn:outgoing>SF_14a</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gw_ServiceChoice" name="Выбор услуги">
+      <bpmn:incoming>SF_8</bpmn:incoming>
+      <bpmn:outgoing>SF_9_Sub</bpmn:outgoing>
+      <bpmn:outgoing>SF_9_Once</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_RegSub" name="Регистрация клиента, ТС и оплата абонемента">
+      <bpmn:incoming>SF_9_Sub</bpmn:incoming>
+      <bpmn:outgoing>SF_10_Sub</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_IssueTicket" name="Выдача парковочного талона и бронь места">
+      <bpmn:incoming>SF_9_Once</bpmn:incoming>
+      <bpmn:outgoing>SF_10_Once</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <bpmn:userTask id="Task_OpenBarrierIn" name="Открытие шлагбаума и фиксация въезда в ИС">
+      <bpmn:incoming>SF_6</bpmn:incoming>
+      <bpmn:incoming>SF_10_Sub</bpmn:incoming>
+      <bpmn:incoming>SF_10_Once</bpmn:incoming>
+      <bpmn:outgoing>SF_11</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_ControlSpot" name="Контроль размещения ТС на парковочном месте">
+      <bpmn:incoming>SF_11</bpmn:incoming>
+      <bpmn:outgoing>SF_12</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:intermediateCatchEvent id="Evt_ExitApproach" name="Подъезд ТС к выезду">
+      <bpmn:incoming>SF_12</bpmn:incoming>
+      <bpmn:outgoing>SF_13</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_Exit"/>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:exclusiveGateway id="Gw_NeedPay" name="Требуется оплата?">
+      <bpmn:incoming>SF_13</bpmn:incoming>
+      <bpmn:outgoing>SF_PayYes</bpmn:outgoing>
+      <bpmn:outgoing>SF_PayNo</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Task_CalcPay" name="Расчёт стоимости в ИС и приём оплаты">
+      <bpmn:incoming>SF_PayYes</bpmn:incoming>
+      <bpmn:outgoing>SF_Paid</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gw_PayConfirmed" name="Оплата / допуск подтверждён">
+      <bpmn:incoming>SF_PayNo</bpmn:incoming>
+      <bpmn:incoming>SF_Paid</bpmn:incoming>
+      <bpmn:outgoing>SF_ToExit</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_ExitOpen" name="Фиксация выезда в ИС и открытие шлагбаума">
+      <bpmn:incoming>SF_ToExit</bpmn:incoming>
+      <bpmn:outgoing>SF_Done</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="Evt_CarLeft" name="ТС выехало со стоянки">
+      <bpmn:incoming>SF_Done</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <!-- Reporting -->
+    <bpmn:intermediateCatchEvent id="Evt_EndOfShiftTimer" name="Конец смены">
+      <bpmn:incoming>SF_14a</bpmn:incoming>
+      <bpmn:outgoing>SF_14b</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TED_Shift"/>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:userTask id="Task_ShiftReport" name="Формирование сменного и финансового отчёта">
+      <bpmn:incoming>SF_14b</bpmn:incoming>
+      <bpmn:outgoing>SF_15</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <!-- Sequence Flows -->
+    <bpmn:sequenceFlow id="SF_1" sourceRef="Evt_ShiftStart" targetRef="Task_ApproveTariffs"/>
+    <bpmn:sequenceFlow id="SF_2" sourceRef="Task_ApproveTariffs" targetRef="Task_RecvTasks"/>
+    <bpmn:sequenceFlow id="SF_3" sourceRef="Evt_CarArrive" targetRef="Task_CheckPlate"/>
+    <bpmn:sequenceFlow id="SF_4" sourceRef="Task_CheckPlate" targetRef="Gw_HasSub"/>
+    <bpmn:sequenceFlow id="SF_5_Yes" name="Да" sourceRef="Gw_HasSub" targetRef="Task_CheckSpotIS"/>
+    <bpmn:sequenceFlow id="SF_5_No" name="Нет (разовый / новый)" sourceRef="Gw_HasSub" targetRef="Task_AskClient"/>
+    <bpmn:sequenceFlow id="SF_6" sourceRef="Task_CheckSpotIS" targetRef="Task_OpenBarrierIn"/>
+    <bpmn:sequenceFlow id="SF_7" sourceRef="Task_RecvTasks" targetRef="Task_AskClient"/>
+    <bpmn:sequenceFlow id="SF_8" sourceRef="Task_AskClient" targetRef="Gw_ServiceChoice"/>
+    <bpmn:sequenceFlow id="SF_9_Sub" name="Абонемент" sourceRef="Gw_ServiceChoice" targetRef="Task_RegSub"/>
+    <bpmn:sequenceFlow id="SF_9_Once" name="Разовая стоянка" sourceRef="Gw_ServiceChoice" targetRef="Task_IssueTicket"/>
+    <bpmn:sequenceFlow id="SF_10_Sub" sourceRef="Task_RegSub" targetRef="Task_OpenBarrierIn"/>
+    <bpmn:sequenceFlow id="SF_10_Once" sourceRef="Task_IssueTicket" targetRef="Task_OpenBarrierIn"/>
+    <bpmn:sequenceFlow id="SF_11" sourceRef="Task_OpenBarrierIn" targetRef="Task_ControlSpot"/>
+    <bpmn:sequenceFlow id="SF_12" sourceRef="Task_ControlSpot" targetRef="Evt_ExitApproach"/>
+    <bpmn:sequenceFlow id="SF_13" sourceRef="Evt_ExitApproach" targetRef="Gw_NeedPay"/>
+    <bpmn:sequenceFlow id="SF_PayYes" name="Да (разовый)" sourceRef="Gw_NeedPay" targetRef="Task_CalcPay"/>
+    <bpmn:sequenceFlow id="SF_PayNo" name="Нет (абонемент)" sourceRef="Gw_NeedPay" targetRef="Gw_PayConfirmed"/>
+    <bpmn:sequenceFlow id="SF_Paid" name="Оплачено" sourceRef="Task_CalcPay" targetRef="Gw_PayConfirmed"/>
+    <bpmn:sequenceFlow id="SF_ToExit" sourceRef="Gw_PayConfirmed" targetRef="Task_ExitOpen"/>
+    <bpmn:sequenceFlow id="SF_Done" sourceRef="Task_ExitOpen" targetRef="Evt_CarLeft"/>
+    <bpmn:sequenceFlow id="SF_14a" sourceRef="Task_AskClient" targetRef="Evt_EndOfShiftTimer"/>
+    <bpmn:sequenceFlow id="SF_14b" sourceRef="Evt_EndOfShiftTimer" targetRef="Task_ShiftReport"/>
+    <bpmn:sequenceFlow id="SF_15" name="Сменный отчёт" sourceRef="Task_ShiftReport" targetRef="Task_AnalyzeRevenue"/>
+    <bpmn:sequenceFlow id="SF_16" sourceRef="Task_AnalyzeRevenue" targetRef="Task_ApproveReport"/>
+    <bpmn:sequenceFlow id="SF_17" sourceRef="Task_ApproveReport" targetRef="Evt_ShiftEnd"/>
+  </bpmn:process>
+
+  <bpmndi:BPMNDiagram id="Diag_Parking">
+    <bpmndi:BPMNPlane id="Plane_Parking" bpmnElement="Collab_Parking">
+      <bpmndi:BPMNShape id="Shape_Part_Client" bpmnElement="Part_Client" isHorizontal="true">
+        <dc:Bounds x="20" y="20" width="2480" height="60"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Part_Parking" bpmnElement="Part_Parking" isHorizontal="true">
+        <dc:Bounds x="20" y="110" width="2480" height="680"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Dir" bpmnElement="Lane_Director" isHorizontal="true">
+        <dc:Bounds x="50" y="110" width="2450" height="170"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Adm" bpmnElement="Lane_Admin" isHorizontal="true">
+        <dc:Bounds x="50" y="280" width="2450" height="250"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Gate" bpmnElement="Lane_Gate" isHorizontal="true">
+        <dc:Bounds x="50" y="530" width="2450" height="260"/>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="S_Evt_ShiftStart" bpmnElement="Evt_ShiftStart"><dc:Bounds x="180" y="175" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_ApproveTariffs" bpmnElement="Task_ApproveTariffs"><dc:Bounds x="290" y="155" width="180" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_RecvTasks" bpmnElement="Task_RecvTasks"><dc:Bounds x="290" y="345" width="180" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Evt_CarArrive" bpmnElement="Evt_CarArrive"><dc:Bounds x="140" y="640" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_CheckPlate" bpmnElement="Task_CheckPlate"><dc:Bounds x="230" y="620" width="180" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Gw_HasSub" bpmnElement="Gw_HasSub" isMarkerVisible="true"><dc:Bounds x="460" y="632" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_CheckSpotIS" bpmnElement="Task_CheckSpotIS"><dc:Bounds x="580" y="620" width="180" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_AskClient" bpmnElement="Task_AskClient"><dc:Bounds x="560" y="345" width="180" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Gw_ServiceChoice" bpmnElement="Gw_ServiceChoice" isMarkerVisible="true"><dc:Bounds x="800" y="357" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_RegSub" bpmnElement="Task_RegSub"><dc:Bounds x="920" y="300" width="190" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_IssueTicket" bpmnElement="Task_IssueTicket"><dc:Bounds x="920" y="420" width="190" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_OpenBarrierIn" bpmnElement="Task_OpenBarrierIn"><dc:Bounds x="920" y="620" width="190" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_ControlSpot" bpmnElement="Task_ControlSpot"><dc:Bounds x="1200" y="620" width="190" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Evt_ExitApproach" bpmnElement="Evt_ExitApproach"><dc:Bounds x="1450" y="640" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Gw_NeedPay" bpmnElement="Gw_NeedPay" isMarkerVisible="true"><dc:Bounds x="1550" y="632" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_CalcPay" bpmnElement="Task_CalcPay"><dc:Bounds x="1520" y="365" width="190" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Gw_PayConfirmed" bpmnElement="Gw_PayConfirmed" isMarkerVisible="true"><dc:Bounds x="1760" y="632" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_ExitOpen" bpmnElement="Task_ExitOpen"><dc:Bounds x="1880" y="620" width="190" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Evt_CarLeft" bpmnElement="Evt_CarLeft"><dc:Bounds x="2140" y="640" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Evt_EndOfShiftTimer" bpmnElement="Evt_EndOfShiftTimer"><dc:Bounds x="1220" y="440" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_ShiftReport" bpmnElement="Task_ShiftReport"><dc:Bounds x="1310" y="420" width="180" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_AnalyzeRevenue" bpmnElement="Task_AnalyzeRevenue"><dc:Bounds x="1310" y="155" width="190" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_ApproveReport" bpmnElement="Task_ApproveReport"><dc:Bounds x="1570" y="155" width="190" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Evt_ShiftEnd" bpmnElement="Evt_ShiftEnd"><dc:Bounds x="1840" y="175" width="36" height="36"/></bpmndi:BPMNShape>
+
+      <bpmndi:BPMNEdge id="E_SF_1" bpmnElement="SF_1"><di:waypoint x="216" y="193"/><di:waypoint x="290" y="193"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_2" bpmnElement="SF_2"><di:waypoint x="380" y="230"/><di:waypoint x="380" y="345"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_3" bpmnElement="SF_3"><di:waypoint x="176" y="658"/><di:waypoint x="230" y="658"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_4" bpmnElement="SF_4"><di:waypoint x="410" y="658"/><di:waypoint x="460" y="658"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_5_Yes" bpmnElement="SF_5_Yes"><di:waypoint x="510" y="658"/><di:waypoint x="580" y="658"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_5_No" bpmnElement="SF_5_No"><di:waypoint x="485" y="632"/><di:waypoint x="485" y="382"/><di:waypoint x="560" y="382"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_6" bpmnElement="SF_6"><di:waypoint x="760" y="658"/><di:waypoint x="920" y="658"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_7" bpmnElement="SF_7"><di:waypoint x="470" y="382"/><di:waypoint x="560" y="382"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_8" bpmnElement="SF_8"><di:waypoint x="740" y="382"/><di:waypoint x="800" y="382"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_9_Sub" bpmnElement="SF_9_Sub"><di:waypoint x="825" y="357"/><di:waypoint x="825" y="335"/><di:waypoint x="920" y="335"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_9_Once" bpmnElement="SF_9_Once"><di:waypoint x="825" y="407"/><di:waypoint x="825" y="455"/><di:waypoint x="920" y="455"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_10_Sub" bpmnElement="SF_10_Sub"><di:waypoint x="1110" y="335"/><di:waypoint x="1140" y="335"/><di:waypoint x="1140" y="590"/><di:waypoint x="1015" y="590"/><di:waypoint x="1015" y="620"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_10_Once" bpmnElement="SF_10_Once"><di:waypoint x="1110" y="455"/><di:waypoint x="1125" y="455"/><di:waypoint x="1125" y="605"/><di:waypoint x="1040" y="605"/><di:waypoint x="1040" y="620"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_11" bpmnElement="SF_11"><di:waypoint x="1110" y="658"/><di:waypoint x="1200" y="658"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_12" bpmnElement="SF_12"><di:waypoint x="1390" y="658"/><di:waypoint x="1450" y="658"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_13" bpmnElement="SF_13"><di:waypoint x="1486" y="658"/><di:waypoint x="1550" y="658"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_PayYes" bpmnElement="SF_PayYes"><di:waypoint x="1575" y="632"/><di:waypoint x="1575" y="440"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_PayNo" bpmnElement="SF_PayNo"><di:waypoint x="1600" y="658"/><di:waypoint x="1760" y="658"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_Paid" bpmnElement="SF_Paid"><di:waypoint x="1710" y="402"/><di:waypoint x="1785" y="402"/><di:waypoint x="1785" y="632"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_ToExit" bpmnElement="SF_ToExit"><di:waypoint x="1810" y="658"/><di:waypoint x="1880" y="658"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_Done" bpmnElement="SF_Done"><di:waypoint x="2070" y="658"/><di:waypoint x="2140" y="658"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_14a" bpmnElement="SF_14a"><di:waypoint x="740" y="400"/><di:waypoint x="765" y="400"/><di:waypoint x="765" y="505"/><di:waypoint x="1238" y="505"/><di:waypoint x="1238" y="476"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_14b" bpmnElement="SF_14b"><di:waypoint x="1256" y="458"/><di:waypoint x="1310" y="458"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_15" bpmnElement="SF_15"><di:waypoint x="1400" y="420"/><di:waypoint x="1400" y="230"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_16" bpmnElement="SF_16"><di:waypoint x="1500" y="193"/><di:waypoint x="1570" y="193"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_17" bpmnElement="SF_17"><di:waypoint x="1760" y="193"/><di:waypoint x="1840" y="193"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

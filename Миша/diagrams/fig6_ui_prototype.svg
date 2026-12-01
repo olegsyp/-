@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="1200" height="680" fill="#F4F6F9"/>
+  <!-- Left Window: АРМ начальника цеха -->
+  <rect x="24" y="24" width="690" height="632" rx="10" fill="#FFFFFF" stroke="#B8C4D4" stroke-width="2"/>
+  <rect x="24" y="24" width="690" height="44" rx="10" fill="#1E3A5F"/>
+  <rect x="24" y="52" width="690" height="16" fill="#1E3A5F"/>
+  <text x="44" y="52" fill="#FFFFFF" font-size="16" font-weight="bold">АРМ начальника цеха — Учёт партий и производственных операций</text>
+
+  <rect x="42" y="82" width="128" height="32" rx="6" fill="#2563EB"/>
+  <text x="106" y="103" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold">Партии птицы</text>
+  <rect x="180" y="82" width="128" height="32" rx="6" fill="#E2E8F0"/>
+  <text x="244" y="103" text-anchor="middle" fill="#334155" font-size="13">Кормление</text>
+  <rect x="318" y="82" width="128" height="32" rx="6" fill="#E2E8F0"/>
+  <text x="382" y="103" text-anchor="middle" fill="#334155" font-size="13">Ветконтроль</text>
+  <rect x="456" y="82" width="128" height="32" rx="6" fill="#E2E8F0"/>
+  <text x="520" y="103" text-anchor="middle" fill="#334155" font-size="13">Выпуск / Склад</text>
+
+  <!-- KPI Cards -->
+  <g>
+    <rect x="42" y="128" width="154" height="74" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
+    <text x="56" y="152" font-size="11" fill="#1E40AF">Активных партий</text>
+    <text x="56" y="182" font-size="22" font-weight="bold" fill="#1E3A8A">14</text>
+
+    <rect x="208" y="128" width="154" height="74" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+    <text x="222" y="152" font-size="11" fill="#065F46">Поголовье в цехах</text>
+    <text x="222" y="182" font-size="22" font-weight="bold" fill="#064E3B">48 250</text>
+
+    <rect x="374" y="128" width="154" height="74" rx="8" fill="#FEF3C7" stroke="#FCD34D"/>
+    <text x="388" y="152" font-size="11" fill="#92400E">Расход корма / сут.</text>
+    <text x="388" y="182" font-size="22" font-weight="bold" fill="#78350F">4 820 кг</text>
+
+    <rect x="540" y="128" width="156" height="74" rx="8" fill="#FEE2E2" stroke="#FCA5A5"/>
+    <text x="554" y="152" font-size="11" fill="#991B1B">Ожидают ветдопуска</text>
+    <text x="554" y="182" font-size="22" font-weight="bold" fill="#7F1D1D">2 партии</text>
+  </g>
+
+  <!-- Table of Batches -->
+  <text x="44" y="232" fill="#1E293B" font-size="13" font-weight="bold">Реестр производственных партий по цехам</text>
+  <rect x="42" y="242" width="654" height="396" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="42" y="242" width="654" height="32" rx="6" fill="#E2E8F0"/>
+  <g font-size="12" font-weight="bold" fill="#1E293B">
+    <text x="54" y="263">№ Партии</text><text x="145" y="263">Цех</text><text x="305" y="263">Поголовье</text><text x="410" y="263">Возраст</text><text x="495" y="263">Ветстатус</text>
+  </g>
+  <g font-size="12" fill="#334155">
+    <text x="54" y="298">П-2026-104</text><text x="145" y="298">Цех выращивания №2</text><text x="305" y="298">12 400 гол.</text><text x="410" y="298">28 дн.</text><text x="495" y="298" fill="#16A34A" font-weight="bold">Допущена</text>
+    <line x1="50" y1="312" x2="688" y2="312" stroke="#E2E8F0"/>
+    <text x="54" y="338">П-2026-105</text><text x="145" y="338">Инкубаторный цех</text><text x="305" y="338">15 000 шт.</text><text x="410" y="338">14 дн.</text><text x="495" y="338" fill="#16A34A" font-weight="bold">Норма</text>
+    <line x1="50" y1="352" x2="688" y2="352" stroke="#E2E8F0"/>
+    <text x="54" y="378">П-2026-102</text><text x="145" y="378">Цех выращивания №1</text><text x="305" y="378">11 850 гол.</text><text x="410" y="378">39 дн.</text><text x="495" y="378" fill="#D97706" font-weight="bold">На проверке</text>
+    <line x1="50" y1="392" x2="688" y2="392" stroke="#E2E8F0"/>
+    <text x="54" y="418">П-2026-099</text><text x="145" y="418">Убойный цех</text><text x="305" y="418">9 000 гол.</text><text x="410" y="418">42 дн.</text><text x="495" y="418" fill="#16A34A" font-weight="bold">Акт №812 ОК</text>
+    <line x1="50" y1="432" x2="688" y2="432" stroke="#E2E8F0"/>
+    <text x="54" y="458">П-2026-106</text><text x="145" y="458">Цех сортировки яйца</text><text x="305" y="458">38 500 шт.</text><text x="410" y="458">1 дн.</text><text x="495" y="458" fill="#16A34A" font-weight="bold">Сертифицировано</text>
+  </g>
+  <rect x="54" y="584" width="228" height="36" rx="6" fill="#2563EB"/>
+  <text x="168" y="607" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="bold">+ Перевод в следующий цех</text>
+  <rect x="296" y="584" width="200" height="36" rx="6" fill="#0F766E"/>
+  <text x="396" y="607" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="bold">Сформировать рапорт</text>
+
+  <!-- Right Window: Журнал кормления и ветконтроля -->
+  <rect x="734" y="24" width="442" height="632" rx="10" fill="#FFFFFF" stroke="#B8C4D4" stroke-width="2"/>
+  <rect x="734" y="24" width="442" height="44" rx="10" fill="#0F766E"/>
+  <rect x="734" y="52" width="442" height="16" fill="#0F766E"/>
+  <text x="754" y="52" fill="#FFFFFF" font-size="16" font-weight="bold">Прототип формы: Журнал цеха и допуск</text>
+
+  <g font-size="12" fill="#334155">
+    <text x="756" y="96" font-weight="bold">Партия *</text>
+    <rect x="756" y="104" width="398" height="34" rx="5" fill="#F8FAFC" stroke="#94A3B8"/>
+    <text x="768" y="126">П-2026-104 (Цех выращивания №2)</text>
+
+    <text x="756" y="160" font-weight="bold">Тип комбикорма / Рацион</text>
+    <rect x="756" y="168" width="398" height="34" rx="5" fill="#F8FAFC" stroke="#94A3B8"/>
+    <text x="768" y="190">ПК-6 (Финишный гранулированный)</text>
+
+    <text x="756" y="224" font-weight="bold">Расход корма (кг) *</text>
+    <rect x="756" y="232" width="190" height="34" rx="5" fill="#F8FAFC" stroke="#94A3B8"/>
+    <text x="768" y="254">1 480,0</text>
+
+    <text x="964" y="224" font-weight="bold">Суточный падёж (гол.)</text>
+    <rect x="964" y="232" width="190" height="34" rx="5" fill="#F8FAFC" stroke="#94A3B8"/>
+    <text x="976" y="254">6</text>
+
+    <text x="756" y="288" font-weight="bold">Средний живой вес (г)</text>
+    <rect x="756" y="296" width="190" height="34" rx="5" fill="#F8FAFC" stroke="#94A3B8"/>
+    <text x="768" y="318">1 940</text>
+
+    <text x="964" y="288" font-weight="bold">Ответственный</text>
+    <rect x="964" y="296" width="190" height="34" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+    <text x="976" y="318">Иванов С.П.</text>
+
+    <rect x="756" y="352" width="398" height="114" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="774" y="378" font-size="13" fill="#1E40AF" font-weight="bold">ВЕТЕРИНАРНЫЙ КОНТРОЛЬ</text>
+    <text x="774" y="402">Врач: Кузнецова Е.А. • Осмотр: 12.11.2026</text>
+    <text x="774" y="426">Вакцинация: выполнена в срок (100%)</text>
+    <text x="774" y="450" fill="#15803D" font-weight="bold">Заключение: Партия допущена к переработке</text>
+
+    <rect x="756" y="492" width="398" height="42" rx="7" fill="#16A34A"/>
+    <text x="955" y="518" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="bold">Сохранить запись и обновить остаток</text>
+
+    <rect x="756" y="548" width="192" height="36" rx="6" fill="#E2E8F0"/>
+    <text x="852" y="571" text-anchor="middle" fill="#334155" font-weight="bold">Акт ветконтроля</text>
+    <rect x="962" y="548" width="192" height="36" rx="6" fill="#FEE2E2"/>
+    <text x="1058" y="571" text-anchor="middle" fill="#B91C1C" font-weight="bold">Закрыть</text>
+  </g>
+</svg>

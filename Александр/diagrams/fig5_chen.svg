@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1520" viewBox="0 0 2200 1520">
+  <rect width="2200" height="1520" fill="#ffffff"/>
+  <line x1="280" y1="260" x2="120" y2="120" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="280" y1="260" x2="280" y2="95" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="280" y1="260" x2="440" y2="120" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="280" y1="690" x2="100" y2="540" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="280" y1="690" x2="90" y2="650" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="280" y1="690" x2="90" y2="760" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="280" y1="690" x2="110" y2="865" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="280" y1="690" x2="480" y2="595" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="280" y1="690" x2="480" y2="785" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="280" y1="1120" x2="120" y2="1255" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="280" y1="1120" x2="280" y2="1290" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="280" y1="1120" x2="445" y2="1255" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="1060" y1="230" x2="860" y2="95" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="1060" y1="230" x2="1060" y2="75" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="1060" y1="230" x2="1260" y2="95" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="1060" y1="230" x2="1290" y2="230" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="1860" y1="230" x2="1660" y2="95" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="1860" y1="230" x2="1860" y2="75" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="1860" y1="230" x2="2060" y2="95" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="1860" y1="230" x2="2075" y2="230" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="1860" y1="230" x2="2045" y2="360" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="1060" y1="760" x2="845" y2="625" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="1060" y1="760" x2="820" y2="730" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="1060" y1="760" x2="830" y2="855" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="1060" y1="760" x2="960" y2="945" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="1060" y1="760" x2="1140" y2="945" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="1060" y1="760" x2="1275" y2="875" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="1060" y1="760" x2="1285" y2="645" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="1060" y1="760" x2="1060" y2="995" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="1860" y1="760" x2="1665" y2="625" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="1860" y1="760" x2="1860" y2="595" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="1860" y1="760" x2="2050" y2="635" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="1860" y1="760" x2="2075" y2="760" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="1860" y1="760" x2="2045" y2="895" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="1860" y1="760" x2="1860" y2="945" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="1860" y1="760" x2="1670" y2="905" stroke="#1e293b" stroke-width="1.8"/>
+  <path d="M 280 288 L 280 662" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+  <text x="302" y="318" font-family="DejaVu Sans" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">1</text>
+  <text x="302" y="642" font-family="DejaVu Sans" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">N</text>
+  <path d="M 280 1092 L 280 718" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+  <text x="302" y="1072" font-family="DejaVu Sans" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">1</text>
+  <text x="302" y="742" font-family="DejaVu Sans" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">N</text>
+  <path d="M 372 690 L 660 690 L 660 760 L 940 760" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+  <text x="395" y="675" font-family="DejaVu Sans" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">1</text>
+  <text x="920" y="745" font-family="DejaVu Sans" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">N</text>
+  <path d="M 1060 258 L 1060 732" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+  <text x="1082" y="286" font-family="DejaVu Sans" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">1</text>
+  <text x="1082" y="712" font-family="DejaVu Sans" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">N</text>
+  <path d="M 1860 258 L 1860 475 L 1470 475 L 1470 760 L 1180 760" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+  <text x="1882" y="288" font-family="DejaVu Sans" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">1</text>
+  <text x="1200" y="745" font-family="DejaVu Sans" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">N</text>
+  <path d="M 1180 760 L 1735 760" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+  <text x="1205" y="782" font-family="DejaVu Sans" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">1</text>
+  <text x="1710" y="782" font-family="DejaVu Sans" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">N</text>
+  <path d="M 280 718 L 280 1370 L 1860 1370 L 1860 788" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+  <text x="302" y="748" font-family="DejaVu Sans" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">1</text>
+  <text x="1882" y="815" font-family="DejaVu Sans" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">N</text>
+  <ellipse cx="120" cy="120" rx="88" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="120" y="125" font-family="DejaVu Sans" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle" text-decoration="underline">ID_department</text>
+  <ellipse cx="280" cy="95" rx="78" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="280" y="100" font-family="DejaVu Sans" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle">Name</text>
+  <ellipse cx="440" cy="120" rx="78" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="440" y="125" font-family="DejaVu Sans" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle">Code</text>
+  <ellipse cx="100" cy="540" rx="88" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="100" y="545" font-family="DejaVu Sans" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle" text-decoration="underline">ID_employee</text>
+  <ellipse cx="90" cy="650" rx="78" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="90" y="655" font-family="DejaVu Sans" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle">Full_name</text>
+  <ellipse cx="90" cy="760" rx="78" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="90" y="765" font-family="DejaVu Sans" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle">Email</text>
+  <ellipse cx="110" cy="865" rx="78" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="110" y="870" font-family="DejaVu Sans" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle">Phone</text>
+  <ellipse cx="480" cy="595" rx="88" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="480" y="600" font-family="DejaVu Sans" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle" font-style="italic">ID_department</text>
+  <ellipse cx="480" cy="785" rx="82" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="480" y="790" font-family="DejaVu Sans" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle" font-style="italic">ID_position</text>
+  <ellipse cx="120" cy="1255" rx="82" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="120" y="1260" font-family="DejaVu Sans" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle" text-decoration="underline">ID_position</text>
+  <ellipse cx="280" cy="1290" rx="78" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="280" y="1295" font-family="DejaVu Sans" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle">Title</text>
+  <ellipse cx="445" cy="1255" rx="82" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="445" y="1260" font-family="DejaVu Sans" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle">Access_level</text>
+  <ellipse cx="860" cy="95" rx="84" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="860" y="100" font-family="DejaVu Sans" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle" text-decoration="underline">ID_template</text>
+  <ellipse cx="1060" cy="75" rx="92" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="1060" y="80" font-family="DejaVu Sans" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle">Template_name</text>
+  <ellipse cx="1260" cy="95" rx="78" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="1260" y="100" font-family="DejaVu Sans" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle">Format</text>
+  <ellipse cx="1290" cy="230" rx="78" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="1290" y="235" font-family="DejaVu Sans" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle">Version</text>
+  <ellipse cx="1660" cy="95" rx="78" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="1660" y="100" font-family="DejaVu Sans" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle" text-decoration="underline">ID_period</text>
+  <ellipse cx="1860" cy="75" rx="84" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="1860" y="80" font-family="DejaVu Sans" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle">Period_name</text>
+  <ellipse cx="2060" cy="95" rx="78" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="2060" y="100" font-family="DejaVu Sans" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle">Start_date</text>
+  <ellipse cx="2075" cy="230" rx="78" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="2075" y="235" font-family="DejaVu Sans" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle">End_date</text>
+  <ellipse cx="2045" cy="360" rx="78" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="2045" y="365" font-family="DejaVu Sans" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle">Status</text>
+  <ellipse cx="845" cy="625" rx="84" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="845" y="630" font-family="DejaVu Sans" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle" text-decoration="underline">ID_document</text>
+  <ellipse cx="820" cy="730" rx="82" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="820" y="735" font-family="DejaVu Sans" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle">Doc_number</text>
+  <ellipse cx="830" cy="855" rx="82" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="830" y="860" font-family="DejaVu Sans" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle">Created_at</text>
+  <ellipse cx="960" cy="945" rx="78" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="960" y="950" font-family="DejaVu Sans" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle">Status</text>
+  <ellipse cx="1140" cy="945" rx="78" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="1140" y="950" font-family="DejaVu Sans" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle">File_path</text>
+  <ellipse cx="1275" cy="875" rx="84" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="1275" y="880" font-family="DejaVu Sans" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle" font-style="italic">ID_template</text>
+  <ellipse cx="1285" cy="645" rx="78" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="1285" y="650" font-family="DejaVu Sans" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle" font-style="italic">ID_period</text>
+  <ellipse cx="1060" cy="995" rx="88" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="1060" y="1000" font-family="DejaVu Sans" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle" font-style="italic">ID_employee</text>
+  <ellipse cx="1665" cy="625" rx="84" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="1665" y="630" font-family="DejaVu Sans" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle" text-decoration="underline">ID_approval</text>
+  <ellipse cx="1860" cy="595" rx="84" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="1860" y="600" font-family="DejaVu Sans" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle">Step_number</text>
+  <ellipse cx="2050" cy="635" rx="78" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="2050" y="640" font-family="DejaVu Sans" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle">Decision</text>
+  <ellipse cx="2075" cy="760" rx="78" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="2075" y="765" font-family="DejaVu Sans" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle">Comment</text>
+  <ellipse cx="2045" cy="895" rx="84" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="2045" y="900" font-family="DejaVu Sans" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle">Decision_date</text>
+  <ellipse cx="1860" cy="945" rx="84" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="1860" y="950" font-family="DejaVu Sans" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle" font-style="italic">ID_document</text>
+  <ellipse cx="1670" cy="905" rx="88" ry="26" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="1670" y="910" font-family="DejaVu Sans" font-size="14" font-weight="500" fill="#0f172a" text-anchor="middle" font-style="italic">ID_employee</text>
+  <polygon points="280,433 362,475 280,517 198,475" fill="#f4b084" stroke="#c55a11" stroke-width="2.2"/>
+  <text x="280" y="480" font-family="DejaVu Sans" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle">включает</text>
+  <polygon points="280,863 362,905 280,947 198,905" fill="#f4b084" stroke="#c55a11" stroke-width="2.2"/>
+  <text x="280" y="910" font-family="DejaVu Sans" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle">занимает</text>
+  <polygon points="660,683 742,725 660,767 578,725" fill="#f4b084" stroke="#c55a11" stroke-width="2.2"/>
+  <text x="660" y="730" font-family="DejaVu Sans" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle">формирует</text>
+  <polygon points="1060,433 1142,475 1060,517 978,475" fill="#f4b084" stroke="#c55a11" stroke-width="2.2"/>
+  <text x="1060" y="480" font-family="DejaVu Sans" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle">определяет</text>
+  <polygon points="1470,433 1552,475 1470,517 1388,475" fill="#f4b084" stroke="#c55a11" stroke-width="2.2"/>
+  <text x="1470" y="480" font-family="DejaVu Sans" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle">охватывает</text>
+  <polygon points="1470,718 1552,760 1470,802 1388,760" fill="#f4b084" stroke="#c55a11" stroke-width="2.2"/>
+  <text x="1470" y="765" font-family="DejaVu Sans" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle">согласуется</text>
+  <polygon points="1060,1328 1142,1370 1060,1412 978,1370" fill="#f4b084" stroke="#c55a11" stroke-width="2.2"/>
+  <text x="1060" y="1375" font-family="DejaVu Sans" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle">визирует</text>
+  <rect x="180.0" y="232.0" width="200" height="56" rx="4" fill="#a9d08e" stroke="#385723" stroke-width="2.4"/>
+  <text x="280" y="266" font-family="DejaVu Sans" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">Подразделение</text>
+  <rect x="187.5" y="662.0" width="185" height="56" rx="4" fill="#a9d08e" stroke="#385723" stroke-width="2.4"/>
+  <text x="280" y="696" font-family="DejaVu Sans" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">Сотрудник</text>
+  <rect x="187.5" y="1092.0" width="185" height="56" rx="4" fill="#a9d08e" stroke="#385723" stroke-width="2.4"/>
+  <text x="280" y="1126" font-family="DejaVu Sans" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">Должность</text>
+  <rect x="955.0" y="202.0" width="210" height="56" rx="4" fill="#a9d08e" stroke="#385723" stroke-width="2.4"/>
+  <text x="1060" y="236" font-family="DejaVu Sans" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">Шаблон отчёта</text>
+  <rect x="1747.5" y="202.0" width="225" height="56" rx="4" fill="#a9d08e" stroke="#385723" stroke-width="2.4"/>
+  <text x="1860" y="236" font-family="DejaVu Sans" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">Отчётный период</text>
+  <rect x="940.0" y="732.0" width="240" height="56" rx="4" fill="#a9d08e" stroke="#385723" stroke-width="2.4"/>
+  <text x="1060" y="766" font-family="DejaVu Sans" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">Отчётный документ</text>
+  <rect x="1735.0" y="732.0" width="250" height="56" rx="4" fill="#a9d08e" stroke="#385723" stroke-width="2.4"/>
+  <text x="1860" y="766" font-family="DejaVu Sans" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">История согласования</text>
+  <rect x="70" y="1445" width="26" height="20" rx="2" fill="#a9d08e" stroke="#385723" stroke-width="2"/>
+  <text x="106" y="1461" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b" text-anchor="start">Сущность БД (7 таблиц, 3НФ)</text>
+  <ellipse cx="440" cy="1455" rx="18" ry="11" fill="#9bc2e6" stroke="#2f5597" stroke-width="2"/>
+  <text x="470" y="1461" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b" text-anchor="start">Атрибут (PK подчёркнут, FK курсив)</text>
+  <polygon points="860,1443 880,1455 860,1467 840,1455" fill="#f4b084" stroke="#c55a11" stroke-width="2"/>
+  <text x="892" y="1461" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#1e293b" text-anchor="start">Связь с кардинальностью (1:N)</text>
+</svg>

@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1">
+  <uml:Model xmi:id="Model_TrainTickets" name="ИС Учет продаж железнодорожных билетов">
+    <packagedElement xmi:type="uml:PrimitiveType" xmi:id="Type_String" name="String"/>
+    <packagedElement xmi:type="uml:PrimitiveType" xmi:id="Type_Int" name="int"/>
+    <packagedElement xmi:type="uml:PrimitiveType" xmi:id="Type_Decimal" name="Decimal"/>
+    <packagedElement xmi:type="uml:PrimitiveType" xmi:id="Type_Date" name="Date"/>
+    <packagedElement xmi:type="uml:PrimitiveType" xmi:id="Type_DateTime" name="DateTime"/>
+    <packagedElement xmi:type="uml:PrimitiveType" xmi:id="Type_Boolean" name="Boolean"/>
+
+    <!-- Package 1: Use Case Model (4 actors, 13 use cases) -->
+    <packagedElement xmi:type="uml:Package" xmi:id="Pkg_UseCase" name="Диаграмма прецедентов">
+      <packagedElement xmi:type="uml:Actor" xmi:id="Actor_Director" name="Начальник билетного центра"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="Actor_SeniorCashier" name="Старший кассир"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="Actor_Cashier" name="Билетный кассир"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="Actor_Passenger" name="Пассажир"/>
+
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_ManageTariffs" name="Управление тарифными планами и типами вагонов"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_ControlReports" name="Утверждение сводной финансовой отчётности"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_AnalyzeLoad" name="Анализ пассажиропотока и загрузки рейсов"/>
+
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_ManageShifts" name="Управление сменами кассиров и распределением касс"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_ShiftReport" name="Формирование сменного отчёта кассы"/>
+
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_SearchTrip" name="Поиск рейсов и проверка наличия свободных мест"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_SellTicket" name="Оформление и продажа билета">
+        <include xmi:type="uml:Include" xmi:id="Inc_Sell_Pay" addition="UC_AcceptPayment"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_AcceptPayment" name="Приём оплаты и печать фискального чека"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_ReturnTicket" name="Оформление возврата билета">
+        <extend xmi:type="uml:Extend" xmi:id="Ext_Return_Sell" extendedCase="UC_SellTicket"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_ViewSchedule" name="Просмотр расписания поездов и стоимости проезда"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_BookTicket" name="Предварительное бронирование билета">
+        <include xmi:type="uml:Include" xmi:id="Inc_Book_View" addition="UC_ViewSchedule"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_OnlinePay" name="Безналичная оплата бронирования онлайн">
+        <extend xmi:type="uml:Extend" xmi:id="Ext_OnlinePay_Book" extendedCase="UC_BookTicket"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_BoardingCheck" name="Проверка электронного билета и документов при посадке"/>
+
+      <!-- Associations Use Case -->
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_1"><memberEnd xmi:idref="E_UC1_A"/><memberEnd xmi:idref="E_UC1_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC1_A" type="Actor_Director" association="Assoc_UC_1"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC1_B" type="UC_ManageTariffs" association="Assoc_UC_1"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_2"><memberEnd xmi:idref="E_UC2_A"/><memberEnd xmi:idref="E_UC2_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC2_A" type="Actor_Director" association="Assoc_UC_2"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC2_B" type="UC_ControlReports" association="Assoc_UC_2"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_3"><memberEnd xmi:idref="E_UC3_A"/><memberEnd xmi:idref="E_UC3_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC3_A" type="Actor_Director" association="Assoc_UC_3"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC3_B" type="UC_AnalyzeLoad" association="Assoc_UC_3"/></packagedElement>
+
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_4"><memberEnd xmi:idref="E_UC4_A"/><memberEnd xmi:idref="E_UC4_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC4_A" type="Actor_SeniorCashier" association="Assoc_UC_4"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC4_B" type="UC_ManageShifts" association="Assoc_UC_4"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_5"><memberEnd xmi:idref="E_UC5_A"/><memberEnd xmi:idref="E_UC5_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC5_A" type="Actor_SeniorCashier" association="Assoc_UC_5"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC5_B" type="UC_ShiftReport" association="Assoc_UC_5"/></packagedElement>
+
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_6"><memberEnd xmi:idref="E_UC6_A"/><memberEnd xmi:idref="E_UC6_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC6_A" type="Actor_Cashier" association="Assoc_UC_6"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC6_B" type="UC_SearchTrip" association="Assoc_UC_6"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_7"><memberEnd xmi:idref="E_UC7_A"/><memberEnd xmi:idref="E_UC7_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC7_A" type="Actor_Cashier" association="Assoc_UC_7"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC7_B" type="UC_SellTicket" association="Assoc_UC_7"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_8"><memberEnd xmi:idref="E_UC8_A"/><memberEnd xmi:idref="E_UC8_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC8_A" type="Actor_Cashier" association="Assoc_UC_8"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC8_B" type="UC_ReturnTicket" association="Assoc_UC_8"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_9"><memberEnd xmi:idref="E_UC9_A"/><memberEnd xmi:idref="E_UC9_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC9_A" type="Actor_Cashier" association="Assoc_UC_9"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC9_B" type="UC_ShiftReport" association="Assoc_UC_9"/></packagedElement>
+
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_10"><memberEnd xmi:idref="E_UC10_A"/><memberEnd xmi:idref="E_UC10_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC10_A" type="Actor_Passenger" association="Assoc_UC_10"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC10_B" type="UC_ViewSchedule" association="Assoc_UC_10"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_11"><memberEnd xmi:idref="E_UC11_A"/><memberEnd xmi:idref="E_UC11_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC11_A" type="Actor_Passenger" association="Assoc_UC_11"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC11_B" type="UC_BookTicket" association="Assoc_UC_11"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_12"><memberEnd xmi:idref="E_UC12_A"/><memberEnd xmi:idref="E_UC12_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC12_A" type="Actor_Passenger" association="Assoc_UC_12"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC12_B" type="UC_BoardingCheck" association="Assoc_UC_12"/></packagedElement>
+    </packagedElement>
+
+    <!-- Package 2: Class Model (12 classes) -->
+    <packagedElement xmi:type="uml:Package" xmi:id="Pkg_Class" name="Диаграмма классов">
+
+      <!-- 1. Position -->
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Position" name="Должность">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Pos_1" name="ID_position" type="Type_Int" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Pos_2" name="Title" type="Type_String" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Pos_3" name="Salary" type="Type_Decimal" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Pos_4" name="Comment" type="Type_String" visibility="private"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="O_Pos_1" name="getSalary"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="O_Pos_2" name="updateTitle"/>
+      </packagedElement>
+
+      <!-- 2. Employee -->
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Employee" name="Сотрудник">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Emp_1" name="ID_employee" type="Type_Int" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Emp_2" name="FCs" type="Type_String" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Emp_3" name="PhoneNumber" type="Type_String" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Emp_4" name="Mail" type="Type_String" visibility="private"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="O_Emp_1" name="openShift"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="O_Emp_2" name="closeShift"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="O_Emp_3" name="printShiftReport"/>
+      </packagedElement>
+
+      <!-- 3. Passenger -->
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Passenger" name="Пассажир">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Pas_1" name="ID_passenger" type="Type_Int" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Pas_2" name="FCs" type="Type_String" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Pas_3" name="PassportSeriesNumber" type="Type_String" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Pas_4" name="PhoneNumber" type="Type_String" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Pas_5" name="DateOfBirth" type="Type_Date" visibility="private"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="O_Pas_1" name="bookTicket"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="O_Pas_2" name="cancelBooking"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="O_Pas_3" name="getTravelHistory"/>
+      </packagedElement>
+
+      <!-- 4. Train -->
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Train" name="Поезд">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Trn_1" name="ID_train" type="Type_Int" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Trn_2" name="TrainNumber" type="Type_String" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Trn_3" name="TrainType" type="Type_String" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Trn_4" name="TotalCarriages" type="Type_Int" visibility="private"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="O_Trn_1" name="getTrainInfo"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="O_Trn_2" name="checkCapacity"/>
+      </packagedElement>
+
+      <!-- 5. Carriage -->
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Carriage" name="Вагон">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Crg_1" name="ID_carriage" type="Type_Int" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Crg_2" name="CarriageNumber" type="Type_Int" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Crg_3" name="CarriageType" type="Type_String" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Crg_4" name="TotalSeats" type="Type_Int" visibility="private"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="O_Crg_1" name="getAvailableSeats"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="O_Crg_2" name="lockSeat"/>
+      </packagedElement>
+
+      <!-- 6. Seat -->
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Seat" name="МестоВВагоне">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Set_1" name="ID_seat" type="Type_Int" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Set_2" name="CarriageNumber" type="Type_Int" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Set_3" name="SeatNumber" type="Type_Int" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Set_4" name="Status" type="Type_String" visibility="private"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="O_Set_1" name="reserveSeat"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="O_Set_2" name="releaseSeat"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="O_Set_3" name="checkStatus"/>
+      </packagedElement>
+
+      <!-- 7. RouteTrip -->
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_RouteTrip" name="Рейс">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Trp_1" name="ID_trip" type="Type_Int" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Trp_2" name="DepartureStation" type="Type_String" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Trp_3" name="DestinationStation" type="Type_String" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Trp_4" name="DepartureTime" type="Type_DateTime" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Trp_5" name="ArrivalTime" type="Type_DateTime" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Trp_6" name="BasePrice" type="Type_Decimal" visibility="private"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="O_Trp_1" name="calculateTripDuration"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="O_Trp_2" name="getAvailableSeats"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="O_Trp_3" name="updateSchedule"/>
+      </packagedElement>
+
+      <!-- 8. Ticket -->
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Ticket" name="Билет">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Tkt_1" name="ID_ticket" type="Type_Int" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Tkt_2" name="TicketNumber" type="Type_String" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Tkt_3" name="PurchaseTime" type="Type_DateTime" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Tkt_4" name="Price" type="Type_Decimal" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Tkt_5" name="PaymentMethod" type="Type_String" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Tkt_6" name="Status" type="Type_String" visibility="private"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="O_Tkt_1" name="issueTicket"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="O_Tkt_2" name="cancelTicket"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="O_Tkt_3" name="validateTicket"/>
+      </packagedElement>
+
+      <!-- 9. Payment (Abstract) -->
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Payment" name="Платёж" isAbstract="true">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Pay_1" name="ID_payment" type="Type_Int" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Pay_2" name="Amount" type="Type_Decimal" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Pay_3" name="PaymentTime" type="Type_DateTime" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Pay_4" name="Status" type="Type_String" visibility="private"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="O_Pay_1" name="processPayment"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="O_Pay_2" name="issueReceipt"/>
+      </packagedElement>
+
+      <!-- 10. CashPayment -->
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Cash" name="НаличныйПлатёж">
+        <generalization xmi:type="uml:Generalization" xmi:id="Gen_Cash" general="Cls_Payment"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Csh_1" name="ReceiptNumber" type="Type_String" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Csh_2" name="CashReceived" type="Type_Decimal" visibility="private"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="O_Csh_1" name="giveChange"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="O_Csh_2" name="processPayment"/>
+      </packagedElement>
+
+      <!-- 11. CardPayment -->
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Card" name="БезналичныйПлатёж">
+        <generalization xmi:type="uml:Generalization" xmi:id="Gen_Card" general="Cls_Payment"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Crd_1" name="CardNumber" type="Type_String" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Crd_2" name="AuthCode" type="Type_String" visibility="private"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="O_Crd_1" name="authorizeTransaction"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="O_Crd_2" name="processPayment"/>
+      </packagedElement>
+
+      <!-- 12. Refund -->
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Refund" name="ВозвратБилета">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Ref_1" name="ID_refund" type="Type_Int" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Ref_2" name="RefundTime" type="Type_DateTime" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Ref_3" name="DeductedAmount" type="Type_Decimal" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Ref_4" name="RefundAmount" type="Type_Decimal" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="A_Ref_5" name="Reason" type="Type_String" visibility="private"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="O_Ref_1" name="calculatePenalty"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="O_Ref_2" name="approveRefund"/>
+      </packagedElement>
+
+      <!-- Class Associations -->
+      <packagedElement xmi:type="uml:Association" xmi:id="As_Pos_Emp" name="занимает">
+        <memberEnd xmi:idref="E_PE_1"/><memberEnd xmi:idref="E_PE_2"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="E_PE_1" type="Cls_Position" association="As_Pos_Emp"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="E_PE_2" type="Cls_Employee" association="As_Pos_Emp"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Association" xmi:id="As_Emp_Tkt" name="оформляет">
+        <memberEnd xmi:idref="E_ET_1"/><memberEnd xmi:idref="E_ET_2"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="E_ET_1" type="Cls_Employee" association="As_Emp_Tkt"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="E_ET_2" type="Cls_Ticket" association="As_Emp_Tkt"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Association" xmi:id="As_Pas_Tkt" name="приобретает">
+        <memberEnd xmi:idref="E_PT_1"/><memberEnd xmi:idref="E_PT_2"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="E_PT_1" type="Cls_Passenger" association="As_Pas_Tkt"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="E_PT_2" type="Cls_Ticket" association="As_Pas_Tkt"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Association" xmi:id="As_Trn_Crg" name="включает">
+        <memberEnd xmi:idref="E_TC_1"/><memberEnd xmi:idref="E_TC_2"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="E_TC_1" type="Cls_Train" aggregation="composite" association="As_Trn_Crg"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="E_TC_2" type="Cls_Carriage" association="As_Trn_Crg"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Association" xmi:id="As_Crg_Set" name="содержит">
+        <memberEnd xmi:idref="E_CS_1"/><memberEnd xmi:idref="E_CS_2"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="E_CS_1" type="Cls_Carriage" aggregation="composite" association="As_Crg_Set"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="E_CS_2" type="Cls_Seat" association="As_Crg_Set"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Association" xmi:id="As_Trn_Trp" name="назначается">
+        <memberEnd xmi:idref="E_TT_1"/><memberEnd xmi:idref="E_TT_2"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="E_TT_1" type="Cls_Train" association="As_Trn_Trp"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="E_TT_2" type="Cls_RouteTrip" association="As_Trn_Trp"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Association" xmi:id="As_Trp_Tkt" name="относится">
+        <memberEnd xmi:idref="E_TpTk_1"/><memberEnd xmi:idref="E_TpTk_2"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="E_TpTk_1" type="Cls_RouteTrip" association="As_Trp_Tkt"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="E_TpTk_2" type="Cls_Ticket" association="As_Trp_Tkt"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Association" xmi:id="As_Set_Tkt" name="бронирует">
+        <memberEnd xmi:idref="E_ST_1"/><memberEnd xmi:idref="E_ST_2"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="E_ST_1" type="Cls_Seat" association="As_Set_Tkt"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="E_ST_2" type="Cls_Ticket" association="As_Set_Tkt"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Association" xmi:id="As_Tkt_Pay" name="оплачивается">
+        <memberEnd xmi:idref="E_TkP_1"/><memberEnd xmi:idref="E_TkP_2"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="E_TkP_1" type="Cls_Ticket" aggregation="composite" association="As_Tkt_Pay"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="E_TkP_2" type="Cls_Payment" association="As_Tkt_Pay"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Association" xmi:id="As_Tkt_Ref" name="возвращается">
+        <memberEnd xmi:idref="E_TkR_1"/><memberEnd xmi:idref="E_TkR_2"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="E_TkR_1" type="Cls_Ticket" association="As_Tkt_Ref"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="E_TkR_2" type="Cls_Refund" association="As_Tkt_Ref"/>
+      </packagedElement>
+
+    </packagedElement>
+  </uml:Model>
+</xmi:XMI>

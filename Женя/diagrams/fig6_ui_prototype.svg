@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="1200" height="680" fill="#F4F6F9"/>
+  <!-- Left Window: АРМ Контролёра КПП -->
+  <rect x="24" y="24" width="690" height="632" rx="10" fill="#FFFFFF" stroke="#B8C4D4" stroke-width="2"/>
+  <rect x="24" y="24" width="690" height="44" rx="10" fill="#1E3A5F"/>
+  <rect x="24" y="52" width="690" height="16" fill="#1E3A5F"/>
+  <text x="44" y="52" fill="#FFFFFF" font-size="16" font-weight="bold">АРМ контролёра КПП — Мониторинг парковочных зон</text>
+  <circle cx="674" cy="46" r="6" fill="#EF4444"/><circle cx="654" cy="46" r="6" fill="#F59E0B"/><circle cx="634" cy="46" r="6" fill="#22C55E"/>
+
+  <!-- Top Nav Tabs -->
+  <rect x="42" y="82" width="130" height="32" rx="6" fill="#2563EB"/>
+  <text x="107" y="103" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold">Карта мест</text>
+  <rect x="182" y="82" width="130" height="32" rx="6" fill="#E2E8F0"/>
+  <text x="247" y="103" text-anchor="middle" fill="#334155" font-size="13">Въезд / Выезд</text>
+  <rect x="322" y="82" width="130" height="32" rx="6" fill="#E2E8F0"/>
+  <text x="387" y="103" text-anchor="middle" fill="#334155" font-size="13">Абонементы</text>
+  <rect x="462" y="82" width="130" height="32" rx="6" fill="#E2E8F0"/>
+  <text x="527" y="103" text-anchor="middle" fill="#334155" font-size="13">Сменный отчёт</text>
+
+  <!-- Parking Zone Grid -->
+  <rect x="42" y="128" width="654" height="230" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="56" y="150" fill="#1E293B" font-size="13" font-weight="bold">Сектор A (легковые ТС) — свободно: 4 из 10</text>
+  <g font-size="12" font-weight="bold" text-anchor="middle">
+    <rect x="56" y="164" width="112" height="62" rx="6" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="112" y="190" fill="#166534">A-01</text><text x="112" y="210" fill="#15803D" font-size="11" font-weight="normal">Свободно</text>
+    <rect x="180" y="164" width="112" height="62" rx="6" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+    <text x="236" y="190" fill="#991B1B">A-02</text><text x="236" y="210" fill="#B91C1C" font-size="11" font-weight="normal">А123ВС777</text>
+    <rect x="304" y="164" width="112" height="62" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="360" y="190" fill="#1E40AF">A-03</text><text x="360" y="210" fill="#1D4ED8" font-size="11" font-weight="normal">Абонемент</text>
+    <rect x="428" y="164" width="112" height="62" rx="6" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+    <text x="484" y="190" fill="#991B1B">A-04</text><text x="484" y="210" fill="#B91C1C" font-size="11" font-weight="normal">К450МН190</text>
+    <rect x="552" y="164" width="112" height="62" rx="6" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="608" y="190" fill="#166534">A-05</text><text x="608" y="210" fill="#15803D" font-size="11" font-weight="normal">Свободно</text>
+
+    <rect x="56" y="242" width="112" height="62" rx="6" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+    <text x="112" y="268" fill="#991B1B">A-06</text><text x="112" y="288" fill="#B91C1C" font-size="11" font-weight="normal">М702ОР799</text>
+    <rect x="180" y="242" width="112" height="62" rx="6" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="236" y="268" fill="#166534">A-07</text><text x="236" y="288" fill="#15803D" font-size="11" font-weight="normal">Свободно</text>
+    <rect x="304" y="242" width="112" height="62" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="360" y="268" fill="#1E40AF">A-08</text><text x="360" y="288" fill="#1D4ED8" font-size="11" font-weight="normal">Абонемент</text>
+    <rect x="428" y="242" width="112" height="62" rx="6" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+    <text x="484" y="268" fill="#991B1B">A-09</text><text x="484" y="288" fill="#B91C1C" font-size="11" font-weight="normal">Т881АА77</text>
+    <rect x="552" y="242" width="112" height="62" rx="6" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="608" y="268" fill="#166534">A-10</text><text x="608" y="288" fill="#15803D" font-size="11" font-weight="normal">Свободно</text>
+  </g>
+  <rect x="56" y="322" width="14" height="14" rx="2" fill="#DCFCE7" stroke="#16A34A"/><text x="76" y="334" font-size="11" fill="#475569">Свободно</text>
+  <rect x="160" y="322" width="14" height="14" rx="2" fill="#FEE2E2" stroke="#DC2626"/><text x="180" y="334" font-size="11" fill="#475569">Занято</text>
+  <rect x="245" y="322" width="14" height="14" rx="2" fill="#DBEAFE" stroke="#2563EB"/><text x="265" y="334" font-size="11" fill="#475569">Абонемент</text>
+
+  <!-- Active Sessions Table -->
+  <text x="44" y="384" fill="#1E293B" font-size="13" font-weight="bold">Активные парковочные сессии (текущая смена)</text>
+  <rect x="42" y="394" width="654" height="244" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="42" y="394" width="654" height="30" rx="6" fill="#E2E8F0"/>
+  <g font-size="12" font-weight="bold" fill="#1E293B">
+    <text x="54" y="414">Госномер</text><text x="170" y="414">Марка ТС</text><text x="305" y="414">Место</text><text x="380" y="414">Въезд</text><text x="485" y="414">Тариф</text><text x="595" y="414">Статус</text>
+  </g>
+  <g font-size="12" fill="#334155">
+    <text x="54" y="446">А123ВС777</text><text x="170" y="446">Kia Rio</text><text x="305" y="446">A-02</text><text x="380" y="446">10:15</text><text x="485" y="446">Почасовой</text><text x="595" y="446" fill="#DC2626">На стоянке</text>
+    <line x1="50" y1="460" x2="688" y2="460" stroke="#E2E8F0"/>
+    <text x="54" y="484">К450МН190</text><text x="170" y="484">Toyota Camry</text><text x="305" y="484">A-04</text><text x="380" y="484">11:40</text><text x="485" y="484">Посуточный</text><text x="595" y="484" fill="#DC2626">На стоянке</text>
+    <line x1="50" y1="498" x2="688" y2="498" stroke="#E2E8F0"/>
+    <text x="54" y="522">М702ОР799</text><text x="170" y="522">VW Tiguan</text><text x="305" y="522">A-06</text><text x="380" y="522">12:05</text><text x="485" y="522">Почасовой</text><text x="595" y="522" fill="#DC2626">На стоянке</text>
+    <line x1="50" y1="536" x2="688" y2="536" stroke="#E2E8F0"/>
+    <text x="54" y="560">Е311КХ777</text><text x="170" y="560">Skoda Octavia</text><text x="305" y="560">A-03</text><text x="380" y="560">08:30</text><text x="485" y="560">Абонемент</text><text x="595" y="560" fill="#2563EB">Активен</text>
+  </g>
+  <text x="54" y="618" fill="#64748B" font-size="11">Оператор смены: Петров И.С. • Шлагбаум КПП №1: Автомат</text>
+
+  <!-- Right Window: Форма регистрации въезда/выезда и оплаты -->
+  <rect x="734" y="24" width="442" height="632" rx="10" fill="#FFFFFF" stroke="#B8C4D4" stroke-width="2"/>
+  <rect x="734" y="24" width="442" height="44" rx="10" fill="#0F766E"/>
+  <rect x="734" y="52" width="442" height="16" fill="#0F766E"/>
+  <text x="754" y="52" fill="#FFFFFF" font-size="16" font-weight="bold">Прототип формы: Регистрация и расчёт</text>
+
+  <g font-size="12" fill="#334155">
+    <text x="756" y="96" font-weight="bold">Государственный номер ТС *</text>
+    <rect x="756" y="104" width="398" height="34" rx="5" fill="#F8FAFC" stroke="#94A3B8"/>
+    <text x="768" y="126" font-size="14" fill="#0F172A">А 123 ВС 777</text>
+
+    <text x="756" y="160" font-weight="bold">Клиент / Владелец</text>
+    <rect x="756" y="168" width="398" height="34" rx="5" fill="#F8FAFC" stroke="#94A3B8"/>
+    <text x="768" y="190" font-size="13" fill="#0F172A">Соколов Алексей Викторович</text>
+
+    <text x="756" y="224" font-weight="bold">Машино-место</text>
+    <rect x="756" y="232" width="190" height="34" rx="5" fill="#F8FAFC" stroke="#94A3B8"/>
+    <text x="768" y="254">Сектор A, место A-02</text>
+
+    <text x="964" y="224" font-weight="bold">Тарифный план</text>
+    <rect x="964" y="232" width="190" height="34" rx="5" fill="#F8FAFC" stroke="#94A3B8"/>
+    <text x="976" y="254">Почасовой (150 ₽/ч)</text>
+
+    <text x="756" y="288" font-weight="bold">Время въезда</text>
+    <rect x="756" y="296" width="190" height="34" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+    <text x="768" y="318">12.11.2026  10:15</text>
+
+    <text x="964" y="288" font-weight="bold">Время выезда</text>
+    <rect x="964" y="296" width="190" height="34" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+    <text x="976" y="318">12.11.2026  14:15</text>
+
+    <rect x="756" y="352" width="398" height="92" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+    <text x="774" y="378" font-size="13" fill="#065F46" font-weight="bold">ИТОГОВЫЙ РАСЧЁТ СЕССИИ</text>
+    <text x="774" y="402" font-size="12" fill="#047857">Длительность: 4 ч. 00 мин. • Абонемент: не применяется</text>
+    <text x="774" y="430" font-size="18" fill="#064E3B" font-weight="bold">К оплате: 600,00 ₽</text>
+
+    <text x="756" y="472" font-weight="bold">Способ оплаты</text>
+    <rect x="756" y="482" width="190" height="34" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="851" y="504" text-anchor="middle" fill="#1D4ED8" font-weight="bold">Банковская карта</text>
+    <rect x="964" y="482" width="190" height="34" rx="5" fill="#F8FAFC" stroke="#94A3B8"/>
+    <text x="1059" y="504" text-anchor="middle" fill="#475569">Наличные</text>
+
+    <rect x="756" y="542" width="398" height="42" rx="7" fill="#16A34A"/>
+    <text x="955" y="568" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="bold">Провести оплату и открыть шлагбаум</text>
+
+    <rect x="756" y="596" width="192" height="36" rx="6" fill="#E2E8F0"/>
+    <text x="852" y="619" text-anchor="middle" fill="#334155" font-weight="bold">Печать чека</text>
+    <rect x="962" y="596" width="192" height="36" rx="6" fill="#FEE2E2"/>
+    <text x="1058" y="619" text-anchor="middle" fill="#B91C1C" font-weight="bold">Отмена</text>
+  </g>
+</svg>

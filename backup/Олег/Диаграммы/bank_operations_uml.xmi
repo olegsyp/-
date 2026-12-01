@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <xmi:Documentation exporter="BankOpsModelBuilder" exporterVersion="1.0"/>
+  <uml:Model xmi:id="Model_BankOps" name="Управление банковскими операциями">
+    <packagedElement xmi:type="uml:Package" xmi:id="Pkg_UseCases" name="UseCase_Model">
+      <packagedElement xmi:type="uml:Actor" xmi:id="Actor_Manager" name="Управляющий отделением"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="Actor_Operator" name="Операционист"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="Actor_Client" name="Клиент"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="Actor_CreditSpec" name="Кредитный специалист"/>
+
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_Tariffs" name="Управление тарифами и лимитами"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_Staff" name="Контроль работы персонала"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_Reports" name="Анализ сводной отчётности"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_DailyRep" name="Формирование отчётов за день"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_Ident" name="Идентификация и регистрация клиента"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_Accounts" name="Открытие и ведение счетов и вкладов">
+        <include xmi:id="Inc_Acc_Ident" addition="UC_Ident"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_Cards" name="Выпуск и обслуживание банковских карт"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_Payments" name="Проведение платежей и кассовых операций"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_Balance" name="Просмотр баланса и выписки по счёту"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_Confirm" name="Подтверждение операции (SMS)"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_Transfer" name="Перевод денежных средств">
+        <include xmi:id="Inc_Trf_Conf" addition="UC_Confirm"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_Deposit" name="Открытие вклада или счёта"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_CloseDep" name="Досрочное закрытие вклада">
+        <extend xmi:id="Ext_Close_Dep" extendedCase="UC_Deposit"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_Scoring" name="Скоринг и проверка кредитной истории"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_CreditApp" name="Подача заявки на кредит">
+        <include xmi:id="Inc_App_Score" addition="UC_Scoring"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_CreditDoc" name="Оформление кредитного договора">
+        <include xmi:id="Inc_Doc_Score" addition="UC_Scoring"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_Schedule" name="Контроль графика погашения кредита"/>
+    </packagedElement>
+
+    <packagedElement xmi:type="uml:Package" xmi:id="Pkg_Classes" name="Class_Model">
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Client" name="Клиент">
+        <ownedAttribute xmi:id="Attr_C_1" name="idClient" visibility="private"/>
+        <ownedAttribute xmi:id="Attr_C_2" name="fio" visibility="private"/>
+        <ownedAttribute xmi:id="Attr_C_3" name="passportData" visibility="private"/>
+        <ownedAttribute xmi:id="Attr_C_4" name="phone" visibility="private"/>
+        <ownedAttribute xmi:id="Attr_C_5" name="registrationDate" visibility="private"/>
+        <ownedOperation xmi:id="Op_C_1" name="register"/>
+        <ownedOperation xmi:id="Op_C_2" name="openAccount"/>
+        <ownedOperation xmi:id="Op_C_3" name="submitCreditApp"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Employee" name="Сотрудник">
+        <ownedAttribute xmi:id="Attr_E_1" name="idEmployee" visibility="private"/>
+        <ownedAttribute xmi:id="Attr_E_2" name="fio" visibility="private"/>
+        <ownedAttribute xmi:id="Attr_E_3" name="position" visibility="private"/>
+        <ownedAttribute xmi:id="Attr_E_4" name="phone" visibility="private"/>
+        <ownedAttribute xmi:id="Attr_E_5" name="email" visibility="private"/>
+        <ownedOperation xmi:id="Op_E_1" name="authenticate"/>
+        <ownedOperation xmi:id="Op_E_2" name="serveClient"/>
+        <ownedOperation xmi:id="Op_E_3" name="generateReport"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Account" name="БанковскийСчёт">
+        <ownedAttribute xmi:id="Attr_A_1" name="idAccount" visibility="private"/>
+        <ownedAttribute xmi:id="Attr_A_2" name="accountNumber" visibility="private"/>
+        <ownedAttribute xmi:id="Attr_A_3" name="balance" visibility="private"/>
+        <ownedAttribute xmi:id="Attr_A_4" name="currency" visibility="private"/>
+        <ownedAttribute xmi:id="Attr_A_5" name="status" visibility="private"/>
+        <ownedOperation xmi:id="Op_A_1" name="open"/>
+        <ownedOperation xmi:id="Op_A_2" name="close"/>
+        <ownedOperation xmi:id="Op_A_3" name="getBalance"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_CurrentAcc" name="ТекущийСчёт">
+        <generalization xmi:id="Gen_Cur_Acc" general="Cls_Account"/>
+        <ownedAttribute xmi:id="Attr_CA_1" name="overdraftLimit" visibility="private"/>
+        <ownedOperation xmi:id="Op_CA_1" name="makePayment"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_DepositAcc" name="ДепозитныйВклад">
+        <generalization xmi:id="Gen_Dep_Acc" general="Cls_Account"/>
+        <ownedAttribute xmi:id="Attr_DA_1" name="interestRate" visibility="private"/>
+        <ownedAttribute xmi:id="Attr_DA_2" name="termMonths" visibility="private"/>
+        <ownedOperation xmi:id="Op_DA_1" name="calculateInterest"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Card" name="БанковскаяКарта">
+        <ownedAttribute xmi:id="Attr_Cd_1" name="idCard" visibility="private"/>
+        <ownedAttribute xmi:id="Attr_Cd_2" name="cardNumber" visibility="private"/>
+        <ownedAttribute xmi:id="Attr_Cd_3" name="cardType" visibility="private"/>
+        <ownedAttribute xmi:id="Attr_Cd_4" name="expiryDate" visibility="private"/>
+        <ownedOperation xmi:id="Op_Cd_1" name="activate"/>
+        <ownedOperation xmi:id="Op_Cd_2" name="block"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Operation" name="БанковскаяОперация">
+        <ownedAttribute xmi:id="Attr_O_1" name="idOperation" visibility="private"/>
+        <ownedAttribute xmi:id="Attr_O_2" name="operationType" visibility="private"/>
+        <ownedAttribute xmi:id="Attr_O_3" name="amount" visibility="private"/>
+        <ownedAttribute xmi:id="Attr_O_4" name="operationDate" visibility="private"/>
+        <ownedAttribute xmi:id="Attr_O_5" name="status" visibility="private"/>
+        <ownedOperation xmi:id="Op_O_1" name="execute"/>
+        <ownedOperation xmi:id="Op_O_2" name="cancel"/>
+        <ownedOperation xmi:id="Op_O_3" name="printReceipt"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Transfer" name="ДенежныйПеревод">
+        <generalization xmi:id="Gen_Trf_Op" general="Cls_Operation"/>
+        <ownedAttribute xmi:id="Attr_T_1" name="recipientAccount" visibility="private"/>
+        <ownedAttribute xmi:id="Attr_T_2" name="commission" visibility="private"/>
+        <ownedOperation xmi:id="Op_T_1" name="verifyRecipient"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_CreditPay" name="ПлатёжПоКредиту">
+        <generalization xmi:id="Gen_Pay_Op" general="Cls_Operation"/>
+        <ownedAttribute xmi:id="Attr_P_1" name="idCredit" visibility="private"/>
+        <ownedAttribute xmi:id="Attr_P_2" name="penaltyAmount" visibility="private"/>
+        <ownedOperation xmi:id="Op_P_1" name="recalculateDebt"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Credit" name="КредитныйДоговор">
+        <ownedAttribute xmi:id="Attr_Cr_1" name="idCredit" visibility="private"/>
+        <ownedAttribute xmi:id="Attr_Cr_2" name="loanAmount" visibility="private"/>
+        <ownedAttribute xmi:id="Attr_Cr_3" name="interestRate" visibility="private"/>
+        <ownedAttribute xmi:id="Attr_Cr_4" name="termMonths" visibility="private"/>
+        <ownedAttribute xmi:id="Attr_Cr_5" name="status" visibility="private"/>
+        <ownedOperation xmi:id="Op_Cr_1" name="approve"/>
+        <ownedOperation xmi:id="Op_Cr_2" name="calculateSchedule"/>
+        <ownedOperation xmi:id="Op_Cr_3" name="closeEarly"/>
+      </packagedElement>
+    </packagedElement>
+  </uml:Model>
+</xmi:XMI>

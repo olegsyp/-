@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_HR" targetNamespace="http://example.com/hr-department">
+  <bpmn:collaboration id="Collab_HR">
+    <bpmn:participant id="Part_Applicant" name="Соискатель / Сотрудник организации" processRef="Process_Applicant" />
+    <bpmn:participant id="Part_HR_System" name="Информационная система отдела кадров" processRef="Process_HR" />
+    <bpmn:messageFlow id="MF_Docs" name="Пакет документов" sourceRef="Part_Applicant" targetRef="Start_DocsSubmitted" />
+    <bpmn:messageFlow id="MF_Contract" name="Трудовой договор" sourceRef="Task_SignContract" targetRef="Part_Applicant" />
+  </bpmn:collaboration>
+
+  <bpmn:process id="Process_Applicant" isExecutable="false" />
+
+  <bpmn:process id="Process_HR" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_HR">
+      <bpmn:lane id="Lane_HR_Head" name="Начальник отдела кадров">
+        <bpmn:flowNodeRef>Start_VacancyReq</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ApproveCandidate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SignOrderT1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_OrderSigned</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_HR_Specialist" name="Специалист по кадрам">
+        <bpmn:flowNodeRef>Start_DocsSubmitted</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ReceiveDocs</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_RegisterPerson</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_CheckDocs</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SignContract</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_LNA</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_FillT2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Hired</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Timesheet" name="Табельщик">
+        <bpmn:flowNodeRef>Task_AssignTabNum</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AddToTimesheet</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_TimesheetUpdated</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_HR_Server" name="Сервер ИС «Отдел кадров»">
+        <bpmn:flowNodeRef>Task_AutoValidate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Start_TimerSync</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ExportPayroll</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_SyncDone</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+
+    <bpmn:startEvent id="Start_VacancyReq" name="Заявка на приём" />
+    <bpmn:task id="Task_ApproveCandidate" name="Согласование кандидата и условий приёма" />
+    <bpmn:task id="Task_SignOrderT1" name="Утверждение и подписание приказа Т-1" />
+    <bpmn:endEvent id="End_OrderSigned" name="Приказ утверждён" />
+
+    <bpmn:startEvent id="Start_DocsSubmitted" name="Подача документов" />
+    <bpmn:task id="Task_ReceiveDocs" name="Приём документов и анкетирование" />
+    <bpmn:task id="Task_RegisterPerson" name="Регистрация физлица и проверка в ИС" />
+    <bpmn:exclusiveGateway id="GW_CheckDocs" name="Данные корректны?" />
+    <bpmn:task id="Task_SignContract" name="Оформление трудового договора и согласий" />
+    <bpmn:task id="Task_LNA" name="Ознакомление с ЛНА и инструктажи" />
+    <bpmn:task id="Task_FillT2" name="Заполнение формы Т-2 и запись в эл. трудовую" />
+    <bpmn:endEvent id="End_Hired" name="Сотрудник оформлен" />
+
+    <bpmn:task id="Task_AssignTabNum" name="Присвоение таб. номера и рабочего графика" />
+    <bpmn:task id="Task_AddToTimesheet" name="Включение в табель учёта времени (Т-13)" />
+    <bpmn:endEvent id="End_TimesheetUpdated" name="Табель обновлён" />
+
+    <bpmn:task id="Task_AutoValidate" name="Авто-валидация ПДн, СНИЛС, ИНН и ставки ШР" />
+    <bpmn:intermediateCatchEvent id="Start_TimerSync" name="По расписанию">
+      <bpmn:timerEventDefinition />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:task id="Task_ExportPayroll" name="Формирование отчётности и экспорт в 1С / Бухгалтерию" />
+    <bpmn:endEvent id="End_SyncDone" name="Реестр синхронизирован" />
+
+    <bpmn:sequenceFlow id="SF_1" sourceRef="Start_VacancyReq" targetRef="Task_ApproveCandidate" />
+    <bpmn:sequenceFlow id="SF_2" sourceRef="Start_DocsSubmitted" targetRef="Task_ReceiveDocs" />
+    <bpmn:sequenceFlow id="SF_3" sourceRef="Task_ReceiveDocs" targetRef="Task_RegisterPerson" />
+    <bpmn:sequenceFlow id="SF_4" sourceRef="Task_RegisterPerson" targetRef="Task_AutoValidate" />
+    <bpmn:sequenceFlow id="SF_5" sourceRef="Task_AutoValidate" targetRef="GW_CheckDocs" />
+    <bpmn:sequenceFlow id="SF_6" sourceRef="GW_CheckDocs" targetRef="Task_SignContract" name="Да" />
+    <bpmn:sequenceFlow id="SF_7" sourceRef="Task_SignContract" targetRef="Task_LNA" />
+    <bpmn:sequenceFlow id="SF_8" sourceRef="Task_LNA" targetRef="Task_SignOrderT1" />
+    <bpmn:sequenceFlow id="SF_9" sourceRef="Task_SignOrderT1" targetRef="End_OrderSigned" />
+    <bpmn:sequenceFlow id="SF_10" sourceRef="Task_SignOrderT1" targetRef="Task_FillT2" />
+    <bpmn:sequenceFlow id="SF_11" sourceRef="Task_FillT2" targetRef="End_Hired" />
+    <bpmn:sequenceFlow id="SF_12" sourceRef="Task_SignContract" targetRef="Task_AssignTabNum" />
+    <bpmn:sequenceFlow id="SF_13" sourceRef="Task_AssignTabNum" targetRef="Task_AddToTimesheet" />
+    <bpmn:sequenceFlow id="SF_14" sourceRef="Task_AddToTimesheet" targetRef="End_TimesheetUpdated" />
+    <bpmn:sequenceFlow id="SF_15" sourceRef="Start_TimerSync" targetRef="Task_ExportPayroll" />
+    <bpmn:sequenceFlow id="SF_16" sourceRef="Task_ExportPayroll" targetRef="End_SyncDone" />
+  </bpmn:process>
+</bpmn:definitions>

@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1">
+  <uml:Model xmi:id="Model_Poultry" name="ИС Цеха птицефабрики">
+    <packagedElement xmi:type="uml:PrimitiveType" xmi:id="Type_String" name="String"/>
+    <packagedElement xmi:type="uml:PrimitiveType" xmi:id="Type_Int" name="Int"/>
+    <packagedElement xmi:type="uml:PrimitiveType" xmi:id="Type_Float" name="Float"/>
+    <packagedElement xmi:type="uml:PrimitiveType" xmi:id="Type_Date" name="Date"/>
+
+    <!-- Package 1: Use Case Model -->
+    <packagedElement xmi:type="uml:Package" xmi:id="Pkg_UseCase" name="Диаграмма прецедентов">
+      <packagedElement xmi:type="uml:Actor" xmi:id="Actor_Director" name="Директор"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="Actor_Chief" name="Начальник цеха"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="Actor_Operator" name="Оператор цеха"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="Actor_Vet" name="Ветеринарный врач"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_ManagePlans" name="Управление планами производства"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_ControlReports" name="Контроль сводных отчётов"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_AnalyzeEff" name="Анализ эффективности цехов"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_ManageShifts" name="Управление графиком смен">
+        <include xmi:type="uml:Include" xmi:id="Inc_Shifts_Assign" addition="UC_AssignOps"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_AssignOps" name="Распределение операторов"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_MonitorShop" name="Мониторинг состояния цеха"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_ShopReports" name="Формирование цеховых отчётов"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_FeedStock" name="Учёт кормов и поголовья"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_ViewTask" name="Просмотр сменного задания"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_InputMetrics" name="Ввод производственных показателей"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_TransferProd" name="Передача партии на склад">
+        <include xmi:type="uml:Include" xmi:id="Inc_Transfer_VetCheck" addition="UC_CheckVetPass"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_CheckVetPass" name="Проверка ветдопуска"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_VetExam" name="Проведение ветосмотра"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_Quarantine" name="Назначение карантина">
+        <extend xmi:type="uml:Extend" xmi:id="Ext_Quarantine_Exam" extendedCase="UC_VetExam"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_VaccinationLog" name="Ведение журнала вакцинации"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_IssueVetPass" name="Выдача ветеринарного допуска"/>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_1"><memberEnd xmi:idref="End_UC_1_A"/><memberEnd xmi:idref="End_UC_1_B"/><ownedEnd xmi:type="uml:Property" xmi:id="End_UC_1_A" type="Actor_Director" association="Assoc_UC_1"/><ownedEnd xmi:type="uml:Property" xmi:id="End_UC_1_B" type="UC_ManagePlans" association="Assoc_UC_1"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_2"><memberEnd xmi:idref="End_UC_2_A"/><memberEnd xmi:idref="End_UC_2_B"/><ownedEnd xmi:type="uml:Property" xmi:id="End_UC_2_A" type="Actor_Director" association="Assoc_UC_2"/><ownedEnd xmi:type="uml:Property" xmi:id="End_UC_2_B" type="UC_ControlReports" association="Assoc_UC_2"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_3"><memberEnd xmi:idref="End_UC_3_A"/><memberEnd xmi:idref="End_UC_3_B"/><ownedEnd xmi:type="uml:Property" xmi:id="End_UC_3_A" type="Actor_Director" association="Assoc_UC_3"/><ownedEnd xmi:type="uml:Property" xmi:id="End_UC_3_B" type="UC_AnalyzeEff" association="Assoc_UC_3"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_4"><memberEnd xmi:idref="End_UC_4_A"/><memberEnd xmi:idref="End_UC_4_B"/><ownedEnd xmi:type="uml:Property" xmi:id="End_UC_4_A" type="Actor_Chief" association="Assoc_UC_4"/><ownedEnd xmi:type="uml:Property" xmi:id="End_UC_4_B" type="UC_ManageShifts" association="Assoc_UC_4"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_5"><memberEnd xmi:idref="End_UC_5_A"/><memberEnd xmi:idref="End_UC_5_B"/><ownedEnd xmi:type="uml:Property" xmi:id="End_UC_5_A" type="Actor_Chief" association="Assoc_UC_5"/><ownedEnd xmi:type="uml:Property" xmi:id="End_UC_5_B" type="UC_MonitorShop" association="Assoc_UC_5"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_6"><memberEnd xmi:idref="End_UC_6_A"/><memberEnd xmi:idref="End_UC_6_B"/><ownedEnd xmi:type="uml:Property" xmi:id="End_UC_6_A" type="Actor_Chief" association="Assoc_UC_6"/><ownedEnd xmi:type="uml:Property" xmi:id="End_UC_6_B" type="UC_ShopReports" association="Assoc_UC_6"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_7"><memberEnd xmi:idref="End_UC_7_A"/><memberEnd xmi:idref="End_UC_7_B"/><ownedEnd xmi:type="uml:Property" xmi:id="End_UC_7_A" type="Actor_Chief" association="Assoc_UC_7"/><ownedEnd xmi:type="uml:Property" xmi:id="End_UC_7_B" type="UC_FeedStock" association="Assoc_UC_7"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_8"><memberEnd xmi:idref="End_UC_8_A"/><memberEnd xmi:idref="End_UC_8_B"/><ownedEnd xmi:type="uml:Property" xmi:id="End_UC_8_A" type="Actor_Operator" association="Assoc_UC_8"/><ownedEnd xmi:type="uml:Property" xmi:id="End_UC_8_B" type="UC_ViewTask" association="Assoc_UC_8"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_9"><memberEnd xmi:idref="End_UC_9_A"/><memberEnd xmi:idref="End_UC_9_B"/><ownedEnd xmi:type="uml:Property" xmi:id="End_UC_9_A" type="Actor_Operator" association="Assoc_UC_9"/><ownedEnd xmi:type="uml:Property" xmi:id="End_UC_9_B" type="UC_InputMetrics" association="Assoc_UC_9"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_10"><memberEnd xmi:idref="End_UC_10_A"/><memberEnd xmi:idref="End_UC_10_B"/><ownedEnd xmi:type="uml:Property" xmi:id="End_UC_10_A" type="Actor_Operator" association="Assoc_UC_10"/><ownedEnd xmi:type="uml:Property" xmi:id="End_UC_10_B" type="UC_TransferProd" association="Assoc_UC_10"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_11"><memberEnd xmi:idref="End_UC_11_A"/><memberEnd xmi:idref="End_UC_11_B"/><ownedEnd xmi:type="uml:Property" xmi:id="End_UC_11_A" type="Actor_Vet" association="Assoc_UC_11"/><ownedEnd xmi:type="uml:Property" xmi:id="End_UC_11_B" type="UC_VetExam" association="Assoc_UC_11"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_12"><memberEnd xmi:idref="End_UC_12_A"/><memberEnd xmi:idref="End_UC_12_B"/><ownedEnd xmi:type="uml:Property" xmi:id="End_UC_12_A" type="Actor_Vet" association="Assoc_UC_12"/><ownedEnd xmi:type="uml:Property" xmi:id="End_UC_12_B" type="UC_VaccinationLog" association="Assoc_UC_12"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_13"><memberEnd xmi:idref="End_UC_13_A"/><memberEnd xmi:idref="End_UC_13_B"/><ownedEnd xmi:type="uml:Property" xmi:id="End_UC_13_A" type="Actor_Vet" association="Assoc_UC_13"/><ownedEnd xmi:type="uml:Property" xmi:id="End_UC_13_B" type="UC_IssueVetPass" association="Assoc_UC_13"/></packagedElement>
+    </packagedElement>
+
+    <!-- Package 2: Class Model -->
+    <packagedElement xmi:type="uml:Package" xmi:id="Pkg_Classes" name="Диаграмма классов">
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Employee" name="Сотрудник">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Cls_Employee_Attr_1" name="ФИО" type="Type_String"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Cls_Employee_Attr_2" name="Номер телефона" type="Type_String"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Cls_Employee_Attr_3" name="Почта" type="Type_String"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Cls_Employee_Attr_4" name="Должность" type="Type_String"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Cls_Employee_Attr_5" name="ID_цеха" type="Type_Int"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Cls_Employee_Op_1" name="выполнитьЗадание"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Cls_Employee_Op_2" name="сформироватьОтчёт"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Workshop" name="Цех">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Cls_Workshop_Attr_1" name="ID_цеха" type="Type_Int"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Cls_Workshop_Attr_2" name="Название" type="Type_String"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Cls_Workshop_Attr_3" name="Тип цеха" type="Type_String"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Cls_Workshop_Attr_4" name="Вместимость" type="Type_Int"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Cls_Workshop_Attr_5" name="Температурный режим" type="Type_String"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Cls_Workshop_Op_1" name="запуститьСмену"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Cls_Workshop_Op_2" name="проверитьОборудование"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Cls_Workshop_Op_3" name="обновитьСтатус"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Hatchery" name="ИнкубаторныйЦех">
+        <generalization xmi:type="uml:Generalization" xmi:id="Gen_Cls_Hatchery" general="Cls_Workshop"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Cls_Hatchery_Attr_1" name="Влажность" type="Type_Float"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Cls_Hatchery_Attr_2" name="Срок инкубации" type="Type_Int"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Cls_Hatchery_Op_1" name="контрольЗакладки"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_GrowShop" name="ЦехВыращивания">
+        <generalization xmi:type="uml:Generalization" xmi:id="Gen_Cls_GrowShop" general="Cls_Workshop"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Cls_GrowShop_Attr_1" name="Возраст стада" type="Type_Int"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Cls_GrowShop_Attr_2" name="Норма корма" type="Type_Float"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Cls_GrowShop_Op_1" name="учётПривеса"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Cls_GrowShop_Op_2" name="контрольКормления"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_ProcShop" name="ЦехПереработки">
+        <generalization xmi:type="uml:Generalization" xmi:id="Gen_Cls_ProcShop" general="Cls_Workshop"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Cls_ProcShop_Attr_1" name="Линия переработки" type="Type_String"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Cls_ProcShop_Attr_2" name="Санитарный статус" type="Type_String"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Cls_ProcShop_Op_1" name="сортировать"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Cls_ProcShop_Op_2" name="упаковать"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Batch" name="Партия">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Cls_Batch_Attr_1" name="ID_партии" type="Type_Int"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Cls_Batch_Attr_2" name="Порода" type="Type_String"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Cls_Batch_Attr_3" name="Поголовье" type="Type_Int"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Cls_Batch_Attr_4" name="Дата закладки" type="Type_Date"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Cls_Batch_Attr_5" name="Статус" type="Type_String"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Cls_Batch_Op_1" name="перевестиВЦех"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Cls_Batch_Op_2" name="списатьПадёж"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_VetCtrl" name="ВетеринарныйКонтроль">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Cls_VetCtrl_Attr_1" name="ID_акта" type="Type_Int"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Cls_VetCtrl_Attr_2" name="Дата проверки" type="Type_Date"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Cls_VetCtrl_Attr_3" name="Заключение" type="Type_String"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Cls_VetCtrl_Attr_4" name="Вакцинация" type="Type_String"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Cls_VetCtrl_Op_1" name="провестиОсмотр"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Cls_VetCtrl_Op_2" name="выдатьДопуск"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Product" name="Продукция">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Cls_Product_Attr_1" name="ID_продукции" type="Type_Int"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Cls_Product_Attr_2" name="Наименование" type="Type_String"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Cls_Product_Attr_3" name="Категория" type="Type_String"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Cls_Product_Attr_4" name="Количество" type="Type_Int"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Cls_Product_Attr_5" name="Дата выпуска" type="Type_Date"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Cls_Product_Op_1" name="маркировать"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Cls_Product_Op_2" name="отгрузить"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_Emp_Shop" name="работает в">
+        <memberEnd xmi:idref="Assoc_Emp_Shop_E1"/><memberEnd xmi:idref="Assoc_Emp_Shop_E2"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="Assoc_Emp_Shop_E1" type="Cls_Employee" association="Assoc_Emp_Shop"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="Assoc_Emp_Shop_E1_Lo" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Assoc_Emp_Shop_E1_Hi" value="*"/></ownedEnd>
+        <ownedEnd xmi:type="uml:Property" xmi:id="Assoc_Emp_Shop_E2" type="Cls_Workshop" association="Assoc_Emp_Shop"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="Assoc_Emp_Shop_E2_Lo" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Assoc_Emp_Shop_E2_Hi" value="1"/></ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_Shop_Batch" name="содержит">
+        <memberEnd xmi:idref="Assoc_Shop_Batch_E1"/><memberEnd xmi:idref="Assoc_Shop_Batch_E2"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="Assoc_Shop_Batch_E1" type="Cls_Workshop" association="Assoc_Shop_Batch"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="Assoc_Shop_Batch_E1_Lo" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Assoc_Shop_Batch_E1_Hi" value="1"/></ownedEnd>
+        <ownedEnd xmi:type="uml:Property" xmi:id="Assoc_Shop_Batch_E2" type="Cls_Batch" association="Assoc_Shop_Batch"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="Assoc_Shop_Batch_E2_Lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Assoc_Shop_Batch_E2_Hi" value="*"/></ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_Batch_Vet" name="проходит">
+        <memberEnd xmi:idref="Assoc_Batch_Vet_E1"/><memberEnd xmi:idref="Assoc_Batch_Vet_E2"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="Assoc_Batch_Vet_E1" type="Cls_Batch" association="Assoc_Batch_Vet"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="Assoc_Batch_Vet_E1_Lo" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Assoc_Batch_Vet_E1_Hi" value="1"/></ownedEnd>
+        <ownedEnd xmi:type="uml:Property" xmi:id="Assoc_Batch_Vet_E2" type="Cls_VetCtrl" association="Assoc_Batch_Vet"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="Assoc_Batch_Vet_E2_Lo" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Assoc_Batch_Vet_E2_Hi" value="*"/></ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_Batch_Prod" name="производит">
+        <memberEnd xmi:idref="Assoc_Batch_Prod_E1"/><memberEnd xmi:idref="Assoc_Batch_Prod_E2"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="Assoc_Batch_Prod_E1" type="Cls_Batch" association="Assoc_Batch_Prod"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="Assoc_Batch_Prod_E1_Lo" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Assoc_Batch_Prod_E1_Hi" value="1"/></ownedEnd>
+        <ownedEnd xmi:type="uml:Property" xmi:id="Assoc_Batch_Prod_E2" type="Cls_Product" association="Assoc_Batch_Prod"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="Assoc_Batch_Prod_E2_Lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Assoc_Batch_Prod_E2_Hi" value="*"/></ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_Emp_Vet" name="проводит">
+        <memberEnd xmi:idref="Assoc_Emp_Vet_E1"/><memberEnd xmi:idref="Assoc_Emp_Vet_E2"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="Assoc_Emp_Vet_E1" type="Cls_Employee" association="Assoc_Emp_Vet"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="Assoc_Emp_Vet_E1_Lo" value="1"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Assoc_Emp_Vet_E1_Hi" value="1"/></ownedEnd>
+        <ownedEnd xmi:type="uml:Property" xmi:id="Assoc_Emp_Vet_E2" type="Cls_VetCtrl" association="Assoc_Emp_Vet"><lowerValue xmi:type="uml:LiteralInteger" xmi:id="Assoc_Emp_Vet_E2_Lo" value="0"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Assoc_Emp_Vet_E2_Hi" value="*"/></ownedEnd>
+      </packagedElement>
+    </packagedElement>
+  </uml:Model>
+</xmi:XMI>

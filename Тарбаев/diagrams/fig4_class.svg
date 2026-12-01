@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1620" height="980" viewBox="0 0 1620 980" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F2942"/>
+    </marker>
+    <marker id="diamond-filled" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="12" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 5 L 8 1 L 15 5 L 8 9 z" fill="#0F2942"/>
+    </marker>
+    <marker id="diamond-open" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="12" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 5 L 8 1 L 15 5 L 8 9 z" fill="#FFFFFF" stroke="#0F2942" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="1620" height="980" fill="#FFFFFF"/>
+  <text x="810.0" y="34" text-anchor="middle" font-size="21" font-weight="700" fill="#0F2942">Диаграмма классов (UML Class) АБС «ФинансКонтур»</text>
+  <rect x="40" y="70" width="330" height="235" rx="6" fill="#FFFFFF" stroke="#0F2942" stroke-width="2.2"/>
+  <rect x="40" y="70" width="330" height="36" rx="6" fill="#0F2942"/>
+  <rect x="40" y="100" width="330" height="6" fill="#0F2942"/>
+  <text x="205.0" y="94" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Филиал</text>
+  <text x="50" y="125" font-size="12.5" fill="#0F172A">- id_filiala: int</text>
+  <text x="50" y="144" font-size="12.5" fill="#0F172A">- kod_bic: String</text>
+  <text x="50" y="163" font-size="12.5" fill="#0F172A">- nazvanie: String</text>
+  <text x="50" y="182" font-size="12.5" fill="#0F172A">- gorod: String</text>
+  <text x="50" y="201" font-size="12.5" fill="#0F172A">- adres: String</text>
+  <text x="50" y="220" font-size="12.5" fill="#0F172A">- telefon: String</text>
+  <text x="50" y="239" font-size="12.5" fill="#0F172A">- status: String</text>
+  <line x1="40" y1="253" x2="370" y2="253" stroke="#0F2942" stroke-width="1.5"/>
+  <text x="50" y="272" font-size="12.5" fill="#065F46">+ otkrytSchet(): void</text>
+  <text x="50" y="291" font-size="12.5" fill="#065F46">+ poluchitRekvizity(): String</text>
+  <rect x="440" y="70" width="330" height="197" rx="6" fill="#FFFFFF" stroke="#1B4965" stroke-width="2.2"/>
+  <rect x="440" y="70" width="330" height="36" rx="6" fill="#1B4965"/>
+  <rect x="440" y="100" width="330" height="6" fill="#1B4965"/>
+  <text x="605.0" y="94" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Роль_и_право</text>
+  <text x="450" y="125" font-size="12.5" fill="#0F172A">- id_roli: int</text>
+  <text x="450" y="144" font-size="12.5" fill="#0F172A">- nazvanie_roli: String</text>
+  <text x="450" y="163" font-size="12.5" fill="#0F172A">- uroven_dostupa: int</text>
+  <text x="450" y="182" font-size="12.5" fill="#0F172A">- limit_operacii: Decimal</text>
+  <text x="450" y="201" font-size="12.5" fill="#0F172A">- opisanie: String</text>
+  <line x1="440" y1="215" x2="770" y2="215" stroke="#1B4965" stroke-width="1.5"/>
+  <text x="450" y="234" font-size="12.5" fill="#065F46">+ proveritPravo(op: String): bool</text>
+  <text x="450" y="253" font-size="12.5" fill="#065F46">+ izmenitLimit(sum: Decimal): void</text>
+  <rect x="840" y="70" width="340" height="197" rx="6" fill="#FFFFFF" stroke="#065F46" stroke-width="2.2"/>
+  <rect x="840" y="70" width="340" height="36" rx="6" fill="#065F46"/>
+  <rect x="840" y="100" width="340" height="6" fill="#065F46"/>
+  <text x="1010.0" y="94" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Операционист</text>
+  <text x="850" y="125" font-size="12.5" fill="#0F172A">- id_operacionista: int</text>
+  <text x="850" y="144" font-size="12.5" fill="#0F172A">- fio: String</text>
+  <text x="850" y="163" font-size="12.5" fill="#0F172A">- tabelnyi_nomer: String</text>
+  <text x="850" y="182" font-size="12.5" fill="#0F172A">- telefon: String</text>
+  <text x="850" y="201" font-size="12.5" fill="#0F172A">- email: String</text>
+  <line x1="840" y1="215" x2="1180" y2="215" stroke="#065F46" stroke-width="1.5"/>
+  <text x="850" y="234" font-size="12.5" fill="#065F46">+ prinyatPoruchenie(): void</text>
+  <text x="850" y="253" font-size="12.5" fill="#065F46">+ sformirovatVypisku(): File</text>
+  <rect x="1250" y="70" width="330" height="235" rx="6" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="2.2"/>
+  <rect x="1250" y="70" width="330" height="36" rx="6" fill="#0D7A5F"/>
+  <rect x="1250" y="100" width="330" height="6" fill="#0D7A5F"/>
+  <text x="1415.0" y="94" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Контрагент</text>
+  <text x="1260" y="125" font-size="12.5" fill="#0F172A">- id_kontragenta: int</text>
+  <text x="1260" y="144" font-size="12.5" fill="#0F172A">- naimenovanie: String</text>
+  <text x="1260" y="163" font-size="12.5" fill="#0F172A">- inn: String</text>
+  <text x="1260" y="182" font-size="12.5" fill="#0F172A">- kpp: String</text>
+  <text x="1260" y="201" font-size="12.5" fill="#0F172A">- ogrn: String</text>
+  <text x="1260" y="220" font-size="12.5" fill="#0F172A">- tip_lica: String</text>
+  <text x="1260" y="239" font-size="12.5" fill="#0F172A">- uroven_riska: String</text>
+  <line x1="1250" y1="253" x2="1580" y2="253" stroke="#0D7A5F" stroke-width="1.5"/>
+  <text x="1260" y="272" font-size="12.5" fill="#065F46">+ zaregistrirovat(): void</text>
+  <text x="1260" y="291" font-size="12.5" fill="#065F46">+ obnovitProfil(): void</text>
+  <rect x="40" y="510" width="340" height="235" rx="6" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="2.2"/>
+  <rect x="40" y="510" width="340" height="36" rx="6" fill="#0D7A5F"/>
+  <rect x="40" y="540" width="340" height="6" fill="#0D7A5F"/>
+  <text x="210.0" y="534" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Расчётный_счёт</text>
+  <text x="50" y="565" font-size="12.5" fill="#0F172A">- id_scheta: int</text>
+  <text x="50" y="584" font-size="12.5" fill="#0F172A">- nomer_scheta: String</text>
+  <text x="50" y="603" font-size="12.5" fill="#0F172A">- valyuta: String</text>
+  <text x="50" y="622" font-size="12.5" fill="#0F172A">- balans: Decimal</text>
+  <text x="50" y="641" font-size="12.5" fill="#0F172A">- status_scheta: String</text>
+  <text x="50" y="660" font-size="12.5" fill="#0F172A">- data_otkrytiya: Date</text>
+  <line x1="40" y1="674" x2="380" y2="674" stroke="#0D7A5F" stroke-width="1.5"/>
+  <text x="50" y="693" font-size="12.5" fill="#065F46">+ spisatsredstva(sum: Decimal): bool</text>
+  <text x="50" y="712" font-size="12.5" fill="#065F46">+ zachislit(sum: Decimal): void</text>
+  <text x="50" y="731" font-size="12.5" fill="#065F46">+ proveritOstatok(): Decimal</text>
+  <rect x="450" y="500" width="355" height="235" rx="6" fill="#FFFFFF" stroke="#0F2942" stroke-width="2.2"/>
+  <rect x="450" y="500" width="355" height="36" rx="6" fill="#0F2942"/>
+  <rect x="450" y="530" width="355" height="6" fill="#0F2942"/>
+  <text x="627.5" y="524" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Платёжное_поручение</text>
+  <text x="460" y="555" font-size="12.5" fill="#0F172A">- id_porucheniya: int</text>
+  <text x="460" y="574" font-size="12.5" fill="#0F172A">- nomer_dokumenta: String</text>
+  <text x="460" y="593" font-size="12.5" fill="#0F172A">- data_sozdaniya: DateTime</text>
+  <text x="460" y="612" font-size="12.5" fill="#0F172A">- summa: Decimal</text>
+  <text x="460" y="631" font-size="12.5" fill="#0F172A">- naznachenie_platezha: String</text>
+  <text x="460" y="650" font-size="12.5" fill="#0F172A">- status_platezha: String</text>
+  <line x1="450" y1="664" x2="805" y2="664" stroke="#0F2942" stroke-width="1.5"/>
+  <text x="460" y="683" font-size="12.5" fill="#065F46">+ validirovatRekvizity(): bool</text>
+  <text x="460" y="702" font-size="12.5" fill="#065F46">+ podpisatECP(): void</text>
+  <text x="460" y="721" font-size="12.5" fill="#065F46">+ ispolnit(): void</text>
+  <rect x="870" y="510" width="335" height="216" rx="6" fill="#FFFFFF" stroke="#1B4965" stroke-width="2.2"/>
+  <rect x="870" y="510" width="335" height="36" rx="6" fill="#1B4965"/>
+  <rect x="870" y="540" width="335" height="6" fill="#1B4965"/>
+  <text x="1037.5" y="534" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Бухгалтерская_проводка</text>
+  <text x="880" y="565" font-size="12.5" fill="#0F172A">- id_provodki: int</text>
+  <text x="880" y="584" font-size="12.5" fill="#0F172A">- data_provodki: DateTime</text>
+  <text x="880" y="603" font-size="12.5" fill="#0F172A">- schet_debeta: String</text>
+  <text x="880" y="622" font-size="12.5" fill="#0F172A">- schet_kredita: String</text>
+  <text x="880" y="641" font-size="12.5" fill="#0F172A">- summa: Decimal</text>
+  <text x="880" y="660" font-size="12.5" fill="#0F172A">- osnovanie: String</text>
+  <line x1="870" y1="674" x2="1205" y2="674" stroke="#1B4965" stroke-width="1.5"/>
+  <text x="880" y="693" font-size="12.5" fill="#065F46">+ provesti(): void</text>
+  <text x="880" y="712" font-size="12.5" fill="#065F46">+ stornirovat(): void</text>
+  <rect x="1265" y="510" width="320" height="197" rx="6" fill="#FFFFFF" stroke="#B45309" stroke-width="2.2"/>
+  <rect x="1265" y="510" width="320" height="36" rx="6" fill="#B45309"/>
+  <rect x="1265" y="540" width="320" height="6" fill="#B45309"/>
+  <text x="1425.0" y="534" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">Журнал_финмониторинга</text>
+  <text x="1275" y="565" font-size="12.5" fill="#0F172A">- id_zapisi: int</text>
+  <text x="1275" y="584" font-size="12.5" fill="#0F172A">- data_proverki: DateTime</text>
+  <text x="1275" y="603" font-size="12.5" fill="#0F172A">- kod_kriteriya_115fz: String</text>
+  <text x="1275" y="622" font-size="12.5" fill="#0F172A">- uroven_podozritelnosti: int</text>
+  <text x="1275" y="641" font-size="12.5" fill="#0F172A">- reshenie: String</text>
+  <line x1="1265" y1="655" x2="1585" y2="655" stroke="#B45309" stroke-width="1.5"/>
+  <text x="1275" y="674" font-size="12.5" fill="#065F46">+ ocenitRisk115FZ(): int</text>
+  <text x="1275" y="693" font-size="12.5" fill="#065F46">+ zablokirovatPP(): void</text>
+  <path d="M 205,303 L 205,510" fill="none" stroke="#1B4965" stroke-width="2"/>
+  <rect x="157.0" y="387.5" width="96" height="16" rx="3" fill="#FFFFFF" opacity="0.92"/>
+  <text x="205.0" y="399.5" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">открывает</text>
+  <text x="213" y="323" font-size="12.5" font-weight="700" fill="#0F2942">1</text>
+  <text x="213" y="498" font-size="12.5" font-weight="700" fill="#0F2942">0..*</text>
+  <path d="M 205,70 L 205,50 L 1010,50 L 1010,70" fill="none" stroke="#1B4965" stroke-width="2" marker-start="url(#diamond-open)"/>
+  <text x="213" y="64" font-size="12.5" font-weight="700" fill="#0F2942">1</text>
+  <text x="1018" y="64" font-size="12.5" font-weight="700" fill="#0F2942">1..*</text>
+  <path d="M 770,165 L 840,165" fill="none" stroke="#1B4965" stroke-width="2"/>
+  <rect x="757.0" y="146.0" width="96" height="16" rx="3" fill="#FFFFFF" opacity="0.92"/>
+  <text x="805.0" y="158.0" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">назначает</text>
+  <text x="778" y="157" font-size="12.5" font-weight="700" fill="#0F2942">1</text>
+  <text x="810" y="157" font-size="12.5" font-weight="700" fill="#0F2942">0..*</text>
+  <path d="M 1415,303 L 1415,395 L 275,395 L 275,510" fill="none" stroke="#1B4965" stroke-width="2"/>
+  <rect x="797.0" y="387.5" width="96" height="16" rx="3" fill="#FFFFFF" opacity="0.92"/>
+  <text x="845.0" y="399.5" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">владеет</text>
+  <text x="1422" y="322" font-size="12.5" font-weight="700" fill="#0F2942">1</text>
+  <text x="283" y="498" font-size="12.5" font-weight="700" fill="#0F2942">1..*</text>
+  <path d="M 380,620 L 450,620" fill="none" stroke="#1B4965" stroke-width="2"/>
+  <rect x="367.0" y="601.0" width="96" height="16" rx="3" fill="#FFFFFF" opacity="0.92"/>
+  <text x="415.0" y="613.0" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">участвует</text>
+  <text x="386" y="610" font-size="12.5" font-weight="700" fill="#0F2942">1..2</text>
+  <text x="420" y="610" font-size="12.5" font-weight="700" fill="#0F2942">0..*</text>
+  <path d="M 935,265 L 935,430 L 625,430 L 625,500" fill="none" stroke="#1B4965" stroke-width="2"/>
+  <rect x="732.0" y="363.5" width="96" height="16" rx="3" fill="#FFFFFF" opacity="0.92"/>
+  <text x="780.0" y="375.5" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">обрабатывает</text>
+  <text x="943" y="285" font-size="12.5" font-weight="700" fill="#0F2942">1</text>
+  <text x="633" y="490" font-size="12.5" font-weight="700" fill="#0F2942">0..*</text>
+  <path d="M 805,620 L 870,620" fill="none" stroke="#1B4965" stroke-width="2" marker-start="url(#diamond-filled)"/>
+  <rect x="789.5" y="601.0" width="96" height="16" rx="3" fill="#FFFFFF" opacity="0.92"/>
+  <text x="837.5" y="613.0" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">порождает</text>
+  <text x="812" y="610" font-size="12.5" font-weight="700" fill="#0F2942">1</text>
+  <text x="842" y="610" font-size="12.5" font-weight="700" fill="#0F2942">0..*</text>
+  <path d="M 625,735 L 625,815 L 1425,815 L 1425,725" fill="none" stroke="#1B4965" stroke-width="2"/>
+  <rect x="977.0" y="711.0" width="96" height="16" rx="3" fill="#FFFFFF" opacity="0.92"/>
+  <text x="1025.0" y="723.0" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">проверяется по 115-ФЗ</text>
+  <text x="633" y="755" font-size="12.5" font-weight="700" fill="#0F2942">1</text>
+  <text x="1433" y="745" font-size="12.5" font-weight="700" fill="#0F2942">0..1</text>
+  <path d="M 1120,265 L 1120,445 L 1425,445 L 1425,510" fill="none" stroke="#1B4965" stroke-width="2"/>
+  <rect x="1224.5" y="368.5" width="96" height="16" rx="3" fill="#FFFFFF" opacity="0.92"/>
+  <text x="1272.5" y="380.5" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">фиксирует</text>
+  <text x="1128" y="285" font-size="12.5" font-weight="700" fill="#0F2942">1</text>
+  <text x="1433" y="498" font-size="12.5" font-weight="700" fill="#0F2942">0..*</text>
+</svg>

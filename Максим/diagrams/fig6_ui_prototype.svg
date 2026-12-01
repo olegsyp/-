@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="907" viewBox="0 0 1600 907" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="1600" height="907" fill="#ffffff"/>
+<rect x="18" y="18" width="922" height="870" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M 18 30 Q 18 18 30 18 L 928 18 Q 940 18 940 30 L 940 76 L 18 76 Z" fill="#1e3a5f"/>
+  <text x="44" y="54" font-size="20" font-weight="700" fill="#ffffff">АРМ менеджера турагентства — Подбор и бронирование туров</text>
+  <circle cx="852" cy="47" r="7" fill="#22c55e"/><circle cx="878" cy="47" r="7" fill="#f59e0b"/><circle cx="904" cy="47" r="7" fill="#ef4444"/>
+  <rect x="42" y="94" width="165" height="38" rx="8" fill="#2563eb"/>
+  <text x="124.5" y="119" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">Каталог туров</text>
+  <rect x="220" y="94" width="165" height="38" rx="8" fill="#e2e8f0"/>
+  <text x="302.5" y="119" text-anchor="middle" font-size="14.5" font-weight="700" fill="#334155">Бронирования</text>
+  <rect x="398" y="94" width="195" height="38" rx="8" fill="#e2e8f0"/>
+  <text x="495.5" y="119" text-anchor="middle" font-size="14.5" font-weight="700" fill="#334155">Визы и страховки</text>
+  <rect x="606" y="94" width="145" height="38" rx="8" fill="#e2e8f0"/>
+  <text x="678.5" y="119" text-anchor="middle" font-size="14.5" font-weight="700" fill="#334155">Отчётность</text>
+  <rect x="42" y="150" width="874" height="310" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="64" y="180" font-size="16" font-weight="700" fill="#0f172a">Популярные направления (квоты туроператоров в реальном времени)</text>
+  <rect x="64" y="200" width="156" height="88" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="142" y="225" text-anchor="middle" font-size="13.5" font-weight="700" fill="#15803d">Турция • Анталья</text>
+  <text x="142" y="246" text-anchor="middle" font-size="12" fill="#334155">Rixos Premium 5* (7 н.)</text>
+  <text x="142" y="269" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">Мест: 8 • 148 500 ₽</text>
+  <rect x="232" y="200" width="156" height="88" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="310" y="225" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b45309">Египет • Шарм</text>
+  <text x="310" y="246" text-anchor="middle" font-size="12" fill="#334155">Sunrise Arabian 5*</text>
+  <text x="310" y="269" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">Мест: 2 • 112 000 ₽</text>
+  <rect x="400" y="200" width="156" height="88" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="478" y="225" text-anchor="middle" font-size="13.5" font-weight="700" fill="#15803d">ОАЭ • Дубай</text>
+  <text x="478" y="246" text-anchor="middle" font-size="12" fill="#334155">Atlantis The Palm 5*</text>
+  <text x="478" y="269" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">Мест: 5 • 245 000 ₽</text>
+  <rect x="568" y="200" width="156" height="88" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="646" y="225" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b91c1c">Таиланд • Пхукет</text>
+  <text x="646" y="246" text-anchor="middle" font-size="12" fill="#334155">Katathani Resort 4*</text>
+  <text x="646" y="269" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">Квота закрыта</text>
+  <rect x="736" y="200" width="156" height="88" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="814" y="225" text-anchor="middle" font-size="13.5" font-weight="700" fill="#15803d">Сочи • Роза Хутор</text>
+  <text x="814" y="246" text-anchor="middle" font-size="12" fill="#334155">Grace Imperial 4*</text>
+  <text x="814" y="269" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">Мест: 12 • 68 400 ₽</text>
+  <rect x="64" y="305" width="156" height="88" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="142" y="330" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1d4ed8">Мальдивы • Мале</text>
+  <text x="142" y="351" text-anchor="middle" font-size="12" fill="#334155">Sun Siyam Iru 5*</text>
+  <text x="142" y="374" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">Бронь • 390 000 ₽</text>
+  <rect x="232" y="305" width="156" height="88" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="310" y="330" text-anchor="middle" font-size="13.5" font-weight="700" fill="#15803d">ОАЭ • Абу-Даби</text>
+  <text x="310" y="351" text-anchor="middle" font-size="12" fill="#334155">Saadiyat Rotana 5*</text>
+  <text x="310" y="374" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">Мест: 6 • 198 000 ₽</text>
+  <rect x="400" y="305" width="156" height="88" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="478" y="330" text-anchor="middle" font-size="13.5" font-weight="700" fill="#15803d">Китай • Хайнань</text>
+  <text x="478" y="351" text-anchor="middle" font-size="12" fill="#334155">MGM Grand Sanya 5*</text>
+  <text x="478" y="374" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">Мест: 4 • 134 000 ₽</text>
+  <rect x="568" y="305" width="156" height="88" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="646" y="330" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1d4ed8">Калининград</text>
+  <text x="646" y="351" text-anchor="middle" font-size="12" fill="#334155">Crystal House 5*</text>
+  <text x="646" y="374" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">Бронь • 54 000 ₽</text>
+  <rect x="736" y="305" width="156" height="88" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="814" y="330" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b45309">Вьетнам • Нячанг</text>
+  <text x="814" y="351" text-anchor="middle" font-size="12" fill="#334155">Vinpearl Resort 5*</text>
+  <text x="814" y="374" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">Мест: 1 • 162 000 ₽</text>
+  <rect x="64" y="416" width="18" height="18" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="90" y="430" font-size="13.5" fill="#475569">Места доступны</text>
+  <rect x="225" y="416" width="18" height="18" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="251" y="430" font-size="13.5" fill="#475569">Мало мест (≤ 2)</text>
+  <rect x="395" y="416" width="18" height="18" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="421" y="430" font-size="13.5" fill="#475569">Выделенная бронь</text>
+  <rect x="580" y="416" width="18" height="18" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="606" y="430" font-size="13.5" fill="#475569">Квота закрыта</text>
+  <text x="44" y="502" font-size="16" font-weight="700" fill="#0f172a">Активные бронирования (текущая смена)</text>
+  <rect x="42" y="518" width="874" height="340" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M 42 526 Q 42 518 50 518 L 908 518 Q 916 518 916 526 L 916 562 L 42 562 Z" fill="#e2e8f0"/>
+  <text x="64" y="546" font-size="14" font-weight="700" fill="#1e293b">№ Брони</text>
+  <text x="160" y="546" font-size="14" font-weight="700" fill="#1e293b">Турист</text>
+  <text x="330" y="546" font-size="14" font-weight="700" fill="#1e293b">Тур / Отель</text>
+  <text x="530" y="546" font-size="14" font-weight="700" fill="#1e293b">Вылет</text>
+  <text x="645" y="546" font-size="14" font-weight="700" fill="#1e293b">Сумма</text>
+  <text x="765" y="546" font-size="14" font-weight="700" fill="#1e293b">Статус</text>
+  <line x1="58" y1="614" x2="900" y2="614" stroke="#f1f5f9" stroke-width="1.5"/>
+  <text x="64" y="598" font-size="14" font-weight="600" fill="#334155">#TR-2041</text>
+  <text x="160" y="598" font-size="14" fill="#334155">Соколов А.В.</text>
+  <text x="330" y="598" font-size="14" fill="#334155">Турция, Rixos 5*</text>
+  <text x="530" y="598" font-size="14" fill="#334155">18.11.2026</text>
+  <text x="645" y="598" font-size="14" font-weight="600" fill="#0f172a">148 500 ₽</text>
+  <text x="765" y="598" font-size="14" font-weight="700" fill="#16a34a">Оплачено</text>
+  <line x1="58" y1="668" x2="900" y2="668" stroke="#f1f5f9" stroke-width="1.5"/>
+  <text x="64" y="652" font-size="14" font-weight="600" fill="#334155">#TR-2042</text>
+  <text x="160" y="652" font-size="14" fill="#334155">Иванова М.С.</text>
+  <text x="330" y="652" font-size="14" fill="#334155">ОАЭ, Atlantis 5*</text>
+  <text x="530" y="652" font-size="14" fill="#334155">22.11.2026</text>
+  <text x="645" y="652" font-size="14" font-weight="600" fill="#0f172a">245 000 ₽</text>
+  <text x="765" y="652" font-size="14" font-weight="700" fill="#d97706">Предоплата</text>
+  <line x1="58" y1="722" x2="900" y2="722" stroke="#f1f5f9" stroke-width="1.5"/>
+  <text x="64" y="706" font-size="14" font-weight="600" fill="#334155">#TR-2043</text>
+  <text x="160" y="706" font-size="14" fill="#334155">Петров Д.И.</text>
+  <text x="330" y="706" font-size="14" fill="#334155">Египет, Sunrise 5*</text>
+  <text x="530" y="706" font-size="14" fill="#334155">15.11.2026</text>
+  <text x="645" y="706" font-size="14" font-weight="600" fill="#0f172a">112 000 ₽</text>
+  <text x="765" y="706" font-size="14" font-weight="700" fill="#2563eb">Виза в работе</text>
+  <line x1="58" y1="776" x2="900" y2="776" stroke="#f1f5f9" stroke-width="1.5"/>
+  <text x="64" y="760" font-size="14" font-weight="600" fill="#334155">#TR-2044</text>
+  <text x="160" y="760" font-size="14" fill="#334155">Смирнова Е.А.</text>
+  <text x="330" y="760" font-size="14" fill="#334155">Сочи, Grace 4*</text>
+  <text x="530" y="760" font-size="14" fill="#334155">25.11.2026</text>
+  <text x="645" y="760" font-size="14" font-weight="600" fill="#0f172a">68 400 ₽</text>
+  <text x="765" y="760" font-size="14" font-weight="700" fill="#16a34a">Ваучер выдан</text>
+  <text x="64" y="836" font-size="13.5" fill="#64748b">Менеджер смены: Демченко М.А. • Интеграция с туроператорами: Онлайн-синхронизация</text>
+  <rect x="970" y="18" width="612" height="870" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M 970 30 Q 970 18 982 18 L 1570 18 Q 1582 18 1582 30 L 1582 76 L 970 76 Z" fill="#0f766e"/>
+  <text x="996" y="54" font-size="21" font-weight="700" fill="#ffffff">Прототип формы: Оформление брони</text>
+  <text x="1002" y="110" font-size="14" font-weight="700" fill="#334155">Выбранный турпакет *</text><rect x="1002" y="120" width="548" height="42" rx="7" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/><text x="1016" y="146" font-size="15" font-weight="600" fill="#0f172a">Турция, Анталья — Rixos Premium 5* (7 ночей)</text>
+  <text x="1002" y="194" font-size="14" font-weight="700" fill="#334155">Клиент / Турист</text><rect x="1002" y="204" width="548" height="42" rx="7" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/><text x="1016" y="230" font-size="15" font-weight="600" fill="#0f172a">Соколов Алексей Викторович (паспорт 75 № 4829104)</text>
+  <text x="1002" y="278" font-size="14" font-weight="700" fill="#334155">Дата вылета</text><rect x="1002" y="288" width="264" height="42" rx="7" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/><text x="1016" y="314" font-size="15" font-weight="600" fill="#0f172a">18.11.2026 — 25.11.2026</text>
+  <text x="1286" y="278" font-size="14" font-weight="700" fill="#334155">Туристы и питание</text><rect x="1286" y="288" width="264" height="42" rx="7" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/><text x="1300" y="314" font-size="15" font-weight="600" fill="#0f172a">2 взр. • Ultra All Inclusive</text>
+  <text x="1002" y="362" font-size="14" font-weight="700" fill="#334155">Туроператор</text><rect x="1002" y="372" width="264" height="42" rx="7" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/><text x="1016" y="398" font-size="15" font-weight="600" fill="#0f172a">Coral Travel (квота OK)</text>
+  <text x="1286" y="362" font-size="14" font-weight="700" fill="#334155">Виза и страховка</text><rect x="1286" y="372" width="264" height="42" rx="7" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/><text x="1300" y="398" font-size="15" font-weight="600" fill="#0f172a">Без визы • Медполис вкл.</text>
+  <rect x="1002" y="454" width="548" height="122" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="1024" y="484" font-size="15.5" font-weight="700" fill="#065f46">ИТОГОВЫЙ РАСЧЁТ ТУРПАКЕТА</text>
+  <text x="1024" y="512" font-size="14" fill="#047857">Перелёт + трансфер + отель 5* + страховка (скидка 5%)</text>
+  <text x="1024" y="554" font-size="26" font-weight="700" fill="#064e3b">К оплате: 148 500,00 ₽</text>
+  <text x="1002" y="616" font-size="14.5" font-weight="700" fill="#334155">Способ оплаты</text>
+  <rect x="1002" y="630" width="264" height="44" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="1134" y="658" text-anchor="middle" font-size="15" font-weight="700" fill="#1d4ed8">Банковская карта</text>
+  <rect x="1286" y="630" width="264" height="44" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="1418" y="658" text-anchor="middle" font-size="15" font-weight="600" fill="#475569">Наличные</text>
+  <rect x="1002" y="704" width="548" height="54" rx="9" fill="#16a34a"/>
+  <text x="1276" y="738" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Подтвердить бронь и сформировать договор</text>
+  <rect x="1002" y="778" width="264" height="46" rx="8" fill="#e2e8f0"/>
+  <text x="1134" y="807" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Печать ваучера</text>
+  <rect x="1286" y="778" width="264" height="46" rx="8" fill="#fee2e2"/>
+  <text x="1418" y="807" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c">Отмена</text>
+</svg>

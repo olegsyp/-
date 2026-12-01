@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  id="Definitions_FinansKontur"
+                  targetNamespace="http://finanskountur.ru/bpmn">
+  <bpmn:collaboration id="Collaboration_BankOps">
+    <bpmn:participant id="Participant_Client" name="Клиент (Контрагент)" processRef="Process_Client"/>
+    <bpmn:participant id="Participant_ABS" name="АБС «ФинансКонтур»" processRef="Process_ABS"/>
+    <bpmn:messageFlow id="Msg_SendPP" name="Платёжное поручение (ЭДО)" sourceRef="Task_Client_SendPP" targetRef="Start_PP_Received"/>
+    <bpmn:messageFlow id="Msg_Reject" name="Уведомление об отказе" sourceRef="Task_RejectPP" targetRef="End_Client_Done"/>
+    <bpmn:messageFlow id="Msg_Receipt" name="Выписка и квитанция" sourceRef="Task_SendReceipt" targetRef="End_Client_Done"/>
+  </bpmn:collaboration>
+
+  <bpmn:process id="Process_Client" isExecutable="false">
+    <bpmn:startEvent id="Start_Client" name="Потребность в платеже"/>
+    <bpmn:task id="Task_Client_SendPP" name="Формирование и подписание ПП ЭЦП"/>
+    <bpmn:endEvent id="End_Client_Done" name="Получение результата"/>
+    <bpmn:sequenceFlow id="CF1" sourceRef="Start_Client" targetRef="Task_Client_SendPP"/>
+    <bpmn:sequenceFlow id="CF2" sourceRef="Task_Client_SendPP" targetRef="End_Client_Done"/>
+  </bpmn:process>
+
+  <bpmn:process id="Process_ABS" isExecutable="true">
+    <bpmn:laneSet id="LaneSet_ABS">
+      <bpmn:lane id="Lane_Operator" name="Операционист РКО">
+        <bpmn:flowNodeRef>Start_PP_Received</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_RegisterPP</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ValidateRequisites</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gw_Valid</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_RejectPP</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Rejected</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_CheckBalance</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_DebitAndSend</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SendReceipt</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Compliance" name="Финмониторинг (115-ФЗ)">
+        <bpmn:flowNodeRef>Task_AmlScoring</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gw_AmlFlag</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_LogFinmon</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_InspectorReview</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gw_AmlApproved</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_BlockPP</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Blocked</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_ChiefAcc" name="Главный бухгалтер">
+        <bpmn:flowNodeRef>Task_PreAccept</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_PostLedger</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_CloseOpDay</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_DayClosed</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+
+    <bpmn:startEvent id="Start_PP_Received" name="Получение ПП от клиента"/>
+    <bpmn:task id="Task_RegisterPP" name="Приём и регистрация ПП в АБС"/>
+    <bpmn:task id="Task_ValidateRequisites" name="Проверка реквизитов и ЭЦП"/>
+    <bpmn:exclusiveGateway id="Gw_Valid" name="Реквизиты и ЭЦП верны?"/>
+    <bpmn:task id="Task_RejectPP" name="Возврат ПП клиенту с отказом"/>
+    <bpmn:endEvent id="End_Rejected" name="ПП отклонено"/>
+    <bpmn:task id="Task_CheckBalance" name="Проверка остатка на расчётном счёте"/>
+    <bpmn:task id="Task_AmlScoring" name="Скоринг операции по 115-ФЗ"/>
+    <bpmn:exclusiveGateway id="Gw_AmlFlag" name="Сумма >= 600 тыс. или риск?"/>
+    <bpmn:task id="Task_LogFinmon" name="Запись в Журнал финмониторинга"/>
+    <bpmn:task id="Task_InspectorReview" name="Углублённая проверка комплаенс-инспектора"/>
+    <bpmn:exclusiveGateway id="Gw_AmlApproved" name="Разрешение AML получено?"/>
+    <bpmn:task id="Task_BlockPP" name="Блокировка ПП и отчёт в Росфинмониторинг"/>
+    <bpmn:endEvent id="End_Blocked" name="ПП заблокировано"/>
+    <bpmn:task id="Task_PreAccept" name="Предварительный акцепт Главного бухгалтера"/>
+    <bpmn:task id="Task_DebitAndSend" name="Списание средств и отправка в БЭСП / СБП"/>
+    <bpmn:task id="Task_SendReceipt" name="Формирование выписки и квитанции"/>
+    <bpmn:task id="Task_PostLedger" name="Формирование проводки Дт р/с — Кт корр. счёт"/>
+    <bpmn:task id="Task_CloseOpDay" name="Сверка корр. счетов и закрытие опердня"/>
+    <bpmn:endEvent id="End_DayClosed" name="Операционный день закрыт"/>
+
+    <bpmn:sequenceFlow id="F1" sourceRef="Start_PP_Received" targetRef="Task_RegisterPP"/>
+    <bpmn:sequenceFlow id="F2" sourceRef="Task_RegisterPP" targetRef="Task_ValidateRequisites"/>
+    <bpmn:sequenceFlow id="F3" sourceRef="Task_ValidateRequisites" targetRef="Gw_Valid"/>
+    <bpmn:sequenceFlow id="F4" name="Нет" sourceRef="Gw_Valid" targetRef="Task_RejectPP"/>
+    <bpmn:sequenceFlow id="F5" sourceRef="Task_RejectPP" targetRef="End_Rejected"/>
+    <bpmn:sequenceFlow id="F6" name="Да" sourceRef="Gw_Valid" targetRef="Task_CheckBalance"/>
+    <bpmn:sequenceFlow id="F7" sourceRef="Task_CheckBalance" targetRef="Task_AmlScoring"/>
+    <bpmn:sequenceFlow id="F8" sourceRef="Task_AmlScoring" targetRef="Gw_AmlFlag"/>
+    <bpmn:sequenceFlow id="F9" name="Да" sourceRef="Gw_AmlFlag" targetRef="Task_LogFinmon"/>
+    <bpmn:sequenceFlow id="F10" sourceRef="Task_LogFinmon" targetRef="Task_InspectorReview"/>
+    <bpmn:sequenceFlow id="F11" sourceRef="Task_InspectorReview" targetRef="Gw_AmlApproved"/>
+    <bpmn:sequenceFlow id="F12" name="Нет" sourceRef="Gw_AmlApproved" targetRef="Task_BlockPP"/>
+    <bpmn:sequenceFlow id="F13" sourceRef="Task_BlockPP" targetRef="End_Blocked"/>
+    <bpmn:sequenceFlow id="F14" name="Да" sourceRef="Gw_AmlApproved" targetRef="Task_PreAccept"/>
+    <bpmn:sequenceFlow id="F15" name="Нет" sourceRef="Gw_AmlFlag" targetRef="Task_PreAccept"/>
+    <bpmn:sequenceFlow id="F16" sourceRef="Task_PreAccept" targetRef="Task_DebitAndSend"/>
+    <bpmn:sequenceFlow id="F17" sourceRef="Task_DebitAndSend" targetRef="Task_SendReceipt"/>
+    <bpmn:sequenceFlow id="F18" sourceRef="Task_SendReceipt" targetRef="Task_PostLedger"/>
+    <bpmn:sequenceFlow id="F19" sourceRef="Task_PostLedger" targetRef="Task_CloseOpDay"/>
+    <bpmn:sequenceFlow id="F20" sourceRef="Task_CloseOpDay" targetRef="End_DayClosed"/>
+  </bpmn:process>
+</bpmn:definitions>

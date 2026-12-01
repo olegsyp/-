@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="840" viewBox="0 0 1260 840"><defs>
+      <marker id="inc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#1E293B" stroke-width="1.6"/>
+      </marker>
+      <filter id="sh" x="-4%" y="-4%" width="110%" height="112%">
+        <feDropShadow dx="1" dy="2" stdDeviation="2" flood-opacity="0.10"/>
+      </filter>
+    </defs><rect x="225" y="28" width="810" height="784" rx="6" fill="#FAFCFF" stroke="#1E293B" stroke-width="2"/><text x="630" y="55" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">Система управления банковскими операциями</text><g>
+          <circle cx="110" cy="147" r="14" fill="#99F6E4" stroke="#0F172A" stroke-width="2"/>
+          <line x1="110" y1="161" x2="110" y2="191" stroke="#0F172A" stroke-width="2"/>
+          <line x1="90" y1="173" x2="130" y2="173" stroke="#0F172A" stroke-width="2"/>
+          <line x1="110" y1="191" x2="94" y2="217" stroke="#0F172A" stroke-width="2"/>
+          <line x1="110" y1="191" x2="126" y2="217" stroke="#0F172A" stroke-width="2"/>
+          <text x="110" y="237" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A"><tspan x="110" dy="0">Управляющий</tspan><tspan x="110" dy="16">отделением</tspan></text>
+        </g><g>
+          <circle cx="110" cy="532" r="14" fill="#99F6E4" stroke="#0F172A" stroke-width="2"/>
+          <line x1="110" y1="546" x2="110" y2="576" stroke="#0F172A" stroke-width="2"/>
+          <line x1="90" y1="558" x2="130" y2="558" stroke="#0F172A" stroke-width="2"/>
+          <line x1="110" y1="576" x2="94" y2="602" stroke="#0F172A" stroke-width="2"/>
+          <line x1="110" y1="576" x2="126" y2="602" stroke="#0F172A" stroke-width="2"/>
+          <text x="110" y="622" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A"><tspan x="110" dy="0">Операционист</tspan></text>
+        </g><g>
+          <circle cx="1150" cy="187" r="14" fill="#99F6E4" stroke="#0F172A" stroke-width="2"/>
+          <line x1="1150" y1="201" x2="1150" y2="231" stroke="#0F172A" stroke-width="2"/>
+          <line x1="1130" y1="213" x2="1170" y2="213" stroke="#0F172A" stroke-width="2"/>
+          <line x1="1150" y1="231" x2="1134" y2="257" stroke="#0F172A" stroke-width="2"/>
+          <line x1="1150" y1="231" x2="1166" y2="257" stroke="#0F172A" stroke-width="2"/>
+          <text x="1150" y="277" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A"><tspan x="1150" dy="0">Клиент</tspan></text>
+        </g><g>
+          <circle cx="1150" cy="597" r="14" fill="#99F6E4" stroke="#0F172A" stroke-width="2"/>
+          <line x1="1150" y1="611" x2="1150" y2="641" stroke="#0F172A" stroke-width="2"/>
+          <line x1="1130" y1="623" x2="1170" y2="623" stroke="#0F172A" stroke-width="2"/>
+          <line x1="1150" y1="641" x2="1134" y2="667" stroke="#0F172A" stroke-width="2"/>
+          <line x1="1150" y1="641" x2="1166" y2="667" stroke="#0F172A" stroke-width="2"/>
+          <text x="1150" y="687" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A"><tspan x="1150" dy="0">Кредитный</tspan><tspan x="1150" dy="16">специалист</tspan></text>
+        </g><line x1="135" y1="165" x2="272" y2="118" stroke="#1E293B" stroke-width="1.6"/><line x1="135" y1="175" x2="275" y2="198" stroke="#1E293B" stroke-width="1.6"/><line x1="135" y1="185" x2="275" y2="280" stroke="#1E293B" stroke-width="1.6"/><line x1="135" y1="540" x2="275" y2="368" stroke="#1E293B" stroke-width="1.6"/><line x1="135" y1="550" x2="283" y2="470" stroke="#1E293B" stroke-width="1.6"/><line x1="135" y1="560" x2="287" y2="575" stroke="#1E293B" stroke-width="1.6"/><line x1="135" y1="570" x2="290" y2="672" stroke="#1E293B" stroke-width="1.6"/><line x1="135" y1="580" x2="290" y2="760" stroke="#1E293B" stroke-width="1.6"/><line x1="1125" y1="200" x2="963" y2="118" stroke="#1E293B" stroke-width="1.6"/><line x1="1125" y1="212" x2="963" y2="215" stroke="#1E293B" stroke-width="1.6"/><line x1="1125" y1="226" x2="963" y2="345" stroke="#1E293B" stroke-width="1.6"/><line x1="1125" y1="240" x2="963" y2="505" stroke="#1E293B" stroke-width="1.6"/><line x1="1125" y1="610" x2="963" y2="505" stroke="#1E293B" stroke-width="1.6"/><line x1="1125" y1="622" x2="750" y2="608" stroke="#1E293B" stroke-width="1.6"/><line x1="1125" y1="634" x2="972" y2="685" stroke="#1E293B" stroke-width="1.6"/><line x1="1125" y1="648" x2="972" y2="765" stroke="#1E293B" stroke-width="1.6"/><g>
+          <line x1="765" y1="232" x2="685" y2="258" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#inc-arrow)"/>
+          <rect x="694" y="236" width="68" height="16" rx="3" fill="#FAFCFF"/>
+          <text x="728" y="248" text-anchor="middle" font-size="11" font-style="italic" fill="#0F172A">«include»</text>
+        </g><g>
+          <line x1="692" y1="398" x2="775" y2="368" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#inc-arrow)"/>
+          <rect x="700" y="374" width="68" height="16" rx="3" fill="#FAFCFF"/>
+          <text x="734" y="386" text-anchor="middle" font-size="11" font-style="italic" fill="#0F172A">«extend»</text>
+        </g><g>
+          <line x1="395" y1="545" x2="395" y2="500" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#inc-arrow)"/>
+          <rect x="402" y="513" width="68" height="16" rx="3" fill="#FAFCFF"/>
+          <text x="436" y="525" text-anchor="middle" font-size="11" font-style="italic" fill="#0F172A">«include»</text>
+        </g><g>
+          <line x1="785" y1="530" x2="705" y2="582" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#inc-arrow)"/>
+          <rect x="714" y="546" width="68" height="16" rx="3" fill="#FAFCFF"/>
+          <text x="748" y="558" text-anchor="middle" font-size="11" font-style="italic" fill="#0F172A">«include»</text>
+        </g><g>
+          <line x1="775" y1="662" x2="712" y2="632" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#inc-arrow)"/>
+          <rect x="711" y="637" width="68" height="16" rx="3" fill="#FAFCFF"/>
+          <text x="745" y="649" text-anchor="middle" font-size="11" font-style="italic" fill="#0F172A">«include»</text>
+        </g><g filter="url(#sh)">
+          <ellipse cx="380" cy="118" rx="108" ry="30" fill="#7ADBF0" stroke="#0E7490" stroke-width="1.6"/>
+          <text x="380" y="110" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#0F172A"><tspan x="380" dy="0">Управление тарифами</tspan><tspan x="380" dy="16">и лимитами</tspan></text>
+        </g><g filter="url(#sh)">
+          <ellipse cx="380" cy="198" rx="105" ry="28" fill="#7ADBF0" stroke="#0E7490" stroke-width="1.6"/>
+          <text x="380" y="190" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#0F172A"><tspan x="380" dy="0">Контроль работы</tspan><tspan x="380" dy="16">персонала</tspan></text>
+        </g><g filter="url(#sh)">
+          <ellipse cx="380" cy="280" rx="105" ry="28" fill="#7ADBF0" stroke="#0E7490" stroke-width="1.6"/>
+          <text x="380" y="272" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#0F172A"><tspan x="380" dy="0">Анализ сводной</tspan><tspan x="380" dy="16">отчётности</tspan></text>
+        </g><g filter="url(#sh)">
+          <ellipse cx="380" cy="368" rx="105" ry="28" fill="#7ADBF0" stroke="#0E7490" stroke-width="1.6"/>
+          <text x="380" y="360" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#0F172A"><tspan x="380" dy="0">Формирование</tspan><tspan x="380" dy="16">отчётов за день</tspan></text>
+        </g><g filter="url(#sh)">
+          <ellipse cx="395" cy="470" rx="112" ry="30" fill="#7ADBF0" stroke="#0E7490" stroke-width="1.6"/>
+          <text x="395" y="462" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#0F172A"><tspan x="395" dy="0">Идентификация и</tspan><tspan x="395" dy="16">регистрация клиента</tspan></text>
+        </g><g filter="url(#sh)">
+          <ellipse cx="395" cy="575" rx="108" ry="30" fill="#7ADBF0" stroke="#0E7490" stroke-width="1.6"/>
+          <text x="395" y="567" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#0F172A"><tspan x="395" dy="0">Открытие и ведение</tspan><tspan x="395" dy="16">счетов и вкладов</tspan></text>
+        </g><g filter="url(#sh)">
+          <ellipse cx="395" cy="672" rx="105" ry="28" fill="#7ADBF0" stroke="#0E7490" stroke-width="1.6"/>
+          <text x="395" y="664" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#0F172A"><tspan x="395" dy="0">Выпуск и обслуживание</tspan><tspan x="395" dy="16">банковских карт</tspan></text>
+        </g><g filter="url(#sh)">
+          <ellipse cx="395" cy="760" rx="105" ry="28" fill="#7ADBF0" stroke="#0E7490" stroke-width="1.6"/>
+          <text x="395" y="752" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#0F172A"><tspan x="395" dy="0">Проведение платежей</tspan><tspan x="395" dy="16">и кассовых операций</tspan></text>
+        </g><g filter="url(#sh)">
+          <ellipse cx="855" cy="118" rx="108" ry="28" fill="#7ADBF0" stroke="#0E7490" stroke-width="1.6"/>
+          <text x="855" y="110" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#0F172A"><tspan x="855" dy="0">Просмотр баланса</tspan><tspan x="855" dy="16">и выписки по счёту</tspan></text>
+        </g><g filter="url(#sh)">
+          <ellipse cx="855" cy="215" rx="108" ry="30" fill="#7ADBF0" stroke="#0E7490" stroke-width="1.6"/>
+          <text x="855" y="207" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#0F172A"><tspan x="855" dy="0">Перевод денежных</tspan><tspan x="855" dy="16">средств</tspan></text>
+        </g><g filter="url(#sh)">
+          <ellipse cx="615" cy="280" rx="96" ry="28" fill="#7ADBF0" stroke="#0E7490" stroke-width="1.6"/>
+          <text x="615" y="272" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#0F172A"><tspan x="615" dy="0">Подтверждение</tspan><tspan x="615" dy="16">операции (SMS)</tspan></text>
+        </g><g filter="url(#sh)">
+          <ellipse cx="855" cy="345" rx="108" ry="30" fill="#7ADBF0" stroke="#0E7490" stroke-width="1.6"/>
+          <text x="855" y="337" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#0F172A"><tspan x="855" dy="0">Открытие вклада</tspan><tspan x="855" dy="16">или счёта</tspan></text>
+        </g><g filter="url(#sh)">
+          <ellipse cx="615" cy="418" rx="98" ry="28" fill="#7ADBF0" stroke="#0E7490" stroke-width="1.6"/>
+          <text x="615" y="410" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#0F172A"><tspan x="615" dy="0">Досрочное закрытие</tspan><tspan x="615" dy="16">вклада</tspan></text>
+        </g><g filter="url(#sh)">
+          <ellipse cx="855" cy="505" rx="108" ry="30" fill="#7ADBF0" stroke="#0E7490" stroke-width="1.6"/>
+          <text x="855" y="497" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#0F172A"><tspan x="855" dy="0">Подача заявки</tspan><tspan x="855" dy="16">на кредит</tspan></text>
+        </g><g filter="url(#sh)">
+          <ellipse cx="645" cy="608" rx="105" ry="30" fill="#7ADBF0" stroke="#0E7490" stroke-width="1.6"/>
+          <text x="645" y="600" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#0F172A"><tspan x="645" dy="0">Скоринг и проверка</tspan><tspan x="645" dy="16">кредитной истории</tspan></text>
+        </g><g filter="url(#sh)">
+          <ellipse cx="860" cy="685" rx="112" ry="30" fill="#7ADBF0" stroke="#0E7490" stroke-width="1.6"/>
+          <text x="860" y="677" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#0F172A"><tspan x="860" dy="0">Оформление</tspan><tspan x="860" dy="16">кредитного договора</tspan></text>
+        </g><g filter="url(#sh)">
+          <ellipse cx="860" cy="765" rx="112" ry="28" fill="#7ADBF0" stroke="#0E7490" stroke-width="1.6"/>
+          <text x="860" y="757" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#0F172A"><tspan x="860" dy="0">Контроль графика</tspan><tspan x="860" dy="16">погашения кредита</tspan></text>
+        </g></svg>

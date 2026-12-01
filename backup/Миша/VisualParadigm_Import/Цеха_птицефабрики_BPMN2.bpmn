@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  id="Definitions_Poultry"
+                  targetNamespace="http://example.org/poultry-factory/bpmn2">
+
+  <bpmn:collaboration id="Collaboration_Poultry">
+    <bpmn:participant id="Participant_Poultry" name="Птицефабрика" processRef="Process_Poultry"/>
+  </bpmn:collaboration>
+
+  <bpmn:process id="Process_Poultry" name="Производственный процесс цехов птицефабрики" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_Poultry">
+      <bpmn:lane id="Lane_Director" name="Директор">
+        <bpmn:flowNodeRef>Task_PlanProd</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ApproveReports</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_ProcessDone</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Chief" name="Начальник цеха">
+        <bpmn:flowNodeRef>Start_BatchArrival</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AcceptBatch</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_DetermineStage</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_BatchType</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_PlaceHatcheryGrow</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SendProcessing</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_BatchMerge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ReceivePlan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_BuildShopReport</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_ShiftClosed</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Vet" name="Ветеринарный врач">
+        <bpmn:flowNodeRef>Start_VetRequest</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_VetExam</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_VetPass</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_IssueVetCert</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_VetCleared</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Quarantine</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Isolated</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Operator" name="Оператор цеха">
+        <bpmn:flowNodeRef>Start_ShiftBegin</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ControlClimate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_TechOps</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_InputMetrics</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_WaitVetPass</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_MoveToWarehouse</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_ProductAccepted</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+
+    <!-- Data Objects -->
+    <bpmn:dataObject id="DataObj_ShiftPlan" name="План на смену"/>
+    <bpmn:dataObjectReference id="DataRef_ShiftPlan" name="План на смену" dataObjectRef="DataObj_ShiftPlan"/>
+    <bpmn:dataObject id="DataObj_SummaryReports" name="Сводные отчёты"/>
+    <bpmn:dataObjectReference id="DataRef_SummaryReports" name="Сводные отчёты" dataObjectRef="DataObj_SummaryReports"/>
+
+    <!-- Director Nodes -->
+    <bpmn:task id="Task_PlanProd" name="Формирование плана производства">
+      <bpmn:incoming>Flow_PlanInit</bpmn:incoming>
+      <bpmn:outgoing>Flow_DirToChiefPlan</bpmn:outgoing>
+      <bpmn:ioSpecification id="IOSpec_Plan">
+        <bpmn:dataInput id="DataIn_Plan" name="План на смену"/>
+        <bpmn:inputSet id="InSet_Plan"><bpmn:dataInputRefs>DataIn_Plan</bpmn:dataInputRefs></bpmn:inputSet>
+        <bpmn:outputSet id="OutSet_Plan"/>
+      </bpmn:ioSpecification>
+      <bpmn:dataInputAssociation id="Assoc_ShiftPlan">
+        <bpmn:sourceRef>DataRef_ShiftPlan</bpmn:sourceRef>
+        <bpmn:targetRef>DataIn_Plan</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:task>
+    <bpmn:task id="Task_ApproveReports" name="Анализ и утверждение отчётов">
+      <bpmn:incoming>Flow_ReportUpToDir</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToProcessDone</bpmn:outgoing>
+      <bpmn:ioSpecification id="IOSpec_Reports">
+        <bpmn:dataOutput id="DataOut_Reports" name="Сводные отчёты"/>
+        <bpmn:inputSet id="InSet_Reports"/>
+        <bpmn:outputSet id="OutSet_Reports"><bpmn:dataOutputRefs>DataOut_Reports</bpmn:dataOutputRefs></bpmn:outputSet>
+      </bpmn:ioSpecification>
+      <bpmn:dataOutputAssociation id="Assoc_SummaryReports">
+        <bpmn:sourceRef>DataOut_Reports</bpmn:sourceRef>
+        <bpmn:targetRef>DataRef_SummaryReports</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:endEvent id="End_ProcessDone" name="Процесс завершён">
+      <bpmn:incoming>Flow_ToProcessDone</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <!-- Workshop Chief Nodes -->
+    <bpmn:startEvent id="Start_BatchArrival" name="Поступление партии">
+      <bpmn:outgoing>Flow_StartToAccept</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Task_AcceptBatch" name="Приёмка и регистрация партии">
+      <bpmn:incoming>Flow_StartToAccept</bpmn:incoming>
+      <bpmn:outgoing>Flow_AcceptToStage</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_DetermineStage" name="Определение производственного этапа">
+      <bpmn:incoming>Flow_AcceptToStage</bpmn:incoming>
+      <bpmn:outgoing>Flow_StageToGateway</bpmn:outgoing>
+      <bpmn:outgoing>Flow_StageTriggerOperator</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Gateway_BatchType" name="Тип партии">
+      <bpmn:incoming>Flow_StageToGateway</bpmn:incoming>
+      <bpmn:outgoing>Flow_YoungBird</bpmn:outgoing>
+      <bpmn:outgoing>Flow_MarketBird</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Task_PlaceHatcheryGrow" name="Размещение в инкубаторе или цехе выращивания">
+      <bpmn:incoming>Flow_YoungBird</bpmn:incoming>
+      <bpmn:outgoing>Flow_HatchToMerge</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_SendProcessing" name="Направление в цех убоя и переработки">
+      <bpmn:incoming>Flow_MarketBird</bpmn:incoming>
+      <bpmn:outgoing>Flow_ProcToMerge</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Gateway_BatchMerge" name="Слияние потоков">
+      <bpmn:incoming>Flow_HatchToMerge</bpmn:incoming>
+      <bpmn:incoming>Flow_ProcToMerge</bpmn:incoming>
+      <bpmn:outgoing>Flow_MergeToReceivePlan</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Task_ReceivePlan" name="Получение плана от директора">
+      <bpmn:incoming>Flow_MergeToReceivePlan</bpmn:incoming>
+      <bpmn:incoming>Flow_DirToChiefPlan</bpmn:incoming>
+      <bpmn:outgoing>Flow_PlanToReport</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_BuildShopReport" name="Формирование цехового отчёта">
+      <bpmn:incoming>Flow_PlanToReport</bpmn:incoming>
+      <bpmn:outgoing>Flow_ReportUpToDir</bpmn:outgoing>
+      <bpmn:outgoing>Flow_ReportToShiftClosed</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_ShiftClosed" name="Смена закрыта">
+      <bpmn:incoming>Flow_ReportToShiftClosed</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <!-- Veterinarian Nodes -->
+    <bpmn:startEvent id="Start_VetRequest" name="Заявка на ветконтроль">
+      <bpmn:outgoing>Flow_VetStartToExam</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_VetRequest"/>
+    </bpmn:startEvent>
+    <bpmn:task id="Task_VetExam" name="Проведение ветосмотра и лабораторный анализ">
+      <bpmn:incoming>Flow_VetStartToExam</bpmn:incoming>
+      <bpmn:outgoing>Flow_ExamToGateway</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Gateway_VetPass" name="Соответствует нормам?">
+      <bpmn:incoming>Flow_ExamToGateway</bpmn:incoming>
+      <bpmn:outgoing>Flow_VetYes</bpmn:outgoing>
+      <bpmn:outgoing>Flow_VetNo</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Task_IssueVetCert" name="Выдача ветсвидетельства и допуска">
+      <bpmn:incoming>Flow_VetYes</bpmn:incoming>
+      <bpmn:outgoing>Flow_CertToEnd</bpmn:outgoing>
+      <bpmn:outgoing>Flow_VetPassToOperator</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_VetCleared" name="Допуск выдан">
+      <bpmn:incoming>Flow_CertToEnd</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Task_Quarantine" name="Назначение карантина и браковка">
+      <bpmn:incoming>Flow_VetNo</bpmn:incoming>
+      <bpmn:outgoing>Flow_QuarToEnd</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_Isolated" name="Партия изолирована">
+      <bpmn:incoming>Flow_QuarToEnd</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <!-- Operator Nodes -->
+    <bpmn:startEvent id="Start_ShiftBegin" name="Начало смены">
+      <bpmn:outgoing>Flow_ShiftToClimate</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Task_ControlClimate" name="Контроль микроклимата и оборудования">
+      <bpmn:incoming>Flow_ShiftToClimate</bpmn:incoming>
+      <bpmn:outgoing>Flow_ClimateToOps</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_TechOps" name="Выполнение технологических операций (кормление / сбор)">
+      <bpmn:incoming>Flow_ClimateToOps</bpmn:incoming>
+      <bpmn:incoming>Flow_StageTriggerOperator</bpmn:incoming>
+      <bpmn:outgoing>Flow_OpsToInput</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_InputMetrics" name="Внесение показателей в ИС">
+      <bpmn:incoming>Flow_OpsToInput</bpmn:incoming>
+      <bpmn:outgoing>Flow_InputToWaitVet</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_WaitVetPass" name="Ожидание ветдопуска">
+      <bpmn:incoming>Flow_InputToWaitVet</bpmn:incoming>
+      <bpmn:incoming>Flow_VetPassToOperator</bpmn:incoming>
+      <bpmn:outgoing>Flow_WaitToWarehouse</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_MoveToWarehouse" name="Передача продукции на склад">
+      <bpmn:incoming>Flow_WaitToWarehouse</bpmn:incoming>
+      <bpmn:outgoing>Flow_WarehouseToEnd</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_ProductAccepted" name="Продукция принята">
+      <bpmn:incoming>Flow_WarehouseToEnd</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <!-- Sequence Flows -->
+    <bpmn:sequenceFlow id="Flow_StartToAccept" sourceRef="Start_BatchArrival" targetRef="Task_AcceptBatch"/>
+    <bpmn:sequenceFlow id="Flow_AcceptToStage" sourceRef="Task_AcceptBatch" targetRef="Task_DetermineStage"/>
+    <bpmn:sequenceFlow id="Flow_StageToGateway" sourceRef="Task_DetermineStage" targetRef="Gateway_BatchType"/>
+    <bpmn:sequenceFlow id="Flow_StageTriggerOperator" name="Задание на смену" sourceRef="Task_DetermineStage" targetRef="Task_TechOps"/>
+    <bpmn:sequenceFlow id="Flow_YoungBird" name="молодняк / яйцо" sourceRef="Gateway_BatchType" targetRef="Task_PlaceHatcheryGrow"/>
+    <bpmn:sequenceFlow id="Flow_MarketBird" name="товарная птица" sourceRef="Gateway_BatchType" targetRef="Task_SendProcessing"/>
+    <bpmn:sequenceFlow id="Flow_HatchToMerge" sourceRef="Task_PlaceHatcheryGrow" targetRef="Gateway_BatchMerge"/>
+    <bpmn:sequenceFlow id="Flow_ProcToMerge" sourceRef="Task_SendProcessing" targetRef="Gateway_BatchMerge"/>
+    <bpmn:sequenceFlow id="Flow_MergeToReceivePlan" sourceRef="Gateway_BatchMerge" targetRef="Task_ReceivePlan"/>
+
+    <bpmn:sequenceFlow id="Flow_ShiftToClimate" sourceRef="Start_ShiftBegin" targetRef="Task_ControlClimate"/>
+    <bpmn:sequenceFlow id="Flow_ClimateToOps" sourceRef="Task_ControlClimate" targetRef="Task_TechOps"/>
+    <bpmn:sequenceFlow id="Flow_OpsToInput" sourceRef="Task_TechOps" targetRef="Task_InputMetrics"/>
+    <bpmn:sequenceFlow id="Flow_InputToWaitVet" sourceRef="Task_InputMetrics" targetRef="Task_WaitVetPass"/>
+
+    <bpmn:sequenceFlow id="Flow_DirToChiefPlan" name="План на смену" sourceRef="Task_PlanProd" targetRef="Task_ReceivePlan"/>
+    <bpmn:sequenceFlow id="Flow_PlanToReport" sourceRef="Task_ReceivePlan" targetRef="Task_BuildShopReport"/>
+    <bpmn:sequenceFlow id="Flow_ReportUpToDir" name="Цеховой отчёт" sourceRef="Task_BuildShopReport" targetRef="Task_ApproveReports"/>
+    <bpmn:sequenceFlow id="Flow_ReportToShiftClosed" sourceRef="Task_BuildShopReport" targetRef="End_ShiftClosed"/>
+    <bpmn:sequenceFlow id="Flow_ToProcessDone" sourceRef="Task_ApproveReports" targetRef="End_ProcessDone"/>
+
+    <bpmn:sequenceFlow id="Flow_VetStartToExam" sourceRef="Start_VetRequest" targetRef="Task_VetExam"/>
+    <bpmn:sequenceFlow id="Flow_ExamToGateway" sourceRef="Task_VetExam" targetRef="Gateway_VetPass"/>
+    <bpmn:sequenceFlow id="Flow_VetNo" name="нет" sourceRef="Gateway_VetPass" targetRef="Task_Quarantine"/>
+    <bpmn:sequenceFlow id="Flow_QuarToEnd" sourceRef="Task_Quarantine" targetRef="End_Isolated"/>
+    <bpmn:sequenceFlow id="Flow_VetYes" name="да" sourceRef="Gateway_VetPass" targetRef="Task_IssueVetCert"/>
+    <bpmn:sequenceFlow id="Flow_CertToEnd" sourceRef="Task_IssueVetCert" targetRef="End_VetCleared"/>
+    <bpmn:sequenceFlow id="Flow_VetPassToOperator" name="Ветдопуск" sourceRef="Task_IssueVetCert" targetRef="Task_WaitVetPass"/>
+
+    <bpmn:sequenceFlow id="Flow_WaitToWarehouse" sourceRef="Task_WaitVetPass" targetRef="Task_MoveToWarehouse"/>
+    <bpmn:sequenceFlow id="Flow_WarehouseToEnd" sourceRef="Task_MoveToWarehouse" targetRef="End_ProductAccepted"/>
+  </bpmn:process>
+
+  <bpmndi:BPMNDiagram id="BPMNDiagram_Poultry">
+    <bpmndi:BPMNPlane id="BPMNPlane_Poultry" bpmnElement="Collaboration_Poultry">
+      <bpmndi:BPMNShape id="Shape_Participant" bpmnElement="Participant_Poultry" isHorizontal="true">
+        <dc:Bounds x="40" y="40" width="2360" height="940"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Director" bpmnElement="Lane_Director" isHorizontal="true">
+        <dc:Bounds x="70" y="40" width="2330" height="200"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Chief" bpmnElement="Lane_Chief" isHorizontal="true">
+        <dc:Bounds x="70" y="240" width="2330" height="270"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Vet" bpmnElement="Lane_Vet" isHorizontal="true">
+        <dc:Bounds x="70" y="510" width="2330" height="260"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Operator" bpmnElement="Lane_Operator" isHorizontal="true">
+        <dc:Bounds x="70" y="770" width="2330" height="210"/>
+      </bpmndi:BPMNShape>
+
+      <!-- Director Shapes -->
+      <bpmndi:BPMNShape id="Shape_DataRef_ShiftPlan" bpmnElement="DataRef_ShiftPlan">
+        <dc:Bounds x="1280" y="65" width="36" height="46"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_PlanProd" bpmnElement="Task_PlanProd">
+        <dc:Bounds x="1390" y="105" width="170" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_ApproveReports" bpmnElement="Task_ApproveReports">
+        <dc:Bounds x="1930" y="105" width="180" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_DataRef_SummaryReports" bpmnElement="DataRef_SummaryReports">
+        <dc:Bounds x="2110" y="55" width="36" height="46"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_ProcessDone" bpmnElement="End_ProcessDone">
+        <dc:Bounds x="2230" y="122" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+
+      <!-- Chief Shapes -->
+      <bpmndi:BPMNShape id="Shape_Start_BatchArrival" bpmnElement="Start_BatchArrival">
+        <dc:Bounds x="130" y="357" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_AcceptBatch" bpmnElement="Task_AcceptBatch">
+        <dc:Bounds x="230" y="340" width="160" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_DetermineStage" bpmnElement="Task_DetermineStage">
+        <dc:Bounds x="450" y="340" width="175" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Gateway_BatchType" bpmnElement="Gateway_BatchType" isMarkerVisible="true">
+        <dc:Bounds x="685" y="350" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_PlaceHatcheryGrow" bpmnElement="Task_PlaceHatcheryGrow">
+        <dc:Bounds x="830" y="265" width="200" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_SendProcessing" bpmnElement="Task_SendProcessing">
+        <dc:Bounds x="830" y="415" width="200" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Gateway_BatchMerge" bpmnElement="Gateway_BatchMerge" isMarkerVisible="true">
+        <dc:Bounds x="1095" y="350" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_ReceivePlan" bpmnElement="Task_ReceivePlan">
+        <dc:Bounds x="1390" y="340" width="170" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_BuildShopReport" bpmnElement="Task_BuildShopReport">
+        <dc:Bounds x="1650" y="340" width="180" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_ShiftClosed" bpmnElement="End_ShiftClosed">
+        <dc:Bounds x="1960" y="357" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+
+      <!-- Vet Shapes -->
+      <bpmndi:BPMNShape id="Shape_Start_VetRequest" bpmnElement="Start_VetRequest">
+        <dc:Bounds x="1220" y="617" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_VetExam" bpmnElement="Task_VetExam">
+        <dc:Bounds x="1320" y="600" width="200" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Gateway_VetPass" bpmnElement="Gateway_VetPass" isMarkerVisible="true">
+        <dc:Bounds x="1590" y="610" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_Quarantine" bpmnElement="Task_Quarantine">
+        <dc:Bounds x="1720" y="530" width="200" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_Isolated" bpmnElement="End_Isolated">
+        <dc:Bounds x="2000" y="546" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_IssueVetCert" bpmnElement="Task_IssueVetCert">
+        <dc:Bounds x="1720" y="675" width="200" height="68"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_VetCleared" bpmnElement="End_VetCleared">
+        <dc:Bounds x="2000" y="691" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+
+      <!-- Operator Shapes -->
+      <bpmndi:BPMNShape id="Shape_Start_ShiftBegin" bpmnElement="Start_ShiftBegin">
+        <dc:Bounds x="130" y="857" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_ControlClimate" bpmnElement="Task_ControlClimate">
+        <dc:Bounds x="230" y="840" width="185" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_TechOps" bpmnElement="Task_TechOps">
+        <dc:Bounds x="475" y="840" width="210" height="72"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_InputMetrics" bpmnElement="Task_InputMetrics">
+        <dc:Bounds x="750" y="840" width="180" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_WaitVetPass" bpmnElement="Task_WaitVetPass">
+        <dc:Bounds x="1390" y="840" width="175" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_MoveToWarehouse" bpmnElement="Task_MoveToWarehouse">
+        <dc:Bounds x="1650" y="840" width="190" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_ProductAccepted" bpmnElement="End_ProductAccepted">
+        <dc:Bounds x="1960" y="857" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+
+      <!-- Edges -->
+      <bpmndi:BPMNEdge id="Edge_Flow_StartToAccept" bpmnElement="Flow_StartToAccept">
+        <di:waypoint x="166" y="375"/><di:waypoint x="230" y="375"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_AcceptToStage" bpmnElement="Flow_AcceptToStage">
+        <di:waypoint x="390" y="375"/><di:waypoint x="450" y="375"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_StageToGateway" bpmnElement="Flow_StageToGateway">
+        <di:waypoint x="625" y="375"/><di:waypoint x="685" y="375"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_StageTriggerOperator" bpmnElement="Flow_StageTriggerOperator">
+        <di:waypoint x="537" y="410"/><di:waypoint x="537" y="840"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_YoungBird" bpmnElement="Flow_YoungBird">
+        <di:waypoint x="710" y="350"/><di:waypoint x="710" y="300"/><di:waypoint x="830" y="300"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_MarketBird" bpmnElement="Flow_MarketBird">
+        <di:waypoint x="710" y="400"/><di:waypoint x="710" y="450"/><di:waypoint x="830" y="450"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_HatchToMerge" bpmnElement="Flow_HatchToMerge">
+        <di:waypoint x="1030" y="300"/><di:waypoint x="1120" y="300"/><di:waypoint x="1120" y="350"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_ProcToMerge" bpmnElement="Flow_ProcToMerge">
+        <di:waypoint x="1030" y="450"/><di:waypoint x="1120" y="450"/><di:waypoint x="1120" y="400"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_MergeToReceivePlan" bpmnElement="Flow_MergeToReceivePlan">
+        <di:waypoint x="1145" y="375"/><di:waypoint x="1390" y="375"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_ShiftToClimate" bpmnElement="Flow_ShiftToClimate">
+        <di:waypoint x="166" y="875"/><di:waypoint x="230" y="875"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_ClimateToOps" bpmnElement="Flow_ClimateToOps">
+        <di:waypoint x="415" y="875"/><di:waypoint x="475" y="875"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_OpsToInput" bpmnElement="Flow_OpsToInput">
+        <di:waypoint x="685" y="875"/><di:waypoint x="750" y="875"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_InputToWaitVet" bpmnElement="Flow_InputToWaitVet">
+        <di:waypoint x="930" y="875"/><di:waypoint x="1390" y="875"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_DirToChiefPlan" bpmnElement="Flow_DirToChiefPlan">
+        <di:waypoint x="1475" y="175"/><di:waypoint x="1475" y="340"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_PlanToReport" bpmnElement="Flow_PlanToReport">
+        <di:waypoint x="1560" y="375"/><di:waypoint x="1650" y="375"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_ReportUpToDir" bpmnElement="Flow_ReportUpToDir">
+        <di:waypoint x="1740" y="340"/><di:waypoint x="1740" y="140"/><di:waypoint x="1930" y="140"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_ReportToShiftClosed" bpmnElement="Flow_ReportToShiftClosed">
+        <di:waypoint x="1830" y="375"/><di:waypoint x="1960" y="375"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_ToProcessDone" bpmnElement="Flow_ToProcessDone">
+        <di:waypoint x="2110" y="140"/><di:waypoint x="2230" y="140"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_VetStartToExam" bpmnElement="Flow_VetStartToExam">
+        <di:waypoint x="1256" y="635"/><di:waypoint x="1320" y="635"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_ExamToGateway" bpmnElement="Flow_ExamToGateway">
+        <di:waypoint x="1520" y="635"/><di:waypoint x="1590" y="635"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_VetNo" bpmnElement="Flow_VetNo">
+        <di:waypoint x="1615" y="610"/><di:waypoint x="1615" y="564"/><di:waypoint x="1720" y="564"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_QuarToEnd" bpmnElement="Flow_QuarToEnd">
+        <di:waypoint x="1920" y="564"/><di:waypoint x="2000" y="564"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_VetYes" bpmnElement="Flow_VetYes">
+        <di:waypoint x="1615" y="660"/><di:waypoint x="1615" y="709"/><di:waypoint x="1720" y="709"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_CertToEnd" bpmnElement="Flow_CertToEnd">
+        <di:waypoint x="1920" y="709"/><di:waypoint x="2000" y="709"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_VetPassToOperator" bpmnElement="Flow_VetPassToOperator">
+        <di:waypoint x="1820" y="743"/><di:waypoint x="1820" y="790"/><di:waypoint x="1477" y="790"/><di:waypoint x="1477" y="840"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_WaitToWarehouse" bpmnElement="Flow_WaitToWarehouse">
+        <di:waypoint x="1565" y="875"/><di:waypoint x="1650" y="875"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_WarehouseToEnd" bpmnElement="Flow_WarehouseToEnd">
+        <di:waypoint x="1840" y="875"/><di:waypoint x="1960" y="875"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Assoc_ShiftPlan" bpmnElement="Assoc_ShiftPlan">
+        <di:waypoint x="1316" y="88"/><di:waypoint x="1390" y="120"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Assoc_SummaryReports" bpmnElement="Assoc_SummaryReports">
+        <di:waypoint x="2050" y="105"/><di:waypoint x="2110" y="78"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

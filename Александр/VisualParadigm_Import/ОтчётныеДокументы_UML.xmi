@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1">
+  <uml:Model xmi:id="Model_OtchetKontur" name="ИС ОтчётКонтур">
+    <packagedElement xmi:type="uml:PrimitiveType" xmi:id="Type_String" name="String"/>
+    <packagedElement xmi:type="uml:PrimitiveType" xmi:id="Type_Int" name="int"/>
+    <packagedElement xmi:type="uml:PrimitiveType" xmi:id="Type_Bool" name="bool"/>
+    <packagedElement xmi:type="uml:PrimitiveType" xmi:id="Type_Text" name="Text"/>
+    <packagedElement xmi:type="uml:PrimitiveType" xmi:id="Type_Date" name="Date"/>
+    <packagedElement xmi:type="uml:PrimitiveType" xmi:id="Type_DateTime" name="DateTime"/>
+
+    <!-- Package 1: Use Case Model (4 actors, 14 use cases) -->
+    <packagedElement xmi:type="uml:Package" xmi:id="Pkg_UseCase" name="Диаграмма прецедентов">
+      <packagedElement xmi:type="uml:Actor" xmi:id="Actor_Specialist" name="Специалист по отчётности"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="Actor_Accountant" name="Главный бухгалтер"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="Actor_DeptHead" name="Руководитель подразделения"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="Actor_Admin" name="Администратор ИС"/>
+
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_SelectTemplate" name="Выбор шаблона и отчётного периода"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_GenerateReport" name="Формирование проекта отчёта">
+        <include xmi:type="uml:Include" xmi:id="Inc_Gen_Collect" addition="UC_CollectData"/>
+        <include xmi:type="uml:Include" xmi:id="Inc_Gen_Validate" addition="UC_ValidateRules"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_CollectData" name="Сбор и загрузка первичных данных"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_ValidateRules" name="Проверка контрольных соотношений"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_ExportReport" name="Экспорт отчёта (PDF / XLSX / XML)"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_ArchiveReport" name="Передача отчёта в электронный архив">
+        <extend xmi:type="uml:Extend" xmi:id="Ext_Arch_Export" extendedCase="UC_ExportReport"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_ReviewReport" name="Проверка и согласование отчёта"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_SignReport" name="Утверждение и подписание ЭП">
+        <include xmi:type="uml:Include" xmi:id="Inc_Sign_Review" addition="UC_ReviewReport"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_ReturnRework" name="Фиксация замечаний и возврат на доработку">
+        <extend xmi:type="uml:Extend" xmi:id="Ext_Ret_Review" extendedCase="UC_ReviewReport"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_ViewSummary" name="Просмотр сводных показателей"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_ProvideDeptData" name="Предоставление данных подразделения">
+        <include xmi:type="uml:Include" xmi:id="Inc_Dept_Collect" addition="UC_CollectData"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_ManageTemplates" name="Управление шаблонами отчётных документов"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_ConfigSources" name="Настройка источников и интеграций"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_ManageAccess" name="Управление правами доступа и аудит"/>
+
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_1"><memberEnd xmi:idref="E_UC1_A"/><memberEnd xmi:idref="E_UC1_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC1_A" type="Actor_Specialist" association="Assoc_UC_1"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC1_B" type="UC_SelectTemplate" association="Assoc_UC_1"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_2"><memberEnd xmi:idref="E_UC2_A"/><memberEnd xmi:idref="E_UC2_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC2_A" type="Actor_Specialist" association="Assoc_UC_2"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC2_B" type="UC_GenerateReport" association="Assoc_UC_2"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_3"><memberEnd xmi:idref="E_UC3_A"/><memberEnd xmi:idref="E_UC3_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC3_A" type="Actor_Specialist" association="Assoc_UC_3"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC3_B" type="UC_ExportReport" association="Assoc_UC_3"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_4"><memberEnd xmi:idref="E_UC4_A"/><memberEnd xmi:idref="E_UC4_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC4_A" type="Actor_Specialist" association="Assoc_UC_4"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC4_B" type="UC_ArchiveReport" association="Assoc_UC_4"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_5"><memberEnd xmi:idref="E_UC5_A"/><memberEnd xmi:idref="E_UC5_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC5_A" type="Actor_Accountant" association="Assoc_UC_5"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC5_B" type="UC_ReviewReport" association="Assoc_UC_5"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_6"><memberEnd xmi:idref="E_UC6_A"/><memberEnd xmi:idref="E_UC6_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC6_A" type="Actor_Accountant" association="Assoc_UC_6"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC6_B" type="UC_SignReport" association="Assoc_UC_6"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_7"><memberEnd xmi:idref="E_UC7_A"/><memberEnd xmi:idref="E_UC7_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC7_A" type="Actor_Accountant" association="Assoc_UC_7"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC7_B" type="UC_ViewSummary" association="Assoc_UC_7"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_8"><memberEnd xmi:idref="E_UC8_A"/><memberEnd xmi:idref="E_UC8_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC8_A" type="Actor_DeptHead" association="Assoc_UC_8"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC8_B" type="UC_ProvideDeptData" association="Assoc_UC_8"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_9"><memberEnd xmi:idref="E_UC9_A"/><memberEnd xmi:idref="E_UC9_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC9_A" type="Actor_DeptHead" association="Assoc_UC_9"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC9_B" type="UC_ViewSummary" association="Assoc_UC_9"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_10"><memberEnd xmi:idref="E_UC10_A"/><memberEnd xmi:idref="E_UC10_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC10_A" type="Actor_Admin" association="Assoc_UC_10"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC10_B" type="UC_ManageTemplates" association="Assoc_UC_10"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_11"><memberEnd xmi:idref="E_UC11_A"/><memberEnd xmi:idref="E_UC11_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC11_A" type="Actor_Admin" association="Assoc_UC_11"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC11_B" type="UC_ConfigSources" association="Assoc_UC_11"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_UC_12"><memberEnd xmi:idref="E_UC12_A"/><memberEnd xmi:idref="E_UC12_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC12_A" type="Actor_Admin" association="Assoc_UC_12"/><ownedEnd xmi:type="uml:Property" xmi:id="E_UC12_B" type="UC_ManageAccess" association="Assoc_UC_12"/></packagedElement>
+    </packagedElement>
+
+    <!-- Package 2: Class Diagram (9 classes) -->
+    <packagedElement xmi:type="uml:Package" xmi:id="Pkg_Class" name="Диаграмма классов">
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Department" name="Department">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Dept_id" name="id" visibility="private" type="Type_Int"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Dept_code" name="code" visibility="private" type="Type_String"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Dept_name" name="name" visibility="private" type="Type_String"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Dept_headId" name="headId" visibility="private" type="Type_Int"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Op_Dept_getEmployees" name="getEmployees" visibility="public"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Op_Dept_getReports" name="getReports" visibility="public"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Role" name="Role">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Role_id" name="id" visibility="private" type="Type_Int"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Role_title" name="title" visibility="private" type="Type_String"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Role_access" name="accessLevel" visibility="private" type="Type_Int"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Role_approve" name="canApprove" visibility="private" type="Type_Bool"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Op_Role_hasPerm" name="hasPermission" visibility="public"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Op_Role_upd" name="updateRights" visibility="public"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Employee" name="Employee">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Emp_id" name="id" visibility="private" type="Type_Int"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Emp_name" name="fullName" visibility="private" type="Type_String"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Emp_email" name="email" visibility="private" type="Type_String"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Emp_dept" name="departmentId" visibility="private" type="Type_Int"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Emp_role" name="roleId" visibility="private" type="Type_Int"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Op_Emp_create" name="createReport" visibility="public"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Op_Emp_sign" name="signDocument" visibility="public"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Template" name="ReportTemplate">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Tpl_id" name="id" visibility="private" type="Type_Int"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Tpl_name" name="name" visibility="private" type="Type_String"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Tpl_fmt" name="format" visibility="private" type="Type_String"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Tpl_ver" name="version" visibility="private" type="Type_String"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Tpl_rules" name="schemaRules" visibility="private" type="Type_Text"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Op_Tpl_val" name="validateRules" visibility="public"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Op_Tpl_ren" name="renderPreview" visibility="public"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Period" name="ReportPeriod">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Per_id" name="id" visibility="private" type="Type_Int"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Per_name" name="name" visibility="private" type="Type_String"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Per_start" name="startDate" visibility="private" type="Type_Date"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Per_end" name="endDate" visibility="private" type="Type_Date"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Per_closed" name="isClosed" visibility="private" type="Type_Bool"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Op_Per_open" name="openPeriod" visibility="public"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Op_Per_close" name="closePeriod" visibility="public"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_DataSource" name="DataSource">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_DS_id" name="id" visibility="private" type="Type_Int"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_DS_name" name="sourceName" visibility="private" type="Type_String"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_DS_type" name="connType" visibility="private" type="Type_String"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_DS_end" name="endpoint" visibility="private" type="Type_String"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Op_DS_fetch" name="fetchData" visibility="public"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Op_DS_test" name="testConnection" visibility="public"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Document" name="ReportDocument">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Doc_id" name="id" visibility="private" type="Type_Int"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Doc_num" name="docNumber" visibility="private" type="Type_String"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Doc_stat" name="status" visibility="private" type="Type_String"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Doc_cr" name="createdAt" visibility="private" type="Type_DateTime"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Doc_tpl" name="templateId" visibility="private" type="Type_Int"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Doc_per" name="periodId" visibility="private" type="Type_Int"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Op_Doc_gen" name="generate" visibility="public"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Op_Doc_val" name="validate" visibility="public"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Op_Doc_sub" name="submitForApproval" visibility="public"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Approval" name="ApprovalStep">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_App_id" name="id" visibility="private" type="Type_Int"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_App_ord" name="stepOrder" visibility="private" type="Type_Int"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_App_dec" name="decision" visibility="private" type="Type_String"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_App_cmt" name="comment" visibility="private" type="Type_String"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_App_dt" name="decidedAt" visibility="private" type="Type_DateTime"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Op_App_ok" name="approve" visibility="public"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Op_App_rej" name="rejectWithComment" visibility="public"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_ExportLog" name="ExportLog">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Exp_id" name="id" visibility="private" type="Type_Int"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Exp_fmt" name="exportFormat" visibility="private" type="Type_String"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Exp_path" name="filePath" visibility="private" type="Type_String"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Exp_dt" name="exportedAt" visibility="private" type="Type_DateTime"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Exp_sum" name="checksum" visibility="private" type="Type_String"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Op_Exp_exp" name="exportFile" visibility="public"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Op_Exp_arch" name="archiveDocument" visibility="public"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_Dept_Emp" name="включает"><memberEnd xmi:idref="AE_DE_1"/><memberEnd xmi:idref="AE_DE_2"/><ownedEnd xmi:type="uml:Property" xmi:id="AE_DE_1" type="Cls_Department" aggregation="shared" association="Assoc_Dept_Emp"/><ownedEnd xmi:type="uml:Property" xmi:id="AE_DE_2" type="Cls_Employee" association="Assoc_Dept_Emp"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_Role_Emp" name="назначается"><memberEnd xmi:idref="AE_RE_1"/><memberEnd xmi:idref="AE_RE_2"/><ownedEnd xmi:type="uml:Property" xmi:id="AE_RE_1" type="Cls_Role" association="Assoc_Role_Emp"/><ownedEnd xmi:type="uml:Property" xmi:id="AE_RE_2" type="Cls_Employee" association="Assoc_Role_Emp"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_Emp_Doc" name="формирует"><memberEnd xmi:idref="AE_ED_1"/><memberEnd xmi:idref="AE_ED_2"/><ownedEnd xmi:type="uml:Property" xmi:id="AE_ED_1" type="Cls_Employee" association="Assoc_Emp_Doc"/><ownedEnd xmi:type="uml:Property" xmi:id="AE_ED_2" type="Cls_Document" association="Assoc_Emp_Doc"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_Tpl_Doc" name="определяет"><memberEnd xmi:idref="AE_TD_1"/><memberEnd xmi:idref="AE_TD_2"/><ownedEnd xmi:type="uml:Property" xmi:id="AE_TD_1" type="Cls_Template" association="Assoc_Tpl_Doc"/><ownedEnd xmi:type="uml:Property" xmi:id="AE_TD_2" type="Cls_Document" association="Assoc_Tpl_Doc"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_Per_Doc" name="относится к"><memberEnd xmi:idref="AE_PD_1"/><memberEnd xmi:idref="AE_PD_2"/><ownedEnd xmi:type="uml:Property" xmi:id="AE_PD_1" type="Cls_Period" association="Assoc_Per_Doc"/><ownedEnd xmi:type="uml:Property" xmi:id="AE_PD_2" type="Cls_Document" association="Assoc_Per_Doc"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_DS_Tpl" name="питает"><memberEnd xmi:idref="AE_DT_1"/><memberEnd xmi:idref="AE_DT_2"/><ownedEnd xmi:type="uml:Property" xmi:id="AE_DT_1" type="Cls_DataSource" association="Assoc_DS_Tpl"/><ownedEnd xmi:type="uml:Property" xmi:id="AE_DT_2" type="Cls_Template" association="Assoc_DS_Tpl"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_Doc_App" name="согласуется"><memberEnd xmi:idref="AE_DA_1"/><memberEnd xmi:idref="AE_DA_2"/><ownedEnd xmi:type="uml:Property" xmi:id="AE_DA_1" type="Cls_Document" aggregation="composite" association="Assoc_Doc_App"/><ownedEnd xmi:type="uml:Property" xmi:id="AE_DA_2" type="Cls_Approval" association="Assoc_Doc_App"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_Doc_Exp" name="журналируется"><memberEnd xmi:idref="AE_DX_1"/><memberEnd xmi:idref="AE_DX_2"/><ownedEnd xmi:type="uml:Property" xmi:id="AE_DX_1" type="Cls_Document" aggregation="composite" association="Assoc_Doc_Exp"/><ownedEnd xmi:type="uml:Property" xmi:id="AE_DX_2" type="Cls_ExportLog" association="Assoc_Doc_Exp"/></packagedElement>
+    </packagedElement>
+  </uml:Model>
+</xmi:XMI>

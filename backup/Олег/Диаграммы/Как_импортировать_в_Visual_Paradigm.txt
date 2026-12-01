@@ -1,0 +1,11 @@
+Инструкция по импорту диаграмм в Visual Paradigm (для сохранения в .vpp):
+
+1. Откройте Visual Paradigm на учебном или домашнем ПК.
+2. Создайте новый проект: Project -> New.
+3. Импорт BPMN 2.0 (Рисунок 2):
+   Project -> Import -> BPMN 2.0... -> выберите файл bank_operations_bpmn2.bpmn
+   (Диаграмма бизнес-процессов загрузится вместе с пулом, дорожками и координатами элементов).
+4. Импорт UML-модели (Use Case и Диаграмма классов — Рисунки 3 и 4):
+   Project -> Import -> XMI... -> выберите файл bank_operations_uml.xmi
+   После импорта перетащите элементы из Model Explorer на новые диаграммы Use Case Diagram и Class Diagram.
+5. Сохраните проект через File -> Save Project As... в формате .vpp.

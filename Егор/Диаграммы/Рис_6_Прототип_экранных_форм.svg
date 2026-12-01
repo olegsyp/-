@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="1200" height="680" fill="#F4F6F9"/>
+
+<!-- Left Window: АРМ специалиста по кадрам -->
+<rect x="24" y="24" width="690" height="632" rx="10" fill="#FFFFFF" stroke="#B8C4D4" stroke-width="2"/>
+<rect x="24" y="24" width="690" height="44" rx="10" fill="#1E3A5F"/>
+<rect x="24" y="52" width="690" height="16" fill="#1E3A5F"/>
+<text x="44" y="52" fill="#FFFFFF" font-size="15" font-weight="bold">АРМ специалиста по кадрам — Реестр сотрудников и личные дела</text>
+
+<!-- Navigation Tabs -->
+<rect x="42" y="82" width="148" height="32" rx="6" fill="#2563EB"/>
+<text x="116" y="103" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold">Сотрудники</text>
+<rect x="200" y="82" width="128" height="32" rx="6" fill="#E2E8F0"/>
+<text x="264" y="103" text-anchor="middle" fill="#334155" font-size="13">Приказы</text>
+<rect x="338" y="82" width="128" height="32" rx="6" fill="#E2E8F0"/>
+<text x="402" y="103" text-anchor="middle" fill="#334155" font-size="13">Отпуска (Т-7)</text>
+<rect x="476" y="82" width="144" height="32" rx="6" fill="#E2E8F0"/>
+<text x="548" y="103" text-anchor="middle" fill="#334155" font-size="13">Табель (Т-13)</text>
+
+<!-- Employee Header Card -->
+<rect x="42" y="128" width="654" height="84" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="58" y="152" font-size="14" font-weight="bold" fill="#0F172A">Сотрудник: Васильев Дмитрий Сергеевич (Таб. № 0142)</text>
+<text x="58" y="176" font-size="12" fill="#475569">Паспорт: 4515 № 612890 • СНИЛС: 142-890-541 22 • ИНН: 772819043210</text>
+<text x="58" y="198" font-size="12" fill="#16A34A" font-weight="bold">Должность: Ведущий программист • Отдел: Департамент ИТ • Статус: В штате</text>
+
+<!-- Documents & Orders Table -->
+<text x="44" y="238" fill="#1E293B" font-size="13" font-weight="bold">Кадровые приказы и договоры сотрудника</text>
+<rect x="42" y="248" width="654" height="164" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+<rect x="42" y="248" width="654" height="30" rx="6" fill="#E2E8F0"/>
+<g font-size="12" font-weight="bold" fill="#1E293B">
+  <text x="54" y="268">Номер документа</text>
+  <text x="210" y="268">Тип документа</text>
+  <text x="420" y="268">Дата</text>
+  <text x="540" y="268">Статус</text>
+</g>
+<g font-size="12" fill="#334155">
+  <text x="54" y="300">ТД-2024/084</text>
+  <text x="210" y="300">Трудовой договор (бессрочный)</text>
+  <text x="420" y="300">12.02.2024</text>
+  <text x="540" y="300" fill="#16A34A" font-weight="bold">Действует</text>
+  <line x1="50" y1="314" x2="688" y2="314" stroke="#E2E8F0"/>
+
+  <text x="54" y="338">Приказ № 42-К</text>
+  <text x="210" y="338">Приём на работу (форма Т-1)</text>
+  <text x="420" y="338">12.02.2024</text>
+  <text x="540" y="338" fill="#16A34A">Исполнен</text>
+  <line x1="50" y1="352" x2="688" y2="352" stroke="#E2E8F0"/>
+
+  <text x="54" y="376">Приказ № 108-О</text>
+  <text x="210" y="376">Отпуск ежегодный (форма Т-6)</text>
+  <text x="420" y="376">15.07.2026</text>
+  <text x="540" y="376" fill="#2563EB">Утверждён</text>
+</g>
+
+<!-- Working Hours & Vacation Summary -->
+<text x="44" y="438" fill="#1E293B" font-size="13" font-weight="bold">Баланс отпусков и текущий табель (ноябрь 2026)</text>
+<rect x="42" y="448" width="654" height="95" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+<g font-size="12" fill="#334155">
+  <text x="58" y="475"><tspan font-weight="bold">Ежегодный отпуск:</tspan> положено 28 дн. • использовано 14 дн. • <tspan fill="#16A34A" font-weight="bold">остаток: 14 дней</tspan></text>
+  <text x="58" y="500"><tspan font-weight="bold">Табель за месяц:</tspan> норма 168 ч. • отработано 120 ч. • больничные 0 ч. • отклонений нет</text>
+  <text x="58" y="525"><tspan font-weight="bold">Стаж работы в организации:</tspan> 2 года 9 месяцев • Право на льготы подтверждено</text>
+</g>
+
+<!-- Action Buttons -->
+<rect x="42" y="565" width="180" height="40" rx="6" fill="#16A34A"/>
+<text x="132" y="590" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="bold">+ Новый приказ Т-1</text>
+<rect x="234" y="565" width="180" height="40" rx="6" fill="#2563EB"/>
+<text x="324" y="590" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="bold">Оформить отпуск Т-6</text>
+<rect x="426" y="565" width="170" height="40" rx="6" fill="#0284C7"/>
+<text x="511" y="590" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="bold">Печать формы Т-2</text>
+<rect x="608" y="565" width="88" height="40" rx="6" fill="#64748B"/>
+<text x="652" y="590" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="bold">Справка</text>
+
+<!-- Right Window: Модальная форма оформления приказа Т-6 -->
+<rect x="734" y="24" width="442" height="632" rx="10" fill="#FFFFFF" stroke="#B8C4D4" stroke-width="2"/>
+<rect x="734" y="24" width="442" height="44" rx="10" fill="#1E3A5F"/>
+<rect x="734" y="52" width="442" height="16" fill="#1E3A5F"/>
+<text x="754" y="52" fill="#FFFFFF" font-size="15" font-weight="bold">Форма: Приказ об отпуске (Т-6)</text>
+
+<!-- Form Fields -->
+<g font-size="12" fill="#334155">
+  <text x="754" y="98" font-weight="bold">Сотрудник:</text>
+  <rect x="754" y="106" width="402" height="34" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="766" y="128" fill="#0F172A">Васильев Д. С. (Таб. № 0142, программист)</text>
+
+  <text x="754" y="162" font-weight="bold">Вид отпуска:</text>
+  <rect x="754" y="170" width="402" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="766" y="192" fill="#0F172A">Ежегодный основной оплачиваемый</text>
+  <polygon points="1135,183 1145,183 1140,191" fill="#64748B"/>
+
+  <text x="754" y="226" font-weight="bold">Период отпуска (с / по):</text>
+  <rect x="754" y="234" width="190" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="766" y="256" fill="#0F172A">15.07.2026</text>
+  <rect x="966" y="234" width="190" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="978" y="256" fill="#0F172A">28.07.2026</text>
+
+  <text x="754" y="290" font-weight="bold">Количество календарных дней:</text>
+  <rect x="754" y="298" width="402" height="34" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="766" y="320" font-weight="bold" fill="#2563EB">14 календарных дней (в пределах лимита)</text>
+
+  <text x="754" y="354" font-weight="bold">Основание издания приказа:</text>
+  <rect x="754" y="362" width="402" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="766" y="384" fill="#0F172A">Заявление работника от 01.07.2026, график Т-7</text>
+
+  <text x="754" y="418" font-weight="bold">Номер и дата приказа:</text>
+  <rect x="754" y="426" width="190" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="766" y="448" fill="#0F172A">№ 108-О</text>
+  <rect x="966" y="426" width="190" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="978" y="448" fill="#0F172A">03.07.2026</text>
+</g>
+
+<!-- System Status Alert -->
+<rect x="754" y="480" width="402" height="65" rx="6" fill="#DCFCE7" stroke="#86EFAC"/>
+<text x="768" y="505" fill="#166534" font-size="12" font-weight="bold">✓ Проверка системы выполнена успешно:</text>
+<text x="768" y="528" fill="#166534" font-size="11.5">Период согласован с руководителем, пересечений нет</text>
+
+<!-- Form Buttons -->
+<rect x="754" y="565" width="250" height="40" rx="6" fill="#2563EB"/>
+<text x="879" y="590" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold">Утвердить приказ</text>
+<rect x="1018" y="565" width="138" height="40" rx="6" fill="#E2E8F0" stroke="#CBD5E1"/>
+<text x="1087" y="590" text-anchor="middle" fill="#334155" font-size="13" font-weight="bold">Отмена</text>
+
+</svg>

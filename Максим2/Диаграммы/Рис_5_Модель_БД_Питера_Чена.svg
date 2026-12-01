@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1520" viewBox="0 0 2200 1520" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="2200" height="1520" fill="#ffffff"/>
+
+  <!-- Main connection lines -->
+  <!-- Должность (260, 280) to Сотрудник (260, 860) through 'занимает' -->
+  <line x1="260" y1="308" x2="260" y2="832" stroke="#111827" stroke-width="2.2"/>
+  <text x="275" y="340" font-size="16" font-weight="700">1</text><text x="275" y="810" font-size="16" font-weight="700">N</text>
+
+  <!-- Владелец (1000, 220) to Питомец (1760, 220) through 'владеет' -->
+  <line x1="1130" y1="220" x2="1660" y2="220" stroke="#111827" stroke-width="2.2"/>
+  <text x="1155" y="206" font-size="16" font-weight="700">1</text><text x="1635" y="206" font-size="16" font-weight="700">N</text>
+
+  <!-- Питомец (1760, 220) to Приём (1760, 760) through 'обследуется' -->
+  <line x1="1760" y1="248" x2="1760" y2="732" stroke="#111827" stroke-width="2.2"/>
+  <text x="1775" y="280" font-size="16" font-weight="700">1</text><text x="1775" y="712" font-size="16" font-weight="700">N</text>
+
+  <!-- Услуга (950, 760) to Приём (1760, 760) through 'включает' -->
+  <line x1="1080" y1="760" x2="1660" y2="760" stroke="#111827" stroke-width="2.2"/>
+  <text x="1105" y="746" font-size="16" font-weight="700">1</text><text x="1635" y="746" font-size="16" font-weight="700">N</text>
+
+  <!-- Сотрудник (260, 860) to Приём (1760, 760) through 'проводит' -->
+  <polyline points="360,880 650,880 650,1010 1690,1010 1690,788" fill="none" stroke="#111827" stroke-width="2.2"/>
+  <text x="382" y="868" font-size="16" font-weight="700">1</text><text x="1668" y="818" font-size="16" font-weight="700">N</text>
+
+  <!-- Приём (1760, 760) to Платёж (1060, 1240) through 'оплачивается' -->
+  <polyline points="1780,788 1780,1240 1160,1240" fill="none" stroke="#111827" stroke-width="2.2"/>
+  <text x="1794" y="818" font-size="16" font-weight="700">1</text><text x="1185" y="1226" font-size="16" font-weight="700">N</text>
+
+  <!-- Сотрудник (260, 860) to Платёж (1060, 1240) through 'принимает' -->
+  <polyline points="260,888 260,1240 960,1240" fill="none" stroke="#111827" stroke-width="2.2"/>
+  <text x="275" y="920" font-size="16" font-weight="700">1</text><text x="930" y="1226" font-size="16" font-weight="700">N</text>
+
+  <!-- Relationship Diamonds (Оранжевые ромбы) -->
+  <polygon points="260,529 328,565 260,601 192,565" fill="#fef08a" stroke="#ca8a04" stroke-width="2.2"/><text x="260" y="570" text-anchor="middle" font-size="15" font-weight="600" fill="#111827">занимает</text>
+  <polygon points="1395,184 1463,220 1395,256 1327,220" fill="#fef08a" stroke="#ca8a04" stroke-width="2.2"/><text x="1395" y="225" text-anchor="middle" font-size="15" font-weight="600" fill="#111827">владеет</text>
+  <polygon points="1760,454 1828,490 1760,526 1692,490" fill="#fef08a" stroke="#ca8a04" stroke-width="2.2"/><text x="1760" y="495" text-anchor="middle" font-size="15" font-weight="600" fill="#111827">обследуется</text>
+  <polygon points="1370,724 1438,760 1370,796 1302,760" fill="#fef08a" stroke="#ca8a04" stroke-width="2.2"/><text x="1370" y="765" text-anchor="middle" font-size="15" font-weight="600" fill="#111827">включает</text>
+  <polygon points="1170,974 1238,1010 1170,1046 1102,1010" fill="#fef08a" stroke="#ca8a04" stroke-width="2.2"/><text x="1170" y="1015" text-anchor="middle" font-size="15" font-weight="600" fill="#111827">проводит</text>
+  <polygon points="1500,1204 1568,1240 1500,1276 1432,1240" fill="#fef08a" stroke="#ca8a04" stroke-width="2.2"/><text x="1500" y="1245" text-anchor="middle" font-size="15" font-weight="600" fill="#111827">оплачивается</text>
+  <polygon points="580,1204 648,1240 580,1276 512,1240" fill="#fef08a" stroke="#ca8a04" stroke-width="2.2"/><text x="580" y="1245" text-anchor="middle" font-size="15" font-weight="600" fill="#111827">принимает</text>
+
+  <!-- Entity 1: ДОЛЖНОСТЬ (Position) -->
+  <rect x="160" y="252" width="200" height="56" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.4"/><text x="260" y="287" text-anchor="middle" font-size="17" font-weight="700" fill="#115e59">ДОЛЖНОСТЬ</text>
+  <!-- Attributes: ID_position, Title, Salary, Comment -->
+  <line x1="260" y1="280" x2="120" y2="100" stroke="#1f2937" stroke-width="1.6"/><ellipse cx="120" cy="100" rx="86" ry="26" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/><text x="120" y="105" text-anchor="middle" font-size="14.5" text-decoration="underline" font-weight="700" fill="#111827">ID_position</text>
+  <line x1="260" y1="280" x2="310" y2="95" stroke="#1f2937" stroke-width="1.6"/><ellipse cx="310" cy="95" rx="86" ry="26" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/><text x="310" y="100" text-anchor="middle" font-size="14.5" fill="#111827">Title</text>
+  <line x1="260" y1="280" x2="475" y2="140" stroke="#1f2937" stroke-width="1.6"/><ellipse cx="475" cy="140" rx="86" ry="26" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/><text x="475" y="145" text-anchor="middle" font-size="14.5" fill="#111827">Salary</text>
+  <line x1="260" y1="280" x2="80" y2="220" stroke="#1f2937" stroke-width="1.6"/><ellipse cx="80" cy="220" rx="75" ry="26" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/><text x="80" y="225" text-anchor="middle" font-size="14.5" fill="#111827">Comment</text>
+
+  <!-- Entity 2: СОТРУДНИК (Employee) -->
+  <rect x="160" y="832" width="200" height="56" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.4"/><text x="260" y="867" text-anchor="middle" font-size="17" font-weight="700" fill="#115e59">СОТРУДНИК</text>
+  <!-- Attributes: ID_employee, FCs, Phone_number, Mail, ID_position -->
+  <line x1="260" y1="860" x2="80" y2="750" stroke="#1f2937" stroke-width="1.6"/><ellipse cx="80" cy="750" rx="86" ry="26" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/><text x="80" y="755" text-anchor="middle" font-size="14.5" text-decoration="underline" font-weight="700" fill="#111827">ID_employee</text>
+  <line x1="260" y1="860" x2="80" y2="860" stroke="#1f2937" stroke-width="1.6"/><ellipse cx="80" cy="860" rx="75" ry="26" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/><text x="80" y="865" text-anchor="middle" font-size="14.5" fill="#111827">FCs</text>
+  <line x1="260" y1="860" x2="80" y2="960" stroke="#1f2937" stroke-width="1.6"/><ellipse cx="80" cy="960" rx="86" ry="26" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/><text x="80" y="965" text-anchor="middle" font-size="14.5" fill="#111827">Phone_number</text>
+  <line x1="260" y1="860" x2="130" y2="1060" stroke="#1f2937" stroke-width="1.6"/><ellipse cx="130" cy="1060" rx="75" ry="26" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/><text x="130" y="1065" text-anchor="middle" font-size="14.5" fill="#111827">Mail</text>
+
+  <!-- Entity 3: ВЛАДЕЛЕЦ (Owner / Client) -->
+  <rect x="930" y="192" width="200" height="56" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.4"/><text x="1030" y="227" text-anchor="middle" font-size="17" font-weight="700" fill="#115e59">ВЛАДЕЛЕЦ</text>
+  <!-- Attributes: ID_owner, FCs, Phone_number, Mail, Address, Date_of_registration -->
+  <line x1="1030" y1="220" x2="830" y2="75" stroke="#1f2937" stroke-width="1.6"/><ellipse cx="830" cy="75" rx="86" ry="26" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/><text x="830" y="80" text-anchor="middle" font-size="14.5" text-decoration="underline" font-weight="700" fill="#111827">ID_owner</text>
+  <line x1="1030" y1="220" x2="1030" y2="65" stroke="#1f2937" stroke-width="1.6"/><ellipse cx="1030" cy="65" rx="75" ry="26" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/><text x="1030" y="70" text-anchor="middle" font-size="14.5" fill="#111827">FCs</text>
+  <line x1="1030" y1="220" x2="1230" y2="75" stroke="#1f2937" stroke-width="1.6"/><ellipse cx="1230" cy="75" rx="86" ry="26" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/><text x="1230" y="80" text-anchor="middle" font-size="14.5" fill="#111827">Phone_number</text>
+  <line x1="1030" y1="220" x2="780" y2="160" stroke="#1f2937" stroke-width="1.6"/><ellipse cx="780" cy="160" rx="75" ry="26" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/><text x="780" y="165" text-anchor="middle" font-size="14.5" fill="#111827">Address</text>
+  <line x1="1030" y1="220" x2="860" y2="320" stroke="#1f2937" stroke-width="1.6"/><ellipse cx="860" cy="320" rx="95" ry="26" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/><text x="860" y="325" text-anchor="middle" font-size="13.5" fill="#111827">Date_of_registration</text>
+
+  <!-- Entity 4: ПИТОМЕЦ (Pet) -->
+  <rect x="1660" y="192" width="200" height="56" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.4"/><text x="1760" y="227" text-anchor="middle" font-size="17" font-weight="700" fill="#115e59">ПИТОМЕЦ</text>
+  <!-- Attributes: ID_pet, Nickname, Species, Breed, Gender, Birth_date, Chip_number, ID_owner -->
+  <line x1="1760" y1="220" x2="1580" y2="75" stroke="#1f2937" stroke-width="1.6"/><ellipse cx="1580" cy="75" rx="86" ry="26" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/><text x="1580" y="80" text-anchor="middle" font-size="14.5" text-decoration="underline" font-weight="700" fill="#111827">ID_pet</text>
+  <line x1="1760" y1="220" x2="1760" y2="65" stroke="#1f2937" stroke-width="1.6"/><ellipse cx="1760" cy="65" rx="75" ry="26" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/><text x="1760" y="70" text-anchor="middle" font-size="14.5" fill="#111827">Nickname</text>
+  <line x1="1760" y1="220" x2="1950" y2="75" stroke="#1f2937" stroke-width="1.6"/><ellipse cx="1950" cy="75" rx="75" ry="26" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/><text x="1950" y="80" text-anchor="middle" font-size="14.5" fill="#111827">Species</text>
+  <line x1="1760" y1="220" x2="2080" y2="160" stroke="#1f2937" stroke-width="1.6"/><ellipse cx="2080" cy="160" rx="75" ry="26" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/><text x="2080" y="165" text-anchor="middle" font-size="14.5" fill="#111827">Breed</text>
+  <line x1="1760" y1="220" x2="2080" y2="250" stroke="#1f2937" stroke-width="1.6"/><ellipse cx="2080" cy="250" rx="86" ry="26" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/><text x="2080" y="255" text-anchor="middle" font-size="14.5" fill="#111827">Chip_number</text>
+
+  <!-- Entity 5: УСЛУГА (Service) -->
+  <rect x="880" y="732" width="200" height="56" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.4"/><text x="980" y="767" text-anchor="middle" font-size="17" font-weight="700" fill="#115e59">УСЛУГА</text>
+  <!-- Attributes: ID_service, Title, Category, Base_price, Duration_min -->
+  <line x1="980" y1="760" x2="800" y2="650" stroke="#1f2937" stroke-width="1.6"/><ellipse cx="800" cy="650" rx="86" ry="26" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/><text x="800" y="655" text-anchor="middle" font-size="14.5" text-decoration="underline" font-weight="700" fill="#111827">ID_service</text>
+  <line x1="980" y1="760" x2="980" y2="620" stroke="#1f2937" stroke-width="1.6"/><ellipse cx="980" cy="620" rx="75" ry="26" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/><text x="980" y="625" text-anchor="middle" font-size="14.5" fill="#111827">Title</text>
+  <line x1="980" y1="760" x2="1150" y2="650" stroke="#1f2937" stroke-width="1.6"/><ellipse cx="1150" cy="650" rx="86" ry="26" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/><text x="1150" y="655" text-anchor="middle" font-size="14.5" fill="#111827">Category</text>
+  <line x1="980" y1="760" x2="860" y2="860" stroke="#1f2937" stroke-width="1.6"/><ellipse cx="860" cy="860" rx="86" ry="26" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/><text x="860" y="865" text-anchor="middle" font-size="14.5" fill="#111827">Base_price</text>
+
+  <!-- Entity 6: ПРИЁМ (Appointment) -->
+  <rect x="1660" y="732" width="200" height="56" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.4"/><text x="1760" y="767" text-anchor="middle" font-size="17" font-weight="700" fill="#115e59">ПРИЁМ</text>
+  <!-- Attributes: ID_appointment, Appointment_date, Anamnesis, Diagnosis, Status, Total_cost -->
+  <line x1="1760" y1="760" x2="1950" y2="640" stroke="#1f2937" stroke-width="1.6"/><ellipse cx="1950" cy="640" rx="95" ry="26" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/><text x="1950" y="645" text-anchor="middle" font-size="14.5" text-decoration="underline" font-weight="700" fill="#111827">ID_appointment</text>
+  <line x1="1760" y1="760" x2="2080" y2="730" stroke="#1f2937" stroke-width="1.6"/><ellipse cx="2080" cy="730" rx="95" ry="26" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/><text x="2080" y="735" text-anchor="middle" font-size="13.5" fill="#111827">Appointment_date</text>
+  <line x1="1760" y1="760" x2="2080" y2="810" stroke="#1f2937" stroke-width="1.6"/><ellipse cx="2080" cy="810" rx="75" ry="26" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/><text x="2080" y="815" text-anchor="middle" font-size="14.5" fill="#111827">Diagnosis</text>
+  <line x1="1760" y1="760" x2="1960" y2="890" stroke="#1f2937" stroke-width="1.6"/><ellipse cx="1960" cy="890" rx="75" ry="26" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/><text x="1960" y="895" text-anchor="middle" font-size="14.5" fill="#111827">Status</text>
+  <line x1="1760" y1="760" x2="1830" y2="960" stroke="#1f2937" stroke-width="1.6"/><ellipse cx="1830" cy="960" rx="86" ry="26" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/><text x="1830" y="965" text-anchor="middle" font-size="14.5" fill="#111827">Total_cost</text>
+
+  <!-- Entity 7: ПЛАТЁЖ (Payment) -->
+  <rect x="960" y="1212" width="200" height="56" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.4"/><text x="1060" y="1247" text-anchor="middle" font-size="17" font-weight="700" fill="#115e59">ПЛАТЁЖ</text>
+  <!-- Attributes: ID_payment, Payment_date, Amount, Payment_method, Receipt_number, Status -->
+  <line x1="1060" y1="1240" x2="860" y2="1360" stroke="#1f2937" stroke-width="1.6"/><ellipse cx="860" cy="1360" rx="86" ry="26" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/><text x="860" y="1365" text-anchor="middle" font-size="14.5" text-decoration="underline" font-weight="700" fill="#111827">ID_payment</text>
+  <line x1="1060" y1="1240" x2="1000" y2="1420" stroke="#1f2937" stroke-width="1.6"/><ellipse cx="1000" cy="1420" rx="75" ry="26" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/><text x="1000" y="1425" text-anchor="middle" font-size="14.5" fill="#111827">Amount</text>
+  <line x1="1060" y1="1240" x2="1170" y2="1420" stroke="#1f2937" stroke-width="1.6"/><ellipse cx="1170" cy="1420" rx="95" ry="26" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/><text x="1170" y="1425" text-anchor="middle" font-size="13.5" fill="#111827">Payment_method</text>
+  <line x1="1060" y1="1240" x2="1300" y2="1360" stroke="#1f2937" stroke-width="1.6"/><ellipse cx="1300" cy="1360" rx="95" ry="26" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/><text x="1300" y="1365" text-anchor="middle" font-size="13.5" fill="#111827">Receipt_number</text>
+</svg>

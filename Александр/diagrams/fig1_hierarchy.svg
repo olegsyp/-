@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="740" viewBox="0 0 1500 740">
+  <rect width="1500" height="740" fill="#ffffff"/>
+  <line x1="750" y1="106" x2="750" y2="138" stroke="#d9822b" stroke-width="2.4"/>
+  <line x1="205" y1="138" x2="1295" y2="138" stroke="#d9822b" stroke-width="2.4"/>
+  <line x1="205" y1="138" x2="205" y2="170" stroke="#d9822b" stroke-width="2.4"/>
+  <line x1="565" y1="138" x2="565" y2="170" stroke="#d9822b" stroke-width="2.4"/>
+  <line x1="935" y1="138" x2="935" y2="170" stroke="#d9822b" stroke-width="2.4"/>
+  <line x1="1295" y1="138" x2="1295" y2="170" stroke="#d9822b" stroke-width="2.4"/>
+  <line x1="95" y1="244" x2="95" y2="452" stroke="#d9822b" stroke-width="2.4"/>
+  <line x1="95" y1="332" x2="135" y2="332" stroke="#d9822b" stroke-width="2.4"/>
+  <line x1="95" y1="452" x2="135" y2="452" stroke="#d9822b" stroke-width="2.4"/>
+  <line x1="455" y1="244" x2="455" y2="452" stroke="#d9822b" stroke-width="2.4"/>
+  <line x1="455" y1="332" x2="495" y2="332" stroke="#d9822b" stroke-width="2.4"/>
+  <line x1="455" y1="452" x2="495" y2="452" stroke="#d9822b" stroke-width="2.4"/>
+  <line x1="825" y1="244" x2="825" y2="452" stroke="#d9822b" stroke-width="2.4"/>
+  <line x1="825" y1="332" x2="865" y2="332" stroke="#d9822b" stroke-width="2.4"/>
+  <line x1="825" y1="452" x2="865" y2="452" stroke="#d9822b" stroke-width="2.4"/>
+  <line x1="1185" y1="244" x2="1185" y2="332" stroke="#d9822b" stroke-width="2.4"/>
+  <line x1="1185" y1="332" x2="1225" y2="332" stroke="#d9822b" stroke-width="2.4"/>
+  <rect x="600" y="40" width="300" height="66" rx="6" fill="#dff0d8" stroke="#5b9a3d" stroke-width="2.2"/>
+  <text x="750.0" y="79.0" font-family="DejaVu Sans" font-size="18" font-weight="600" fill="#1f2937" text-anchor="middle">Генеральный директор</text>
+  <rect x="60" y="170" width="290" height="74" rx="6" fill="#fce5cd" stroke="#d9822b" stroke-width="2.2"/>
+  <text x="205.0" y="202.0" font-family="DejaVu Sans" font-size="16.5" font-weight="600" fill="#1f2937" text-anchor="middle">Финансово-экономический</text>
+  <text x="205.0" y="225.0" font-family="DejaVu Sans" font-size="16.5" font-weight="600" fill="#1f2937" text-anchor="middle">отдел</text>
+  <rect x="420" y="170" width="290" height="74" rx="6" fill="#fce5cd" stroke="#d9822b" stroke-width="2.2"/>
+  <text x="565.0" y="202.0" font-family="DejaVu Sans" font-size="16.5" font-weight="600" fill="#1f2937" text-anchor="middle">Планово-аналитический</text>
+  <text x="565.0" y="225.0" font-family="DejaVu Sans" font-size="16.5" font-weight="600" fill="#1f2937" text-anchor="middle">отдел</text>
+  <rect x="790" y="170" width="290" height="74" rx="6" fill="#fce5cd" stroke="#d9822b" stroke-width="2.2"/>
+  <text x="935.0" y="213.0" font-family="DejaVu Sans" font-size="17.5" font-weight="600" fill="#1f2937" text-anchor="middle">Отдел ИТ</text>
+  <rect x="1150" y="170" width="290" height="74" rx="6" fill="#fce5cd" stroke="#d9822b" stroke-width="2.2"/>
+  <text x="1295.0" y="202.0" font-family="DejaVu Sans" font-size="16.5" font-weight="600" fill="#1f2937" text-anchor="middle">Операционные</text>
+  <text x="1295.0" y="225.0" font-family="DejaVu Sans" font-size="16.5" font-weight="600" fill="#1f2937" text-anchor="middle">подразделения</text>
+  <rect x="135" y="296" width="240" height="72" rx="6" fill="#dff0d8" stroke="#5b9a3d" stroke-width="2.2"/>
+  <text x="255.0" y="338.0" font-family="DejaVu Sans" font-size="17" font-weight="600" fill="#1f2937" text-anchor="middle">Главный бухгалтер</text>
+  <rect x="135" y="416" width="240" height="72" rx="6" fill="#dff0d8" stroke="#5b9a3d" stroke-width="2.2"/>
+  <text x="255.0" y="458.0" font-family="DejaVu Sans" font-size="17" font-weight="600" fill="#1f2937" text-anchor="middle">Бухгалтер-аналитик</text>
+  <rect x="495" y="296" width="245" height="72" rx="6" fill="#dff0d8" stroke="#5b9a3d" stroke-width="2.2"/>
+  <text x="617.5" y="338.0" font-family="DejaVu Sans" font-size="17" font-weight="600" fill="#1f2937" text-anchor="middle">Начальник ПЭО</text>
+  <rect x="495" y="416" width="245" height="72" rx="6" fill="#dff0d8" stroke="#5b9a3d" stroke-width="2.2"/>
+  <text x="617.5" y="447.0" font-family="DejaVu Sans" font-size="16.5" font-weight="600" fill="#1f2937" text-anchor="middle">Специалист</text>
+  <text x="617.5" y="470.0" font-family="DejaVu Sans" font-size="16.5" font-weight="600" fill="#1f2937" text-anchor="middle">по отчётности</text>
+  <rect x="865" y="296" width="245" height="72" rx="6" fill="#fce5cd" stroke="#d9822b" stroke-width="2.2"/>
+  <text x="987.5" y="327.0" font-family="DejaVu Sans" font-size="16.5" font-weight="600" fill="#1f2937" text-anchor="middle">Системный</text>
+  <text x="987.5" y="350.0" font-family="DejaVu Sans" font-size="16.5" font-weight="600" fill="#1f2937" text-anchor="middle">администратор</text>
+  <rect x="865" y="416" width="245" height="72" rx="6" fill="#dff0d8" stroke="#5b9a3d" stroke-width="2.2"/>
+  <text x="987.5" y="447.0" font-family="DejaVu Sans" font-size="16.5" font-weight="600" fill="#1f2937" text-anchor="middle">Администратор</text>
+  <text x="987.5" y="470.0" font-family="DejaVu Sans" font-size="16.5" font-weight="600" fill="#1f2937" text-anchor="middle">шаблонов</text>
+  <rect x="1225" y="296" width="235" height="72" rx="6" fill="#dff0d8" stroke="#5b9a3d" stroke-width="2.2"/>
+  <text x="1342.5" y="327.0" font-family="DejaVu Sans" font-size="16.5" font-weight="600" fill="#1f2937" text-anchor="middle">Руководители</text>
+  <text x="1342.5" y="350.0" font-family="DejaVu Sans" font-size="16.5" font-weight="600" fill="#1f2937" text-anchor="middle">отделов</text>
+  <rect x="70" y="646" width="28" height="22" rx="4" fill="#dff0d8" stroke="#5b9a3d" stroke-width="2"/>
+  <text x="110" y="663" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#374151" text-anchor="start">Должности в контуре автоматизации ИС «ОтчётКонтур» (область интересов)</text>
+  <rect x="850" y="646" width="28" height="22" rx="4" fill="#fce5cd" stroke="#d9822b" stroke-width="2"/>
+  <text x="890" y="663" font-family="DejaVu Sans" font-size="16" font-weight="400" fill="#374151" text-anchor="start">Подразделения и обеспечивающие службы</text>
+</svg>

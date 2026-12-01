@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1580" height="940" viewBox="0 0 1580 940" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="inherit" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <polygon points="1,1 12,7 1,13" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+    </marker>
+    <marker id="comp" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="14" markerHeight="10" orient="auto-start-reverse">
+      <polygon points="1,5 8,1 15,5 8,9" fill="#111827" stroke="#111827" stroke-width="1.2"/>
+    </marker>
+    <marker id="aggr" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="14" markerHeight="10" orient="auto-start-reverse">
+      <polygon points="1,5 8,1 15,5 8,9" fill="#ffffff" stroke="#111827" stroke-width="1.4"/>
+    </marker>
+  </defs>  <rect width="1580" height="940" fill="#ffffff"/>
+<rect x="40" y="36" width="285" height="211" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+  <rect x="40" y="36" width="285" height="36" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/>
+  <text x="182.5" y="60" text-anchor="middle" font-size="15.5" font-weight="700" fill="#111827">Клиент</text>
+  <line x1="40" y1="191" x2="325" y2="191" stroke="#1e3a8a" stroke-width="1.6"/>
+  <text x="52" y="93" font-size="13" fill="#1f2937">- ID_клиента: int</text>
+  <text x="52" y="114" font-size="13" fill="#1f2937">- ФИО: String</text>
+  <text x="52" y="135" font-size="13" fill="#1f2937">- Паспорт: String</text>
+  <text x="52" y="156" font-size="13" fill="#1f2937">- Телефон: String</text>
+  <text x="52" y="177" font-size="13" fill="#1f2937">- ДатаРегистрации: Date</text>
+  <text x="52" y="212" font-size="13" fill="#1f2937">+ зарегистрироваться()</text>
+  <text x="52" y="233" font-size="13" fill="#1f2937">+ обновитьДанные()</text>
+  <rect x="430" y="36" width="285" height="211" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+  <rect x="430" y="36" width="285" height="36" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/>
+  <text x="572.5" y="60" text-anchor="middle" font-size="15.5" font-weight="700" fill="#111827">Туроператор</text>
+  <line x1="430" y1="191" x2="715" y2="191" stroke="#1e3a8a" stroke-width="1.6"/>
+  <text x="442" y="93" font-size="13" fill="#1f2937">- ID_оператора: int</text>
+  <text x="442" y="114" font-size="13" fill="#1f2937">- Название: String</text>
+  <text x="442" y="135" font-size="13" fill="#1f2937">- РеестровыйНомер: String</text>
+  <text x="442" y="156" font-size="13" fill="#1f2937">- Телефон: String</text>
+  <text x="442" y="177" font-size="13" fill="#1f2937">- Email: String</text>
+  <text x="442" y="212" font-size="13" fill="#1f2937">+ проверитьКвоту()</text>
+  <text x="442" y="233" font-size="13" fill="#1f2937">+ подтвердитьБронь()</text>
+  <rect x="825" y="36" width="300" height="232" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+  <rect x="825" y="36" width="300" height="36" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/>
+  <text x="975.0" y="60" text-anchor="middle" font-size="15.5" font-weight="700" fill="#111827">Тур</text>
+  <line x1="825" y1="212" x2="1125" y2="212" stroke="#1e3a8a" stroke-width="1.6"/>
+  <text x="837" y="93" font-size="13" fill="#1f2937">- ID_тура: int</text>
+  <text x="837" y="114" font-size="13" fill="#1f2937">- Название: String</text>
+  <text x="837" y="135" font-size="13" fill="#1f2937">- СтранаИОтель: String</text>
+  <text x="837" y="156" font-size="13" fill="#1f2937">- ДатаВылета: Date</text>
+  <text x="837" y="177" font-size="13" fill="#1f2937">- БазоваяЦена: Decimal</text>
+  <text x="837" y="198" font-size="13" fill="#1f2937">- СвободныхМест: int</text>
+  <text x="837" y="233" font-size="13" fill="#1f2937">+ зарезервироватьМеста()</text>
+  <text x="837" y="254" font-size="13" fill="#1f2937">+ освободитьМеста()</text>
+  <rect x="1235" y="36" width="295" height="190" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+  <rect x="1235" y="36" width="295" height="36" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/>
+  <text x="1382.5" y="60" text-anchor="middle" font-size="15.5" font-weight="700" fill="#111827">Сотрудник</text>
+  <line x1="1235" y1="170" x2="1530" y2="170" stroke="#1e3a8a" stroke-width="1.6"/>
+  <text x="1247" y="93" font-size="13" fill="#1f2937">- ID_сотрудника: int</text>
+  <text x="1247" y="114" font-size="13" fill="#1f2937">- ФИО: String</text>
+  <text x="1247" y="135" font-size="13" fill="#1f2937">- Телефон: String</text>
+  <text x="1247" y="156" font-size="13" fill="#1f2937">- Должность: String</text>
+  <text x="1247" y="191" font-size="13" fill="#1f2937">+ открытьСмену()</text>
+  <text x="1247" y="212" font-size="13" fill="#1f2937">+ сформироватьОтчёт()</text>
+  <rect x="40" y="370" width="280" height="211" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+  <rect x="40" y="370" width="280" height="36" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/>
+  <text x="180.0" y="394" text-anchor="middle" font-size="15.5" font-weight="700" fill="#111827">ВизаИСтраховка</text>
+  <line x1="40" y1="525" x2="320" y2="525" stroke="#1e3a8a" stroke-width="1.6"/>
+  <text x="52" y="427" font-size="13" fill="#1f2937">- ID_услуги: int</text>
+  <text x="52" y="448" font-size="13" fill="#1f2937">- ТипУслуги: String</text>
+  <text x="52" y="469" font-size="13" fill="#1f2937">- СтранаВизы: String</text>
+  <text x="52" y="490" font-size="13" fill="#1f2937">- Стоимость: Decimal</text>
+  <text x="52" y="511" font-size="13" fill="#1f2937">- Статус: String</text>
+  <text x="52" y="546" font-size="13" fill="#1f2937">+ оформитьДокументы()</text>
+  <text x="52" y="567" font-size="13" fill="#1f2937">+ обновитьСтатус()</text>
+  <rect x="550" y="370" width="325" height="232" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+  <rect x="550" y="370" width="325" height="36" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/>
+  <text x="712.5" y="394" text-anchor="middle" font-size="15.5" font-weight="700" fill="#111827">Бронирование</text>
+  <line x1="550" y1="525" x2="875" y2="525" stroke="#1e3a8a" stroke-width="1.6"/>
+  <text x="562" y="427" font-size="13" fill="#1f2937">- ID_брони: int</text>
+  <text x="562" y="448" font-size="13" fill="#1f2937">- ДатаБронирования: DateTime</text>
+  <text x="562" y="469" font-size="13" fill="#1f2937">- КолвоТуристов: int</text>
+  <text x="562" y="490" font-size="13" fill="#1f2937">- ИтогоСумма: Decimal</text>
+  <text x="562" y="511" font-size="13" fill="#1f2937">- Статус: String</text>
+  <text x="562" y="546" font-size="13" fill="#1f2937">+ создатьБронь()</text>
+  <text x="562" y="567" font-size="13" fill="#1f2937">+ рассчитатьСтоимость()</text>
+  <text x="562" y="588" font-size="13" fill="#1f2937">+ подтвердитьВыдачу()</text>
+  <rect x="1125" y="370" width="315" height="190" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+  <rect x="1125" y="370" width="315" height="36" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/>
+  <text x="1282.5" y="394" text-anchor="middle" font-size="15.5" font-weight="700" fill="#111827">Платёж</text>
+  <line x1="1125" y1="504" x2="1440" y2="504" stroke="#1e3a8a" stroke-width="1.6"/>
+  <text x="1137" y="427" font-size="13" fill="#1f2937">- ID_платежа: int</text>
+  <text x="1137" y="448" font-size="13" fill="#1f2937">- Сумма: Decimal</text>
+  <text x="1137" y="469" font-size="13" fill="#1f2937">- ДатаОплаты: DateTime</text>
+  <text x="1137" y="490" font-size="13" fill="#1f2937">- СпособОплаты: String</text>
+  <text x="1137" y="525" font-size="13" fill="#1f2937">+ провестиОплату()</text>
+  <text x="1137" y="546" font-size="13" fill="#1f2937">+ сформироватьЧек()</text>
+  <rect x="945" y="710" width="275" height="148" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+  <rect x="945" y="710" width="275" height="36" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/>
+  <text x="1082.5" y="734" text-anchor="middle" font-size="15.5" font-weight="700" fill="#111827">НаличныйПлатёж</text>
+  <line x1="945" y1="802" x2="1220" y2="802" stroke="#1e3a8a" stroke-width="1.6"/>
+  <text x="957" y="767" font-size="13" fill="#1f2937">- НомерКвитанции: String</text>
+  <text x="957" y="788" font-size="13" fill="#1f2937">- ВнесеноНаличными: Decimal</text>
+  <text x="957" y="823" font-size="13" fill="#1f2937">+ выдатьСдачу()</text>
+  <text x="957" y="844" font-size="13" fill="#1f2937">+ провестиОплату()</text>
+  <rect x="1270" y="710" width="275" height="148" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+  <rect x="1270" y="710" width="275" height="36" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/>
+  <text x="1407.5" y="734" text-anchor="middle" font-size="15.5" font-weight="700" fill="#111827">БезналичныйПлатёж</text>
+  <line x1="1270" y1="802" x2="1545" y2="802" stroke="#1e3a8a" stroke-width="1.6"/>
+  <text x="1282" y="767" font-size="13" fill="#1f2937">- НомерКарты: String</text>
+  <text x="1282" y="788" font-size="13" fill="#1f2937">- КодАвторизации: String</text>
+  <text x="1282" y="823" font-size="13" fill="#1f2937">+ авторизоватьТранзакцию()</text>
+  <text x="1282" y="844" font-size="13" fill="#1f2937">+ провестиОплату()</text>
+  <line x1="715" y1="125" x2="825" y2="125" stroke="#111827" stroke-width="1.8"/>
+  <text x="770" y="114" text-anchor="middle" font-size="13" fill="#111827">формирует</text>
+  <text x="730" y="145" font-size="13" font-weight="700" fill="#111827">1</text>
+  <text x="795" y="145" font-size="13" font-weight="700" fill="#111827">1..*</text>
+  <polyline points="182,247 182,315 615,315 615,370" fill="none" stroke="#111827" stroke-width="1.8"/>
+  <text x="405" y="305" text-anchor="middle" font-size="13" fill="#111827">оформляет</text>
+  <text x="192" y="268" font-size="13" font-weight="700" fill="#111827">1</text>
+  <text x="582" y="357" font-size="13" font-weight="700" fill="#111827">0..*</text>
+  <polyline points="975,268 975,315 745,315 745,370" fill="none" stroke="#111827" stroke-width="1.8"/>
+  <text x="865" y="305" text-anchor="middle" font-size="13" fill="#111827">включается в</text>
+  <text x="985" y="288" font-size="13" font-weight="700" fill="#111827">1</text>
+  <text x="755" y="357" font-size="13" font-weight="700" fill="#111827">0..*</text>
+  <polyline points="1382,226 1382,315 830,315 830,370" fill="none" stroke="#111827" stroke-width="1.8"/>
+  <text x="1180" y="305" text-anchor="middle" font-size="13" fill="#111827">сопровождает</text>
+  <text x="1392" y="246" font-size="13" font-weight="700" fill="#111827">1</text>
+  <text x="840" y="357" font-size="13" font-weight="700" fill="#111827">0..*</text>
+  <line x1="548" y1="485" x2="320" y2="485" stroke="#111827" stroke-width="1.8" marker-start="url(#aggr)"/>
+  <text x="434" y="474" text-anchor="middle" font-size="13" fill="#111827">включает доп. услуги</text>
+  <text x="520" y="505" font-size="13" font-weight="700" fill="#111827">1</text>
+  <text x="332" y="505" font-size="13" font-weight="700" fill="#111827">0..*</text>
+  <line x1="875" y1="465" x2="1125" y2="465" stroke="#111827" stroke-width="1.8" marker-start="url(#comp)"/>
+  <text x="1000" y="454" text-anchor="middle" font-size="13" fill="#111827">оплачивается</text>
+  <text x="895" y="485" font-size="13" font-weight="700" fill="#111827">1</text>
+  <text x="1090" y="485" font-size="13" font-weight="700" fill="#111827">1..*</text>
+  <polyline points="1082,710 1082,640 1282,640 1282,562" fill="none" stroke="#111827" stroke-width="1.8" marker-end="url(#inherit)"/>
+  <polyline points="1407,710 1407,640 1282,640" fill="none" stroke="#111827" stroke-width="1.8"/>
+</svg>

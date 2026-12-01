@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1580" height="940" viewBox="0 0 1580 940" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="inherit" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <polygon points="1,1 12,7 1,13" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+    </marker>
+    <marker id="comp" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="14" markerHeight="10" orient="auto-start-reverse">
+      <polygon points="1,5 8,1 15,5 8,9" fill="#0f766e" stroke="#0f766e" stroke-width="1.2"/>
+    </marker>
+    <marker id="aggr" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="14" markerHeight="10" orient="auto-start-reverse">
+      <polygon points="1,5 8,1 15,5 8,9" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect width="1580" height="940" fill="#ffffff"/>
+
+  <!-- Class 1: Владелец (Owner) -->
+  <rect x="40" y="36" width="285" height="211" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+  <rect x="40" y="36" width="285" height="36" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+  <text x="182.5" y="60" text-anchor="middle" font-size="15.5" font-weight="700" fill="#115e59">Владелец</text>
+  <line x1="40" y1="170" x2="325" y2="170" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="52" y="93" font-size="13" fill="#1f2937">- ID_владельца: int</text>
+  <text x="52" y="112" font-size="13" fill="#1f2937">- ФИО: String</text>
+  <text x="52" y="131" font-size="13" fill="#1f2937">- Телефон: String</text>
+  <text x="52" y="150" font-size="13" fill="#1f2937">- Email: String</text>
+  <text x="52" y="190" font-size="13" fill="#1f2937">+ зарегистрироваться()</text>
+  <text x="52" y="211" font-size="13" fill="#1f2937">+ обновитьКонтакты()</text>
+
+  <!-- Class 2: Питомец (Pet) -->
+  <rect x="430" y="36" width="285" height="235" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+  <rect x="430" y="36" width="285" height="36" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+  <text x="572.5" y="60" text-anchor="middle" font-size="15.5" font-weight="700" fill="#115e59">Питомец</text>
+  <line x1="430" y1="190" x2="715" y2="190" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="442" y="91" font-size="13" fill="#1f2937">- ID_питомца: int</text>
+  <text x="442" y="109" font-size="13" fill="#1f2937">- Кличка: String</text>
+  <text x="442" y="127" font-size="13" fill="#1f2937">- ВидЖивотного: String</text>
+  <text x="442" y="145" font-size="13" fill="#1f2937">- Порода: String</text>
+  <text x="442" y="163" font-size="13" fill="#1f2937">- НомерЧипа: String</text>
+  <text x="442" y="181" font-size="13" fill="#1f2937">- ID_владельца: int</text>
+  <text x="442" y="210" font-size="13" fill="#1f2937">+ получитьМедкарту()</text>
+  <text x="442" y="229" font-size="13" fill="#1f2937">+ рассчитатьВозраст()</text>
+
+  <!-- Class 3: Услуга (Service) -->
+  <rect x="820" y="36" width="285" height="211" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+  <rect x="820" y="36" width="285" height="36" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+  <text x="962.5" y="60" text-anchor="middle" font-size="15.5" font-weight="700" fill="#115e59">Услуга</text>
+  <line x1="820" y1="170" x2="1105" y2="170" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="832" y="93" font-size="13" fill="#1f2937">- ID_услуги: int</text>
+  <text x="832" y="112" font-size="13" fill="#1f2937">- Название: String</text>
+  <text x="832" y="131" font-size="13" fill="#1f2937">- Категория: String</text>
+  <text x="832" y="150" font-size="13" fill="#1f2937">- БазоваяЦена: Decimal</text>
+  <text x="832" y="190" font-size="13" fill="#1f2937">+ обновитьЦену()</text>
+  <text x="832" y="211" font-size="13" fill="#1f2937">+ получитьСведения()</text>
+
+  <!-- Class 4: Должность (Position) -->
+  <rect x="1210" y="36" width="310" height="195" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+  <rect x="1210" y="36" width="310" height="36" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+  <text x="1365" y="60" text-anchor="middle" font-size="15.5" font-weight="700" fill="#115e59">Должность</text>
+  <line x1="1210" y1="155" x2="1520" y2="155" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="1222" y="93" font-size="13" fill="#1f2937">- ID_должности: int</text>
+  <text x="1222" y="113" font-size="13" fill="#1f2937">- Название: String</text>
+  <text x="1222" y="133" font-size="13" fill="#1f2937">- Оклад: Decimal</text>
+  <text x="1222" y="175" font-size="13" fill="#1f2937">+ получитьИнфо()</text>
+
+  <!-- Class 5: Приём (Appointment) - Central -->
+  <rect x="430" y="360" width="320" height="255" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.2"/>
+  <rect x="430" y="360" width="320" height="36" fill="#99f6e4" stroke="#0f766e" stroke-width="2.2"/>
+  <text x="590" y="384" text-anchor="middle" font-size="16" font-weight="700" fill="#115e59">Приём</text>
+  <line x1="430" y1="535" x2="750" y2="535" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="442" y="414" font-size="13" fill="#1f2937">- ID_приёма: int</text>
+  <text x="442" y="432" font-size="13" fill="#1f2937">- ДатаВремя: DateTime</text>
+  <text x="442" y="450" font-size="13" fill="#1f2937">- Диагноз: String</text>
+  <text x="442" y="468" font-size="13" fill="#1f2937">- Статус: String</text>
+  <text x="442" y="486" font-size="13" fill="#1f2937">- ИтоговаяСтоимость: Decimal</text>
+  <text x="442" y="504" font-size="13" fill="#1f2937">- ID_питомца: int</text>
+  <text x="442" y="522" font-size="13" fill="#1f2937">- ID_сотрудника: int</text>
+  <text x="442" y="555" font-size="13" fill="#1f2937">+ завершитьПриём()</text>
+  <text x="442" y="575" font-size="13" fill="#1f2937">+ рассчитатьСтоимость()</text>
+  <text x="442" y="595" font-size="13" fill="#1f2937">+ сформироватьВыписку()</text>
+
+  <!-- Class 6: Сотрудник (Employee) -->
+  <rect x="1210" y="295" width="310" height="205" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+  <rect x="1210" y="295" width="310" height="36" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+  <text x="1365" y="319" text-anchor="middle" font-size="15.5" font-weight="700" fill="#115e59">Сотрудник</text>
+  <line x1="1210" y1="420" x2="1520" y2="420" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="1222" y="350" font-size="13" fill="#1f2937">- ID_сотрудника: int</text>
+  <text x="1222" y="369" font-size="13" fill="#1f2937">- ФИО: String</text>
+  <text x="1222" y="388" font-size="13" fill="#1f2937">- Телефон: String</text>
+  <text x="1222" y="407" font-size="13" fill="#1f2937">- ID_должности: int</text>
+  <text x="1222" y="441" font-size="13" fill="#1f2937">+ открытьСмену()</text>
+  <text x="1222" y="460" font-size="13" fill="#1f2937">+ закрытьСмену()</text>
+
+  <!-- Class 7: ВетВрач (Veterinarian - extends Сотрудник) -->
+  <rect x="1210" y="565" width="310" height="185" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+  <rect x="1210" y="565" width="310" height="36" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+  <text x="1365" y="589" text-anchor="middle" font-size="15.5" font-weight="700" fill="#115e59">ВетВрач</text>
+  <line x1="1210" y1="665" x2="1520" y2="665" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="1222" y="620" font-size="13" fill="#1f2937">- Специализация: String</text>
+  <text x="1222" y="640" font-size="13" fill="#1f2937">- НомерЛицензии: String</text>
+  <text x="1222" y="685" font-size="13" fill="#1f2937">+ провестиОсмотр()</text>
+  <text x="1222" y="705" font-size="13" fill="#1f2937">+ поставитьДиагноз()</text>
+  <text x="1222" y="725" font-size="13" fill="#1f2937">+ списатьМедикаменты()</text>
+
+  <!-- Class 8: Платёж (Payment) -->
+  <rect x="430" y="685" width="320" height="225" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+  <rect x="430" y="685" width="320" height="36" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+  <text x="590" y="709" text-anchor="middle" font-size="15.5" font-weight="700" fill="#115e59">Платёж</text>
+  <line x1="430" y1="835" x2="750" y2="835" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="442" y="738" font-size="13" fill="#1f2937">- ID_платежа: int</text>
+  <text x="442" y="756" font-size="13" fill="#1f2937">- ДатаВремя: DateTime</text>
+  <text x="442" y="774" font-size="13" fill="#1f2937">- Сумма: Decimal</text>
+  <text x="442" y="792" font-size="13" fill="#1f2937">- СпособОплаты: String</text>
+  <text x="442" y="810" font-size="13" fill="#1f2937">- НомерЧека: String</text>
+  <text x="442" y="857" font-size="13" fill="#1f2937">+ провестиПлатёж()</text>
+  <text x="442" y="877" font-size="13" fill="#1f2937">+ фискализироватьЧек()</text>
+
+  <!-- Class 9: НаличныйПлатёж (extends Платёж) -->
+  <rect x="40" y="740" width="285" height="145" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+  <rect x="40" y="740" width="285" height="36" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+  <text x="182.5" y="764" text-anchor="middle" font-size="14.5" font-weight="700" fill="#115e59">НаличныйПлатёж</text>
+  <line x1="40" y1="830" x2="325" y2="830" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="52" y="795" font-size="13" fill="#1f2937">- Получено: Decimal</text>
+  <text x="52" y="815" font-size="13" fill="#1f2937">- Сдача: Decimal</text>
+  <text x="52" y="855" font-size="13" fill="#1f2937">+ рассчитатьСдачу()</text>
+
+  <!-- Class 10: БезналичныйПлатёж (extends Платёж) -->
+  <rect x="835" y="740" width="300" height="155" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+  <rect x="835" y="740" width="300" height="36" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+  <text x="985" y="764" text-anchor="middle" font-size="14.5" font-weight="700" fill="#115e59">БезналичныйПлатёж</text>
+  <line x1="835" y1="840" x2="1135" y2="840" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="847" y="793" font-size="13" fill="#1f2937">- RRN_код: String</text>
+  <text x="847" y="812" font-size="13" fill="#1f2937">- КодАвторизации: String</text>
+  <text x="847" y="831" font-size="13" fill="#1f2937">- ТипТерминала: String</text>
+  <text x="847" y="865" font-size="13" fill="#1f2937">+ подтвердитьЭквайринг()</text>
+
+  <!-- Relationships -->
+  <!-- 1. Владелец -> Питомец (Composition) -->
+  <line x1="325" y1="140" x2="430" y2="140" stroke="#0f766e" stroke-width="1.8" marker-start="url(#comp)"/>
+  <text x="345" y="132" font-size="12" font-weight="700">1</text>
+  <text x="410" y="132" font-size="12" font-weight="700">1..*</text>
+
+  <!-- 2. Питомец -> Приём (Association) -->
+  <line x1="572" y1="271" x2="572" y2="360" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="580" y="295" font-size="12" font-weight="700">1</text>
+  <text x="580" y="345" font-size="12" font-weight="700">0..*</text>
+
+  <!-- 3. Приём -> Услуга (Aggregation) -->
+  <line x1="750" y1="440" x2="962" y2="440" stroke="#0f766e" stroke-width="1.8"/>
+  <line x1="962" y1="440" x2="962" y2="247" stroke="#0f766e" stroke-width="1.8" marker-end="url(#aggr)"/>
+  <text x="760" y="432" font-size="12" font-weight="700">1..*</text>
+  <text x="972" y="265" font-size="12" font-weight="700">1..*</text>
+
+  <!-- 4. Должность -> Сотрудник (Association) -->
+  <line x1="1365" y1="231" x2="1365" y2="295" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="1375" y="255" font-size="12" font-weight="700">1</text>
+  <text x="1375" y="285" font-size="12" font-weight="700">1..*</text>
+
+  <!-- 5. ВетВрач -> Сотрудник (Generalization / Inherit) -->
+  <line x1="1365" y1="565" x2="1365" y2="500" stroke="#0f766e" stroke-width="1.8" marker-end="url(#inherit)"/>
+
+  <!-- 6. ВетВрач -> Приём (Association) -->
+  <line x1="1210" y1="640" x2="750" y2="520" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="1175" y="630" font-size="12" font-weight="700">1</text>
+  <text x="765" y="515" font-size="12" font-weight="700">0..*</text>
+
+  <!-- 7. Приём -> Платёж (Association) -->
+  <line x1="590" y1="615" x2="590" y2="685" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="600" y="635" font-size="12" font-weight="700">1</text>
+  <text x="600" y="675" font-size="12" font-weight="700">0..1</text>
+
+  <!-- 8. НаличныйПлатёж -> Платёж (Generalization) -->
+  <line x1="325" y1="790" x2="430" y2="790" stroke="#0f766e" stroke-width="1.8" marker-end="url(#inherit)"/>
+
+  <!-- 9. БезналичныйПлатёж -> Платёж (Generalization) -->
+  <line x1="835" y1="790" x2="750" y2="790" stroke="#0f766e" stroke-width="1.8" marker-end="url(#inherit)"/>
+</svg>

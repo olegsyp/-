@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="820" viewBox="0 0 1560 820">
+  <rect width="1560" height="820" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="msg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="msg-start" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6">
+      <circle cx="5" cy="5" r="3.5" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+    </marker>
+  </defs>
+  <rect x="20" y="20" width="1520" height="62" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <text x="780" y="57" font-family="DejaVu Sans" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">Внешние получатели (ФНС, Руководство, Архив ЭДО)</text>
+  <rect x="20" y="112" width="1520" height="688" fill="#dbeafe" stroke="#1e40af" stroke-width="2.2"/>
+  <rect x="20" y="112" width="46" height="688" fill="#bfdbfe" stroke="#1e40af" stroke-width="2"/>
+  <text x="48" y="456" font-family="DejaVu Sans" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle" transform="rotate(-90 48 456)">Предприятие</text>
+  <rect x="66" y="112" width="1474" height="200" fill="#e0f2fe" stroke="#3b82f6" stroke-width="1.5"/>
+  <rect x="66" y="112" width="46" height="200" fill="#bae6fd" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="94" y="212" font-family="DejaVu Sans" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle" transform="rotate(-90 94 212)">Генеральный директор</text>
+  <rect x="66" y="312" width="1474" height="230" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <rect x="66" y="312" width="46" height="230" fill="#bae6fd" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="94" y="427" font-family="DejaVu Sans" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle" transform="rotate(-90 94 427)">Главный бухгалтер</text>
+  <rect x="66" y="542" width="1474" height="258" fill="#e0f2fe" stroke="#3b82f6" stroke-width="1.5"/>
+  <rect x="66" y="542" width="46" height="258" fill="#bae6fd" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="94" y="671" font-family="DejaVu Sans" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle" transform="rotate(-90 94 671)">Специалист / Архив</text>
+  <rect x="140" y="405" width="115" height="38" rx="18" fill="#ffffff" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="197.5" y="429" font-family="DejaVu Sans" font-size="13.5" font-weight="600" fill="#1e3a8a" text-anchor="middle">Из ч. 1</text>
+  <rect x="300" y="389" width="235" height="70" rx="10" fill="#fef08a" stroke="#a16207" stroke-width="2"/>
+  <circle cx="314" cy="401" r="4" fill="none" stroke="#854d0e" stroke-width="1.4"/>
+  <polyline points="308,411 310,406 318,406 320,411" fill="none" stroke="#854d0e" stroke-width="1.4"/>
+  <text x="421.5" y="421.0" font-family="DejaVu Sans" font-size="13.5" font-weight="600" fill="#1e293b" text-anchor="middle">Проверка показателей</text>
+  <text x="421.5" y="439.0" font-family="DejaVu Sans" font-size="13.5" font-weight="600" fill="#1e293b" text-anchor="middle">и пояснений отчёта</text>
+  <path d="M 255 424 L 300 424" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+  <polygon points="620,398 646,424 620,450 594,424" fill="#fed7aa" stroke="#c2410c" stroke-width="2.2"/>
+  <line x1="612" y1="416" x2="628" y2="432" stroke="#9a3412" stroke-width="2.6"/>
+  <line x1="628" y1="416" x2="612" y2="432" stroke="#9a3412" stroke-width="2.6"/>
+  <text x="620" y="373" font-family="DejaVu Sans" font-size="12.5" font-weight="600" fill="#1e293b" text-anchor="middle">Отчёт</text>
+  <text x="620" y="388" font-family="DejaVu Sans" font-size="12.5" font-weight="600" fill="#1e293b" text-anchor="middle">согласован?</text>
+  <path d="M 535 424 L 594 424" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="502" y="625" width="236" height="70" rx="10" fill="#fef08a" stroke="#a16207" stroke-width="2"/>
+  <circle cx="516" cy="637" r="4" fill="none" stroke="#854d0e" stroke-width="1.4"/>
+  <polyline points="510,647 512,642 520,642 522,647" fill="none" stroke="#854d0e" stroke-width="1.4"/>
+  <text x="624.0" y="657.0" font-family="DejaVu Sans" font-size="13.5" font-weight="600" fill="#1e293b" text-anchor="middle">Доработка отчёта</text>
+  <text x="624.0" y="675.0" font-family="DejaVu Sans" font-size="13.5" font-weight="600" fill="#1e293b" text-anchor="middle">по замечаниям</text>
+  <path d="M 620 450 L 620 625" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="672" y="518" font-family="DejaVu Sans" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="middle">Нет (возврат)</text>
+  <path d="M 502 660 L 417 660 L 417 459" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="720" y="175" width="235" height="70" rx="10" fill="#fef08a" stroke="#a16207" stroke-width="2"/>
+  <circle cx="734" cy="187" r="4" fill="none" stroke="#854d0e" stroke-width="1.4"/>
+  <polyline points="728,197 730,192 738,192 740,197" fill="none" stroke="#854d0e" stroke-width="1.4"/>
+  <text x="841.5" y="207.0" font-family="DejaVu Sans" font-size="13.5" font-weight="600" fill="#1e293b" text-anchor="middle">Утверждение отчёта</text>
+  <text x="841.5" y="225.0" font-family="DejaVu Sans" font-size="13.5" font-weight="600" fill="#1e293b" text-anchor="middle">и подписание ЭП</text>
+  <path d="M 646 424 L 685 424 L 685 210 L 720 210" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="670" y="330" font-family="DejaVu Sans" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="middle">Да</text>
+  <rect x="820" y="625" width="235" height="70" rx="10" fill="#fef08a" stroke="#a16207" stroke-width="2"/>
+  <circle cx="834" cy="639" r="5.5" fill="none" stroke="#854d0e" stroke-width="1.4" stroke-dasharray="2,1.5"/>
+  <circle cx="834" cy="639" r="2" fill="none" stroke="#854d0e" stroke-width="1.3"/>
+  <text x="941.5" y="657.0" font-family="DejaVu Sans" font-size="13.5" font-weight="600" fill="#1e293b" text-anchor="middle">Экспорт отчёта</text>
+  <text x="941.5" y="675.0" font-family="DejaVu Sans" font-size="13.5" font-weight="600" fill="#1e293b" text-anchor="middle">(PDF / XLSX / XML)</text>
+  <path d="M 837 245 L 837 625" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 937 625 L 937 82" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="6,4" marker-start="url(#msg-start)" marker-end="url(#msg-arrow)"/>
+  <text x="1015" y="102" font-family="DejaVu Sans" font-size="12.5" font-weight="400" fill="#334155" text-anchor="middle" font-style="italic">Отчётность (XML/PDF)</text>
+  <rect x="1110" y="625" width="235" height="70" rx="10" fill="#fef08a" stroke="#a16207" stroke-width="2"/>
+  <circle cx="1124" cy="639" r="5.5" fill="none" stroke="#854d0e" stroke-width="1.4" stroke-dasharray="2,1.5"/>
+  <circle cx="1124" cy="639" r="2" fill="none" stroke="#854d0e" stroke-width="1.3"/>
+  <text x="1231.5" y="657.0" font-family="DejaVu Sans" font-size="13.5" font-weight="600" fill="#1e293b" text-anchor="middle">Регистрация в журнале</text>
+  <text x="1231.5" y="675.0" font-family="DejaVu Sans" font-size="13.5" font-weight="600" fill="#1e293b" text-anchor="middle">и передача в архив</text>
+  <path d="M 1055 660 L 1110 660" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 1210 710 L 1236 710 L 1246 720 L 1246 756 L 1210 756 Z" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+  <path d="M 1236 710 L 1236 720 L 1246 720" fill="none" stroke="#475569" stroke-width="1.5"/>
+  <text x="1228" y="771" font-family="DejaVu Sans" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">Архивный пакет</text>
+  <rect x="1180" y="175" width="225" height="70" rx="10" fill="#fef08a" stroke="#a16207" stroke-width="2"/>
+  <circle cx="1194" cy="187" r="4" fill="none" stroke="#854d0e" stroke-width="1.4"/>
+  <polyline points="1188,197 1190,192 1198,192 1200,197" fill="none" stroke="#854d0e" stroke-width="1.4"/>
+  <text x="1296.5" y="207.0" font-family="DejaVu Sans" font-size="13.5" font-weight="600" fill="#1e293b" text-anchor="middle">Закрытие отчётного</text>
+  <text x="1296.5" y="225.0" font-family="DejaVu Sans" font-size="13.5" font-weight="600" fill="#1e293b" text-anchor="middle">периода в ИС</text>
+  <path d="M 1227 625 L 1227 245" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+  <circle cx="1465" cy="210" r="21" fill="#fecaca" stroke="#991b1b" stroke-width="4.2"/>
+  <text x="1465" y="248" font-family="DejaVu Sans" font-size="13" font-weight="600" fill="#1e293b" text-anchor="middle">Период</text>
+  <text x="1465" y="263" font-family="DejaVu Sans" font-size="13" font-weight="600" fill="#1e293b" text-anchor="middle">закрыт</text>
+  <path d="M 1405 210 L 1444 210" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

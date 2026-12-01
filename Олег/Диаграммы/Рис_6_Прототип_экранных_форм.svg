@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="1200" height="680" fill="#F4F6F9"/>
+  <!-- Left Window: АРМ операциониста -->
+  <rect x="24" y="24" width="690" height="632" rx="10" fill="#FFFFFF" stroke="#B8C4D4" stroke-width="2"/>
+  <rect x="24" y="24" width="690" height="44" rx="10" fill="#1E3A5F"/>
+  <rect x="24" y="52" width="690" height="16" fill="#1E3A5F"/>
+  <text x="44" y="52" fill="#FFFFFF" font-size="16" font-weight="bold">АРМ операциониста-кассира — Карточка клиента и счета</text>
+
+  <rect x="42" y="82" width="148" height="32" rx="6" fill="#2563EB"/>
+  <text x="116" y="103" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold">Клиенты и счета</text>
+  <rect x="200" y="82" width="128" height="32" rx="6" fill="#E2E8F0"/>
+  <text x="264" y="103" text-anchor="middle" fill="#334155" font-size="13">Проводки</text>
+  <rect x="338" y="82" width="128" height="32" rx="6" fill="#E2E8F0"/>
+  <text x="402" y="103" text-anchor="middle" fill="#334155" font-size="13">Кредиты</text>
+  <rect x="476" y="82" width="144" height="32" rx="6" fill="#E2E8F0"/>
+  <text x="548" y="103" text-anchor="middle" fill="#334155" font-size="13">Закрытие дня</text>
+
+  <!-- Client Header -->
+  <rect x="42" y="128" width="654" height="84" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="58" y="152" font-size="14" font-weight="bold" fill="#0F172A">Клиент: Смирнов Андрей Николаевич (ID #10482)</text>
+  <text x="58" y="176" font-size="12" fill="#475569">Паспорт: 4512 № 894321 • Телефон: +7 (916) 542-18-90 • Идентификация: Пройдена</text>
+  <text x="58" y="198" font-size="12" fill="#16A34A" font-weight="bold">Активные продукты: 2 счёта • 1 карта Мир • 1 кредитный договор</text>
+
+  <!-- Accounts & Cards Table -->
+  <text x="44" y="238" fill="#1E293B" font-size="13" font-weight="bold">Банковские счета и карты клиента</text>
+  <rect x="42" y="248" width="654" height="164" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="42" y="248" width="654" height="30" rx="6" fill="#E2E8F0"/>
+  <g font-size="12" font-weight="bold" fill="#1E293B">
+    <text x="54" y="268">Номер счёта / карты</text><text x="275" y="268">Тип продукта</text><text x="435" y="268">Баланс</text><text x="565" y="268">Статус</text>
+  </g>
+  <g font-size="12" fill="#334155">
+    <text x="54" y="300">40817 810 4 0000 1048201</text><text x="275" y="300">Расчётный счёт (RUB)</text><text x="435" y="300" font-weight="bold">142 580,00 ₽</text><text x="565" y="300" fill="#16A34A">Открыт</text>
+    <line x1="50" y1="314" x2="688" y2="314" stroke="#E2E8F0"/>
+    <text x="54" y="338">42305 810 9 0000 1048202</text><text x="275" y="338">Вклад «Надёжный»</text><text x="435" y="338" font-weight="bold">350 000,00 ₽</text><text x="565" y="338" fill="#16A34A">Активен (16%)</text>
+    <line x1="50" y1="352" x2="688" y2="352" stroke="#E2E8F0"/>
+    <text x="54" y="376">2200 70** **** 4812</text><text x="275" y="376">Дебетовая карта Мир</text><text x="435" y="376" font-weight="bold">Привязана</text><text x="565" y="376" fill="#2563EB">До 10/2029</text>
+  </g>
+
+  <!-- Recent Operations -->
+  <text x="44" y="438" fill="#1E293B" font-size="13" font-weight="bold">История последних операций</text>
+  <rect x="42" y="448" width="654" height="190" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="42" y="448" width="654" height="30" rx="6" fill="#E2E8F0"/>
+  <g font-size="12" font-weight="bold" fill="#1E293B">
+    <text x="54" y="468">Дата и время</text><text x="200" y="468">Операция</text><text x="435" y="468">Сумма</text><text x="565" y="468">Исполнитель</text>
+  </g>
+  <g font-size="12" fill="#334155">
+    <text x="54" y="500">12.11.2026 11:20</text><text x="200" y="500">Пополнение наличными</text><text x="435" y="500" fill="#16A34A" font-weight="bold">+ 25 000,00 ₽</text><text x="565" y="500">Орлова М.В.</text>
+    <line x1="50" y1="514" x2="688" y2="514" stroke="#E2E8F0"/>
+    <text x="54" y="538">10.11.2026 16:04</text><text x="200" y="538">Межбанковский перевод</text><text x="435" y="538" fill="#DC2626" font-weight="bold">- 12 400,00 ₽</text><text x="565" y="538">Орлова М.В.</text>
+    <line x1="50" y1="552" x2="688" y2="552" stroke="#E2E8F0"/>
+    <text x="54" y="576">05.11.2026 09:45</text><text x="200" y="576">Погашение по кредиту №419</text><text x="435" y="576" fill="#DC2626" font-weight="bold">- 18 350,00 ₽</text><text x="565" y="576">Автосписание</text>
+  </g>
+
+  <!-- Right Window: Форма проведения банковской операции -->
+  <rect x="734" y="24" width="442" height="632" rx="10" fill="#FFFFFF" stroke="#B8C4D4" stroke-width="2"/>
+  <rect x="734" y="24" width="442" height="44" rx="10" fill="#0F766E"/>
+  <rect x="734" y="52" width="442" height="16" fill="#0F766E"/>
+  <text x="754" y="52" fill="#FFFFFF" font-size="16" font-weight="bold">Прототип формы: Банковская операция</text>
+
+  <g font-size="12" fill="#334155">
+    <text x="756" y="96" font-weight="bold">Тип операции *</text>
+    <rect x="756" y="104" width="398" height="34" rx="5" fill="#F8FAFC" stroke="#94A3B8"/>
+    <text x="768" y="126">Безналичный перевод между счетами</text>
+
+    <text x="756" y="160" font-weight="bold">Счёт списания *</text>
+    <rect x="756" y="168" width="398" height="34" rx="5" fill="#F8FAFC" stroke="#94A3B8"/>
+    <text x="768" y="190">40817 810 4 0000 1048201 (ост. 142 580 ₽)</text>
+
+    <text x="756" y="224" font-weight="bold">Счёт получателя *</text>
+    <rect x="756" y="232" width="398" height="34" rx="5" fill="#F8FAFC" stroke="#94A3B8"/>
+    <text x="768" y="254">40817 810 7 0000 2091145</text>
+
+    <text x="756" y="288" font-weight="bold">Сумма операции *</text>
+    <rect x="756" y="296" width="240" height="34" rx="5" fill="#F8FAFC" stroke="#94A3B8"/>
+    <text x="768" y="318" font-size="14" font-weight="bold" fill="#0F172A">15 000,00</text>
+
+    <text x="1012" y="288" font-weight="bold">Валюта</text>
+    <rect x="1012" y="296" width="142" height="34" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+    <text x="1024" y="318">RUB (₽)</text>
+
+    <rect x="756" y="352" width="398" height="106" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+    <text x="774" y="378" font-size="13" fill="#065F46" font-weight="bold">ПРОВЕРКА ЛИМИТОВ И БЕЗОПАСНОСТИ (ACID)</text>
+    <text x="774" y="402">✓ Остаток на счёте достаточен</text>
+    <text x="774" y="424">✓ Дневной лимит не превышен (15 000 / 300 000 ₽)</text>
+    <text x="774" y="446">✓ Клиент подтверждён по паспорту и ЭП</text>
+
+    <rect x="756" y="486" width="398" height="42" rx="7" fill="#16A34A"/>
+    <text x="955" y="512" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="bold">Выполнить проводку и зафиксировать в журнале</text>
+
+    <rect x="756" y="544" width="192" height="36" rx="6" fill="#E2E8F0"/>
+    <text x="852" y="567" text-anchor="middle" fill="#334155" font-weight="bold">Печать ордера</text>
+    <rect x="962" y="544" width="192" height="36" rx="6" fill="#FEE2E2"/>
+    <text x="1058" y="567" text-anchor="middle" fill="#B91C1C" font-weight="bold">Отменить</text>
+  </g>
+</svg>

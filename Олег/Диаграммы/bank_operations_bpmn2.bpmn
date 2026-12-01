@@ -1,0 +1,216 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_BankOps" targetNamespace="http://example.com/bank-operations">
+  <bpmn:collaboration id="Collab_BankOps">
+    <bpmn:participant id="Part_Client" name="Клиент банка" processRef="Process_Client" />
+    <bpmn:participant id="Part_Branch" name="Информационная система банковского отделения" processRef="Process_Branch" />
+    <bpmn:messageFlow id="MF_Request" name="Запрос услуги" sourceRef="Part_Client" targetRef="Start_ClientCall" />
+    <bpmn:messageFlow id="MF_Receipt" name="Чек / Договор" sourceRef="Task_PrintReceipt" targetRef="Part_Client" />
+    <bpmn:messageFlow id="MF_CreditOut" name="График и средства" sourceRef="End_CreditIssued" targetRef="Part_Client" />
+  </bpmn:collaboration>
+
+  <bpmn:process id="Process_Client" isExecutable="false" />
+
+  <bpmn:process id="Process_Branch" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="Lane_Manager" name="Управляющий отделением">
+        <bpmn:flowNodeRef>Start_Day</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SetLimits</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ReviewKPI</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ApproveReport</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Report</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Operator" name="Операционист">
+        <bpmn:flowNodeRef>Start_ClientCall</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Identify</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_IsRegistered</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_RegisterClient</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_OpType</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ProcessRKO</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_PrintReceipt</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_RKO</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Start_EndOfDay</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_DailyRegistry</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_CreditSpec" name="Кредитный специалист">
+        <bpmn:flowNodeRef>Task_CreditConsult</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_Approved</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_CreditContract</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_NotifyReject</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Rejected</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_CreditIssued</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_ABS" name="АБС (Сервер системы)">
+        <bpmn:flowNodeRef>Task_Scoring</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_RiskCheck</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Disburse</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+
+    <bpmn:startEvent id="Start_Day" name="Начало дня">
+      <bpmn:outgoing>SF_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Task_SetLimits" name="Утверждение дневных лимитов и плана работы">
+      <bpmn:incoming>SF_1</bpmn:incoming>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_ReviewKPI" name="Проверка сводной отчётности и KPI">
+      <bpmn:incoming>SF_17</bpmn:incoming>
+      <bpmn:outgoing>SF_2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_ApproveReport" name="Утверждение отчёта за день">
+      <bpmn:incoming>SF_2</bpmn:incoming>
+      <bpmn:outgoing>SF_3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="End_Report" name="Отчёт принят">
+      <bpmn:incoming>SF_3</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:startEvent id="Start_ClientCall" name="Обращение клиента">
+      <bpmn:outgoing>SF_4</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Task_Identify" name="Приветствие и идентификация клиента">
+      <bpmn:incoming>SF_4</bpmn:incoming>
+      <bpmn:outgoing>SF_5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="GW_IsRegistered" name="Клиент зарегистрирован?">
+      <bpmn:incoming>SF_5</bpmn:incoming>
+      <bpmn:outgoing>SF_6</bpmn:outgoing>
+      <bpmn:outgoing>SF_7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_RegisterClient" name="Регистрация нового клиента в АБС">
+      <bpmn:incoming>SF_6</bpmn:incoming>
+      <bpmn:outgoing>SF_8</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="GW_OpType" name="Выбор типа операции">
+      <bpmn:incoming>SF_7</bpmn:incoming>
+      <bpmn:incoming>SF_8</bpmn:incoming>
+      <bpmn:outgoing>SF_9</bpmn:outgoing>
+      <bpmn:outgoing>SF_12</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_ProcessRKO" name="Оформление РКО, вклада или перевода">
+      <bpmn:incoming>SF_9</bpmn:incoming>
+      <bpmn:outgoing>SF_10</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_PrintReceipt" name="Формирование договора / чека и выдача клиенту">
+      <bpmn:incoming>SF_10</bpmn:incoming>
+      <bpmn:outgoing>SF_11</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="End_RKO" name="Операция завершена">
+      <bpmn:incoming>SF_11</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:startEvent id="Start_EndOfDay" name="Конец дня">
+      <bpmn:outgoing>SF_16</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TimerDef_1" />
+    </bpmn:startEvent>
+    <bpmn:userTask id="Task_DailyRegistry" name="Формирование ежедневного реестра операций">
+      <bpmn:incoming>SF_16</bpmn:incoming>
+      <bpmn:outgoing>SF_17</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <bpmn:userTask id="Task_CreditConsult" name="Консультация и приём заявки на кредит">
+      <bpmn:incoming>SF_12</bpmn:incoming>
+      <bpmn:outgoing>SF_13</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_Scoring" name="Проверка кредитной истории и расчёт скоринг-балла">
+      <bpmn:incoming>SF_13</bpmn:incoming>
+      <bpmn:outgoing>SF_14</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_RiskCheck" name="Валидация рисков и формирование решения по лимиту">
+      <bpmn:incoming>SF_14</bpmn:incoming>
+      <bpmn:outgoing>SF_15</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="GW_Approved" name="Кредит одобрен?">
+      <bpmn:incoming>SF_15</bpmn:incoming>
+      <bpmn:outgoing>SF_18</bpmn:outgoing>
+      <bpmn:outgoing>SF_19</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_CreditContract" name="Оформление кредитного договора">
+      <bpmn:incoming>SF_18</bpmn:incoming>
+      <bpmn:outgoing>SF_21</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_NotifyReject" name="Уведомление клиента об отказе">
+      <bpmn:incoming>SF_19</bpmn:incoming>
+      <bpmn:outgoing>SF_20</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="End_Rejected" name="Заявка отклонена">
+      <bpmn:incoming>SF_20</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Task_Disburse" name="Зачисление средств и фиксация графика в базе данных">
+      <bpmn:incoming>SF_21</bpmn:incoming>
+      <bpmn:outgoing>SF_22</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="End_CreditIssued" name="Кредит выдан">
+      <bpmn:incoming>SF_22</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:sequenceFlow id="SF_1" sourceRef="Start_Day" targetRef="Task_SetLimits" />
+    <bpmn:sequenceFlow id="SF_2" sourceRef="Task_ReviewKPI" targetRef="Task_ApproveReport" />
+    <bpmn:sequenceFlow id="SF_3" sourceRef="Task_ApproveReport" targetRef="End_Report" />
+    <bpmn:sequenceFlow id="SF_4" sourceRef="Start_ClientCall" targetRef="Task_Identify" />
+    <bpmn:sequenceFlow id="SF_5" sourceRef="Task_Identify" targetRef="GW_IsRegistered" />
+    <bpmn:sequenceFlow id="SF_6" name="Нет" sourceRef="GW_IsRegistered" targetRef="Task_RegisterClient" />
+    <bpmn:sequenceFlow id="SF_7" name="Да" sourceRef="GW_IsRegistered" targetRef="GW_OpType" />
+    <bpmn:sequenceFlow id="SF_8" sourceRef="Task_RegisterClient" targetRef="GW_OpType" />
+    <bpmn:sequenceFlow id="SF_9" name="РКО / Вклад" sourceRef="GW_OpType" targetRef="Task_ProcessRKO" />
+    <bpmn:sequenceFlow id="SF_10" sourceRef="Task_ProcessRKO" targetRef="Task_PrintReceipt" />
+    <bpmn:sequenceFlow id="SF_11" sourceRef="Task_PrintReceipt" targetRef="End_RKO" />
+    <bpmn:sequenceFlow id="SF_12" name="Кредит" sourceRef="GW_OpType" targetRef="Task_CreditConsult" />
+    <bpmn:sequenceFlow id="SF_13" sourceRef="Task_CreditConsult" targetRef="Task_Scoring" />
+    <bpmn:sequenceFlow id="SF_14" sourceRef="Task_Scoring" targetRef="Task_RiskCheck" />
+    <bpmn:sequenceFlow id="SF_15" sourceRef="Task_RiskCheck" targetRef="GW_Approved" />
+    <bpmn:sequenceFlow id="SF_16" sourceRef="Start_EndOfDay" targetRef="Task_DailyRegistry" />
+    <bpmn:sequenceFlow id="SF_17" sourceRef="Task_DailyRegistry" targetRef="Task_ReviewKPI" />
+    <bpmn:sequenceFlow id="SF_18" name="Да" sourceRef="GW_Approved" targetRef="Task_CreditContract" />
+    <bpmn:sequenceFlow id="SF_19" name="Нет" sourceRef="GW_Approved" targetRef="Task_NotifyReject" />
+    <bpmn:sequenceFlow id="SF_20" sourceRef="Task_NotifyReject" targetRef="End_Rejected" />
+    <bpmn:sequenceFlow id="SF_21" sourceRef="Task_CreditContract" targetRef="Task_Disburse" />
+    <bpmn:sequenceFlow id="SF_22" sourceRef="Task_Disburse" targetRef="End_CreditIssued" />
+  </bpmn:process>
+
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collab_BankOps">
+      <bpmndi:BPMNShape id="Shape_Part_Client" bpmnElement="Part_Client" isHorizontal="true">
+        <dc:Bounds x="20" y="20" width="1650" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Part_Branch" bpmnElement="Part_Branch" isHorizontal="true">
+        <dc:Bounds x="20" y="130" width="1650" height="780" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Manager" bpmnElement="Lane_Manager" isHorizontal="true">
+        <dc:Bounds x="50" y="130" width="1620" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Operator" bpmnElement="Lane_Operator" isHorizontal="true">
+        <dc:Bounds x="50" y="290" width="1620" height="265" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_CreditSpec" bpmnElement="Lane_CreditSpec" isHorizontal="true">
+        <dc:Bounds x="50" y="555" width="1620" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_ABS" bpmnElement="Lane_ABS" isHorizontal="true">
+        <dc:Bounds x="50" y="755" width="1620" height="155" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Start_Day" bpmnElement="Start_Day"><dc:Bounds x="207" y="187" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_SetLimits" bpmnElement="Task_SetLimits"><dc:Bounds x="285" y="174" width="155" height="62" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_ReviewKPI" bpmnElement="Task_ReviewKPI"><dc:Bounds x="1255" y="174" width="165" height="62" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_ApproveReport" bpmnElement="Task_ApproveReport"><dc:Bounds x="1455" y="174" width="120" height="62" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_End_Report" bpmnElement="End_Report"><dc:Bounds x="1604" y="187" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Start_ClientCall" bpmnElement="Start_ClientCall"><dc:Bounds x="137" y="404" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_Identify" bpmnElement="Task_Identify"><dc:Bounds x="225" y="391" width="145" height="62" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_GW_IsRegistered" bpmnElement="GW_IsRegistered" isMarkerVisible="true"><dc:Bounds x="402" y="399" width="46" height="46" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_RegisterClient" bpmnElement="Task_RegisterClient"><dc:Bounds x="485" y="310" width="145" height="58" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_GW_OpType" bpmnElement="GW_OpType" isMarkerVisible="true"><dc:Bounds x="652" y="399" width="46" height="46" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_ProcessRKO" bpmnElement="Task_ProcessRKO"><dc:Bounds x="760" y="310" width="155" height="60" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_PrintReceipt" bpmnElement="Task_PrintReceipt"><dc:Bounds x="960" y="310" width="150" height="60" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_End_RKO" bpmnElement="End_RKO"><dc:Bounds x="1144" y="322" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Start_EndOfDay" bpmnElement="Start_EndOfDay"><dc:Bounds x="1152" y="447" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_DailyRegistry" bpmnElement="Task_DailyRegistry"><dc:Bounds x="1255" y="434" width="165" height="62" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_CreditConsult" bpmnElement="Task_CreditConsult"><dc:Bounds x="610" y="614" width="155" height="62" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_GW_Approved" bpmnElement="GW_Approved" isMarkerVisible="true"><dc:Bounds x="942" y="622" width="46" height="46" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_CreditContract" bpmnElement="Task_CreditContract"><dc:Bounds x="1075" y="574" width="150" height="56" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_NotifyReject" bpmnElement="Task_NotifyReject"><dc:Bounds x="1075" y="666" width="150" height="56" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_End_Rejected" bpmnElement="End_Rejected"><dc:Bounds x="1252" y="676" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_End_CreditIssued" bpmnElement="End_CreditIssued"><dc:Bounds x="1517" y="592" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_Scoring" bpmnElement="Task_Scoring"><dc:Bounds x="600" y="795" width="175" height="64" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_RiskCheck" bpmnElement="Task_RiskCheck"><dc:Bounds x="875" y="795" width="180" height="64" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_Disburse" bpmnElement="Task_Disburse"><dc:Bounds x="1210" y="795" width="195" height="64" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="Edge_SF_1" bpmnElement="SF_1"><di:waypoint x="243" y="205" /><di:waypoint x="285" y="205" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_SF_2" bpmnElement="SF_2"><di:waypoint x="1420" y="205" /><di:waypoint x="1455" y="205" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_SF_3" bpmnElement="SF_3"><di:waypoint x="1575" y="205" /><di:waypoint x="1604" y="205" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_SF_4" bpmnElement="SF_4"><di:waypoint x="173" y="422" /><di:waypoint x="225" y="422" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_SF_5" bpmnElement="SF_5"><di:waypoint x="370" y="422" /><di:waypoint x="402" y="422" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_SF_6" bpmnElement="SF_6"><di:waypoint x="425" y="399" /><di:waypoint x="425" y="339" /><di:waypoint x="485" y="339" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_SF_7" bpmnElement="SF_7"><di:waypoint x="448" y="422" /><di:waypoint x="652" y="422" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_SF_8" bpmnElement="SF_8"><di:waypoint x="630" y="339" /><di:waypoint x="675" y="339" /><di:waypoint x="675" y="399" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_SF_9" bpmnElement="SF_9"><di:waypoint x="698" y="422" /><di:waypoint x="728" y="422" /><di:waypoint x="728" y="340" /><di:waypoint x="760" y="340" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_SF_10" bpmnElement="SF_10"><di:waypoint x="915" y="340" /><di:waypoint x="960" y="340" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_SF_11" bpmnElement="SF_11"><di:waypoint x="1110" y="340" /><di:waypoint x="1144" y="340" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_SF_12" bpmnElement="SF_12"><di:waypoint x="675" y="445" /><di:waypoint x="675" y="614" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_SF_13" bpmnElement="SF_13"><di:waypoint x="688" y="676" /><di:waypoint x="688" y="795" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_SF_14" bpmnElement="SF_14"><di:waypoint x="775" y="827" /><di:waypoint x="875" y="827" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_SF_15" bpmnElement="SF_15"><di:waypoint x="965" y="795" /><di:waypoint x="965" y="668" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_SF_16" bpmnElement="SF_16"><di:waypoint x="1188" y="465" /><di:waypoint x="1255" y="465" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_SF_17" bpmnElement="SF_17"><di:waypoint x="1337" y="434" /><di:waypoint x="1337" y="236" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_SF_18" bpmnElement="SF_18"><di:waypoint x="988" y="645" /><di:waypoint x="1030" y="645" /><di:waypoint x="1030" y="602" /><di:waypoint x="1075" y="602" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_SF_19" bpmnElement="SF_19"><di:waypoint x="988" y="645" /><di:waypoint x="1030" y="645" /><di:waypoint x="1030" y="694" /><di:waypoint x="1075" y="694" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_SF_20" bpmnElement="SF_20"><di:waypoint x="1225" y="694" /><di:waypoint x="1252" y="694" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_SF_21" bpmnElement="SF_21"><di:waypoint x="1225" y="602" /><di:waypoint x="1365" y="602" /><di:waypoint x="1365" y="795" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_SF_22" bpmnElement="SF_22"><di:waypoint x="1405" y="827" /><di:waypoint x="1535" y="827" /><di:waypoint x="1535" y="628" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_MF_Request" bpmnElement="MF_Request"><di:waypoint x="155" y="88" /><di:waypoint x="155" y="404" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_MF_Receipt" bpmnElement="MF_Receipt"><di:waypoint x="1035" y="310" /><di:waypoint x="1035" y="88" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_MF_CreditOut" bpmnElement="MF_CreditOut"><di:waypoint x="1535" y="592" /><di:waypoint x="1535" y="88" /></bpmndi:BPMNEdge></bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

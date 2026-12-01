@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <xmi:Documentation exporter="HRModelBuilder" exporterVersion="1.0"/>
+  <uml:Model xmi:id="Model_HR" name="Информационная система отдела кадров">
+    <packagedElement xmi:type="uml:Package" xmi:id="Pkg_UseCases" name="UseCase_Model">
+      <packagedElement xmi:type="uml:Actor" xmi:id="Actor_HRHead" name="Начальник отдела кадров"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="Actor_HRSpec" name="Специалист по кадрам"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="Actor_Employee" name="Сотрудник"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="Actor_Timesheet" name="Табельщик"/>
+
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_StaffSchedule" name="Управление штатным расписанием"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_ApproveOrders" name="Утверждение кадровых приказов"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_Reports" name="Формирование сводной отчётности"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_AccessControl" name="Управление доступом и ролями"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_RegisterEmp" name="Регистрация нового сотрудника"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_VerifyDocs" name="Проверка документов и СНИЛС"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_Contract" name="Оформление трудового договора">
+        <include xmi:id="Inc_Contract_Docs" addition="UC_VerifyDocs"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_CheckVacancy" name="Проверка вакантной ставки ШР"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_OrderT1" name="Подготовка приказа о приёме (Т-1)">
+        <include xmi:id="Inc_T1_Vacancy" addition="UC_CheckVacancy"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_OrderT5" name="Оформление перевода (Т-5)"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_OrderT8" name="Оформление увольнения (Т-8)"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_CardT2" name="Ведение личных карточек (Т-2)"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_ReqVacation" name="Подача заявления на отпуск"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_ViewProfile" name="Просмотр личных данных"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_OrderRef" name="Заказ справки с места работы"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_ScheduleT7" name="Учёт графика отпусков (Т-7)"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_TimesheetT13" name="Ведение табеля учёта (Т-13)"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_SickLeave" name="Регистрация невыходов и больничных"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_CalcHours" name="Расчёт отработанных часов"/>
+    </packagedElement>
+
+    <packagedElement xmi:type="uml:Package" xmi:id="Pkg_ClassModel" name="Class_Model">
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Department" name="Department">
+        <ownedAttribute xmi:id="Attr_DepId" name="departmentId" type="Integer"/>
+        <ownedAttribute xmi:id="Attr_DepTitle" name="title" type="String"/>
+        <ownedAttribute xmi:id="Attr_DepManager" name="managerFIO" type="String"/>
+        <ownedOperation xmi:id="Op_DepVac" name="getVacantPositions"/>
+        <ownedOperation xmi:id="Op_DepCount" name="getStaffCount"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Position" name="Position">
+        <ownedAttribute xmi:id="Attr_PosId" name="positionId" type="Integer"/>
+        <ownedAttribute xmi:id="Attr_PosTitle" name="title" type="String"/>
+        <ownedAttribute xmi:id="Attr_PosSalary" name="baseSalary" type="Decimal"/>
+        <ownedOperation xmi:id="Op_PosUpd" name="updateSalary"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Employee" name="Employee">
+        <ownedAttribute xmi:id="Attr_EmpId" name="employeeId" type="Integer"/>
+        <ownedAttribute xmi:id="Attr_EmpFio" name="fio" type="String"/>
+        <ownedAttribute xmi:id="Attr_EmpPassport" name="passportData" type="String"/>
+        <ownedAttribute xmi:id="Attr_EmpSnils" name="snils" type="String"/>
+        <ownedAttribute xmi:id="Attr_EmpStatus" name="status" type="String"/>
+        <ownedOperation xmi:id="Op_EmpUpd" name="updatePersonalData"/>
+        <ownedOperation xmi:id="Op_EmpSen" name="calculateSeniority"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Contract" name="EmploymentContract">
+        <ownedAttribute xmi:id="Attr_CntId" name="contractId" type="Integer"/>
+        <ownedAttribute xmi:id="Attr_CntNum" name="contractNumber" type="String"/>
+        <ownedAttribute xmi:id="Attr_CntDate" name="signDate" type="Date"/>
+        <ownedAttribute xmi:id="Attr_CntSal" name="salary" type="Decimal"/>
+        <ownedOperation xmi:id="Op_CntGen" name="generateDoc"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Order" name="PersonnelOrder" isAbstract="true">
+        <ownedAttribute xmi:id="Attr_OrdId" name="orderId" type="Integer"/>
+        <ownedAttribute xmi:id="Attr_OrdNum" name="orderNumber" type="String"/>
+        <ownedAttribute xmi:id="Attr_OrdDate" name="orderDate" type="Date"/>
+        <ownedAttribute xmi:id="Attr_OrdStatus" name="status" type="String"/>
+        <ownedOperation xmi:id="Op_OrdReg" name="registerOrder"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_HiringOrder" name="HiringOrder">
+        <generalization xmi:id="Gen_Hiring_Order" general="Cls_Order"/>
+        <ownedAttribute xmi:id="Attr_HirProb" name="probationEndDate" type="Date"/>
+        <ownedOperation xmi:id="Op_HirExec" name="executeHiring"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_VacationOrder" name="VacationOrder">
+        <generalization xmi:id="Gen_Vac_Order" general="Cls_Order"/>
+        <ownedAttribute xmi:id="Attr_VacDays" name="daysCount" type="Integer"/>
+        <ownedOperation xmi:id="Op_VacRecalc" name="recalculateDays"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Timesheet" name="TimeSheetRecord">
+        <ownedAttribute xmi:id="Attr_TsId" name="recordId" type="Integer"/>
+        <ownedAttribute xmi:id="Attr_TsMonth" name="monthYear" type="String"/>
+        <ownedAttribute xmi:id="Attr_TsHours" name="hoursWorked" type="Integer"/>
+        <ownedOperation xmi:id="Op_TsExp" name="exportToPayroll"/>
+      </packagedElement>
+    </packagedElement>
+  </uml:Model>
+</xmi:XMI>

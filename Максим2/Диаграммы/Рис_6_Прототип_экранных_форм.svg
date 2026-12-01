@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="907" viewBox="0 0 1600 907" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="1600" height="907" fill="#ffffff"/>
+
+  <!-- Main Window Frame -->
+  <rect x="18" y="18" width="1564" height="870" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+
+  <!-- Title Bar -->
+  <path d="M 18 30 Q 18 18 30 18 L 1570 18 Q 1582 18 1582 30 L 1582 76 L 18 76 Z" fill="#115e59"/>
+  <text x="44" y="54" font-size="20" font-weight="700" fill="#ffffff">АРМ Ветеринарного врача и регистратуры — ВетКлиника «БиоВет»</text>
+  <text x="1160" y="53" font-size="14" fill="#ccfbf1">Пользователь: Ноздровский М.А. (Ветврач) | База: Online</text>
+  <circle cx="1495" cy="47" r="7" fill="#22c55e"/><circle cx="1525" cy="47" r="7" fill="#f59e0b"/><circle cx="1555" cy="47" r="7" fill="#ef4444"/>
+
+  <!-- Navigation Tabs -->
+  <rect x="42" y="94" width="210" height="38" rx="8" fill="#0d9488"/>
+  <text x="147" y="119" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">Реестр приёмов</text>
+
+  <rect x="265" y="94" width="210" height="38" rx="8" fill="#e2e8f0"/>
+  <text x="370" y="119" text-anchor="middle" font-size="14.5" font-weight="700" fill="#334155">Электронные медкарты</text>
+
+  <rect x="488" y="94" width="190" height="38" rx="8" fill="#e2e8f0"/>
+  <text x="583" y="119" text-anchor="middle" font-size="14.5" font-weight="700" fill="#334155">Прейскурант услуг</text>
+
+  <rect x="691" y="94" width="190" height="38" rx="8" fill="#e2e8f0"/>
+  <text x="786" y="119" text-anchor="middle" font-size="14.5" font-weight="700" fill="#334155">Аптека и вакцины</text>
+
+  <rect x="894" y="94" width="180" height="38" rx="8" fill="#e2e8f0"/>
+  <text x="984" y="119" text-anchor="middle" font-size="14.5" font-weight="700" fill="#334155">Касса и отчёты</text>
+
+  <!-- Left Sidebar / Filters (x=42 to x=320) -->
+  <rect x="42" y="150" width="280" height="715" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60" y="182" font-size="16" font-weight="700" fill="#0f172a">Поиск и фильтры</text>
+
+  <text x="60" y="215" font-size="12.5" font-weight="600" fill="#475569">Поиск пациента / владельца:</text>
+  <rect x="60" y="225" width="244" height="34" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="72" y="247" font-size="13" fill="#0f172a">Барсик (Иванова Е.С.)</text>
+
+  <text x="60" y="285" font-size="12.5" font-weight="600" fill="#475569">Номер чипа животного:</text>
+  <rect x="60" y="295" width="244" height="34" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="72" y="317" font-size="13" fill="#64748b">643098100523456</text>
+
+  <text x="60" y="355" font-size="12.5" font-weight="600" fill="#475569">Дата приёма:</text>
+  <rect x="60" y="365" width="244" height="34" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="72" y="387" font-size="13" fill="#0f172a">17.11.2026 (Сегодня)</text>
+
+  <text x="60" y="425" font-size="12.5" font-weight="600" fill="#475569">Отделение / Врач:</text>
+  <rect x="60" y="435" width="244" height="34" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="72" y="457" font-size="13" fill="#0f172a">Терапия (Ноздровский М.А.)</text>
+
+  <!-- Quick Action Buttons in sidebar -->
+  <rect x="60" y="500" width="244" height="42" rx="8" fill="#0d9488"/>
+  <text x="182" y="526" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">+ Записать на приём</text>
+
+  <rect x="60" y="555" width="244" height="42" rx="8" fill="#0284c7"/>
+  <text x="182" y="581" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">⚡ Экстренный приём</text>
+
+  <rect x="60" y="610" width="244" height="42" rx="8" fill="#f1f5f9" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="182" y="636" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">🔍 Сканировать чип</text>
+
+  <!-- Central Workspace: Table of appointments today (top part) -->
+  <rect x="335" y="150" width="1225" height="280" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="355" y="182" font-size="16" font-weight="700" fill="#0f172a">Расписание и приёмы на сегодня (17 ноября 2026 г.)</text>
+
+  <!-- Table Header -->
+  <rect x="355" y="200" width="1185" height="34" fill="#f1f5f9" rx="4"/>
+  <text x="370" y="222" font-size="12.5" font-weight="700" fill="#475569">Время</text>
+  <text x="440" y="222" font-size="12.5" font-weight="700" fill="#475569">Пациент (Вид, кличка)</text>
+  <text x="630" y="222" font-size="12.5" font-weight="700" fill="#475569">Владелец</text>
+  <text x="840" y="222" font-size="12.5" font-weight="700" fill="#475569">Врач-специалист</text>
+  <text x="1060" y="222" font-size="12.5" font-weight="700" fill="#475569">Основная услуга</text>
+  <text x="1280" y="222" font-size="12.5" font-weight="700" fill="#475569">Статус</text>
+  <text x="1440" y="222" font-size="12.5" font-weight="700" fill="#475569">Стоимость</text>
+
+  <!-- Row 1: Selected / In Progress -->
+  <rect x="355" y="240" width="1185" height="38" fill="#ccfbf1" rx="4" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="370" y="264" font-size="13" font-weight="700" fill="#0f766e">10:00</text>
+  <text x="440" y="264" font-size="13" font-weight="700" fill="#0f172a">Кот Барсик (Британец, 3 г.)</text>
+  <text x="630" y="264" font-size="13" fill="#334155">Иванова Е.С. (+7 916...)</text>
+  <text x="840" y="264" font-size="13" fill="#334155">Ноздровский М.А. (каб. 2)</text>
+  <text x="1060" y="264" font-size="13" fill="#334155">Первичный приём + УЗИ</text>
+  <rect x="1275" y="247" width="110" height="24" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+  <text x="1330" y="263" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">На приёме</text>
+  <text x="1440" y="264" font-size="13" font-weight="700" fill="#0f766e">4 250 ₽</text>
+
+  <!-- Row 2 -->
+  <rect x="355" y="285" width="1185" height="38" fill="#ffffff" rx="4"/>
+  <text x="370" y="309" font-size="13" fill="#334155">10:45</text>
+  <text x="440" y="309" font-size="13" fill="#0f172a">Собака Рекс (Немецкая овчарка)</text>
+  <text x="630" y="309" font-size="13" fill="#334155">Смирнов А.В.</text>
+  <text x="840" y="309" font-size="13" fill="#334155">Ковалёв С.И. (Хирург)</text>
+  <text x="1060" y="309" font-size="13" fill="#334155">Вакцинация Nobivac Rabies</text>
+  <rect x="1275" y="292" width="110" height="24" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+  <text x="1330" y="308" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Ожидает</text>
+  <text x="1440" y="309" font-size="13" fill="#334155">1 950 ₽</text>
+
+  <!-- Row 3 -->
+  <rect x="355" y="330" width="1185" height="38" fill="#f8fafc" rx="4"/>
+  <text x="370" y="354" font-size="13" fill="#334155">11:30</text>
+  <text x="440" y="354" font-size="13" fill="#0f172a">Кошка Муся (Шотландская)</text>
+  <text x="630" y="354" font-size="13" fill="#334155">Петрова М.Н.</text>
+  <text x="840" y="354" font-size="13" fill="#334155">Ноздровский М.А. (каб. 2)</text>
+  <text x="1060" y="354" font-size="13" fill="#334155">Повторный осмотр терапевта</text>
+  <rect x="1275" y="337" width="110" height="24" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1"/>
+  <text x="1330" y="353" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">Запланирован</text>
+  <text x="1440" y="354" font-size="13" fill="#334155">900 ₽</text>
+
+  <!-- Row 4 -->
+  <rect x="355" y="375" width="1185" height="38" fill="#ffffff" rx="4"/>
+  <text x="370" y="399" font-size="13" fill="#334155">09:15</text>
+  <text x="440" y="399" font-size="13" fill="#0f172a">Кролик Пушок</text>
+  <text x="630" y="399" font-size="13" fill="#334155">Фёдорова А.Д.</text>
+  <text x="840" y="399" font-size="13" fill="#334155">Ноздровский М.А. (каб. 2)</text>
+  <text x="1060" y="399" font-size="13" fill="#334155">Консультация ратолога</text>
+  <rect x="1275" y="382" width="110" height="24" rx="12" fill="#e0e7ff" stroke="#4338ca" stroke-width="1"/>
+  <text x="1330" y="398" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3730a3">Завершён</text>
+  <text x="1440" y="399" font-size="13" font-weight="700" fill="#16a34a">1 200 ₽ (Опл)</text>
+
+  <!-- Detailed Patient / Appointment Card (Bottom Part) -->
+  <rect x="335" y="445" width="1225" height="420" rx="10" fill="#f8fafc" stroke="#0f766e" stroke-width="1.8"/>
+  <rect x="335" y="445" width="1225" height="42" rx="10" fill="#0f766e"/>
+  <text x="355" y="472" font-size="16" font-weight="700" fill="#ffffff">Карточка электронного приёма № 1042 • Пациент: Кот Барсик (ЭМК-0482)</text>
+  <text x="1360" y="471" font-size="13" font-weight="700" fill="#ccfbf1">Врач: Ноздровский М.А.</text>
+
+  <!-- Left block of modal: Пациент и Анамнез -->
+  <rect x="355" y="500" width="380" height="350" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="370" y="525" font-size="14" font-weight="700" fill="#0f172a">Сведения о пациенте и анамнез:</text>
+  <text x="370" y="550" font-size="13" fill="#475569"><tspan font-weight="700" fill="#0f172a">Владелец:</tspan> Иванова Екатерина Сергеевна</text>
+  <text x="370" y="572" font-size="13" fill="#475569"><tspan font-weight="700" fill="#0f172a">Телефон:</tspan> +7 (916) 555-12-34</text>
+  <text x="370" y="594" font-size="13" fill="#475569"><tspan font-weight="700" fill="#0f172a">Вид / Порода:</tspan> Кот / Британская короткошерстная</text>
+  <text x="370" y="616" font-size="13" fill="#475569"><tspan font-weight="700" fill="#0f172a">Пол / Возраст:</tspan> Самец (кастрирован) / 3 года 2 мес.</text>
+  <text x="370" y="638" font-size="13" fill="#475569"><tspan font-weight="700" fill="#0f172a">Чип:</tspan> 643098100523456 (сканирован)</text>
+  <line x1="370" y1="655" x2="715" y2="655" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="370" y="678" font-size="13" font-weight="700" fill="#0f172a">Клинический осмотр:</text>
+  <text x="370" y="700" font-size="12.5" fill="#334155">Температура: 38.6 °C | ЧСС: 124 уд/мин | Вес: 4.25 кг</text>
+  <text x="370" y="722" font-size="12.5" fill="#334155">Слизистые розовые, умеренная болезненность в эпигастрии.</text>
+  <text x="370" y="744" font-size="13" font-weight="700" fill="#0f172a">Диагноз:</text>
+  <text x="370" y="766" font-size="13" font-weight="700" fill="#0f766e">Острый гастрит алиментарной этиологии (K29.1)</text>
+
+  <!-- Right block: Услуги, препараты и расчёт -->
+  <rect x="750" y="500" width="790" height="350" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="770" y="525" font-size="14" font-weight="700" fill="#0f172a">Оказанные услуги и списание препаратов:</text>
+
+  <!-- Services list -->
+  <rect x="770" y="540" width="750" height="30" fill="#f8fafc" rx="4"/>
+  <text x="780" y="560" font-size="13" fill="#0f172a">1. Первичный приём ветеринарного врача-терапевта</text>
+  <text x="1450" y="560" font-size="13" font-weight="700" fill="#0f172a">1 500 ₽</text>
+
+  <rect x="770" y="575" width="750" height="30" fill="#ffffff" rx="4"/>
+  <text x="780" y="595" font-size="13" fill="#0f172a">2. УЗИ органов брюшной полости обзорное</text>
+  <text x="1450" y="595" font-size="13" font-weight="700" fill="#0f172a">1 800 ₽</text>
+
+  <rect x="770" y="610" width="750" height="30" fill="#f8fafc" rx="4"/>
+  <text x="780" y="630" font-size="13" fill="#0f172a">3. Забор крови и общий клинический анализ (ОАК)</text>
+  <text x="1450" y="630" font-size="13" font-weight="700" fill="#0f172a">950 ₽</text>
+
+  <!-- Medications written off -->
+  <line x1="770" y1="650" x2="1520" y2="650" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="770" y="672" font-size="13" font-weight="700" fill="#0f172a">Списано со склада медикаментов:</text>
+  <text x="770" y="694" font-size="12.5" fill="#475569">• Спазмоветин р-р 2% (1 мл в/м) — сер. 0422, годен до 08.2027</text>
+  <text x="770" y="714" font-size="12.5" fill="#475569">• Шприц инъекционный 2 мл (1 шт.) — стерильно</text>
+
+  <!-- Total box -->
+  <rect x="770" y="735" width="750" height="46" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="790" y="764" font-size="16" font-weight="700" fill="#115e59">Итого к оплате за приём и процедуры:</text>
+  <text x="1430" y="764" font-size="20" font-weight="800" fill="#0f766e">4 250 ₽</text>
+
+  <!-- Bottom Buttons -->
+  <rect x="770" y="796" width="210" height="40" rx="6" fill="#0d9488"/>
+  <text x="875" y="821" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">💾 Сохранить в ЭМК</text>
+
+  <rect x="995" y="796" width="200" height="40" rx="6" fill="#0284c7"/>
+  <text x="1095" y="821" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">🖨 Печать выписки</text>
+
+  <rect x="1210" y="796" width="210" height="40" rx="6" fill="#16a34a"/>
+  <text x="1315" y="821" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">💳 Принять оплату</text>
+
+  <rect x="1435" y="796" width="85" height="40" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+  <text x="1477" y="821" text-anchor="middle" font-size="13.5" font-weight="600" fill="#475569">Закрыть</text>
+</svg>

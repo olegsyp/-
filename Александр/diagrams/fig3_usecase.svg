@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="920" viewBox="0 0 1520 920">
+  <rect width="1520" height="920" fill="#ffffff"/>
+  <defs>
+    <marker id="open-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 1 2 L 10 6 L 1 10" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+    </marker>
+  </defs>
+  <rect x="215" y="30" width="1090" height="860" rx="6" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2.4"/>
+  <text x="760" y="65" font-family="DejaVu Sans" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">System: ИС формирования отчётных документов («ОтчётКонтур»)</text>
+  <circle cx="105" cy="190" r="16" fill="#e0f2fe" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="105" y1="206" x2="105" y2="246" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="83" y1="220" x2="127" y2="220" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="105" y1="246" x2="87" y2="278" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="105" y1="246" x2="123" y2="278" stroke="#0f172a" stroke-width="2.2"/>
+  <text x="105" y="300" font-family="DejaVu Sans" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">Специалист</text>
+  <text x="105" y="318" font-family="DejaVu Sans" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">по отчётности</text>
+  <circle cx="105" cy="630" r="16" fill="#e0f2fe" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="105" y1="646" x2="105" y2="686" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="83" y1="660" x2="127" y2="660" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="105" y1="686" x2="87" y2="718" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="105" y1="686" x2="123" y2="718" stroke="#0f172a" stroke-width="2.2"/>
+  <text x="105" y="740" font-family="DejaVu Sans" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">Администратор ИС</text>
+  <circle cx="1415" cy="190" r="16" fill="#e0f2fe" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="1415" y1="206" x2="1415" y2="246" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="1393" y1="220" x2="1437" y2="220" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="1415" y1="246" x2="1397" y2="278" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="1415" y1="246" x2="1433" y2="278" stroke="#0f172a" stroke-width="2.2"/>
+  <text x="1415" y="300" font-family="DejaVu Sans" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">Главный</text>
+  <text x="1415" y="318" font-family="DejaVu Sans" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">бухгалтер</text>
+  <circle cx="1415" cy="630" r="16" fill="#e0f2fe" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="1415" y1="646" x2="1415" y2="686" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="1393" y1="660" x2="1437" y2="660" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="1415" y1="686" x2="1397" y2="718" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="1415" y1="686" x2="1433" y2="718" stroke="#0f172a" stroke-width="2.2"/>
+  <text x="1415" y="740" font-family="DejaVu Sans" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">Руководитель</text>
+  <text x="1415" y="758" font-family="DejaVu Sans" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">подразделения</text>
+  <ellipse cx="405" cy="125" rx="145" ry="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/>
+  <text x="405" y="121" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">Выбор шаблона</text>
+  <text x="405" y="139" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">и отчётного периода</text>
+  <ellipse cx="405" cy="225" rx="145" ry="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/>
+  <text x="405" y="221" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">Формирование</text>
+  <text x="405" y="239" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">проекта отчёта</text>
+  <ellipse cx="405" cy="330" rx="145" ry="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/>
+  <text x="405" y="326" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">Экспорт отчёта</text>
+  <text x="405" y="344" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">(PDF / XLSX / XML)</text>
+  <ellipse cx="405" cy="435" rx="145" ry="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/>
+  <text x="405" y="431" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">Передача отчёта</text>
+  <text x="405" y="449" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">в электронный архив</text>
+  <ellipse cx="405" cy="580" rx="145" ry="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/>
+  <text x="405" y="576" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">Управление шаблонами</text>
+  <text x="405" y="594" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">отчётных документов</text>
+  <ellipse cx="405" cy="690" rx="145" ry="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/>
+  <text x="405" y="686" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">Настройка источников</text>
+  <text x="405" y="704" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">и интеграций</text>
+  <ellipse cx="405" cy="800" rx="145" ry="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/>
+  <text x="405" y="796" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">Управление правами</text>
+  <text x="405" y="814" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">доступа и аудит</text>
+  <ellipse cx="760" cy="165" rx="140" ry="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/>
+  <text x="760" y="161" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">Сбор и загрузка</text>
+  <text x="760" y="179" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">первичных данных</text>
+  <ellipse cx="760" cy="275" rx="140" ry="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/>
+  <text x="760" y="271" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">Проверка контрольных</text>
+  <text x="760" y="289" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">соотношений</text>
+  <ellipse cx="760" cy="435" rx="140" ry="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/>
+  <text x="760" y="431" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">Фиксация замечаний</text>
+  <text x="760" y="449" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">и возврат на доработку</text>
+  <ellipse cx="1115" cy="140" rx="145" ry="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/>
+  <text x="1115" y="136" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">Проверка и согласование</text>
+  <text x="1115" y="154" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">отчёта</text>
+  <ellipse cx="1115" cy="255" rx="145" ry="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/>
+  <text x="1115" y="251" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">Утверждение и</text>
+  <text x="1115" y="269" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">подписание ЭП</text>
+  <ellipse cx="1115" cy="560" rx="145" ry="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/>
+  <text x="1115" y="556" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">Предоставление данных</text>
+  <text x="1115" y="574" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">подразделения</text>
+  <ellipse cx="1115" cy="690" rx="145" ry="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/>
+  <text x="1115" y="686" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">Просмотр сводных</text>
+  <text x="1115" y="704" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">показателей</text>
+  <line x1="135" y1="200" x2="260" y2="125" stroke="#1e293b" stroke-width="2"/>
+  <line x1="135" y1="215" x2="260" y2="225" stroke="#1e293b" stroke-width="2"/>
+  <line x1="135" y1="230" x2="260" y2="330" stroke="#1e293b" stroke-width="2"/>
+  <line x1="135" y1="245" x2="260" y2="435" stroke="#1e293b" stroke-width="2"/>
+  <line x1="135" y1="640" x2="260" y2="580" stroke="#1e293b" stroke-width="2"/>
+  <line x1="135" y1="660" x2="260" y2="690" stroke="#1e293b" stroke-width="2"/>
+  <line x1="135" y1="680" x2="260" y2="800" stroke="#1e293b" stroke-width="2"/>
+  <line x1="1385" y1="200" x2="1260" y2="140" stroke="#1e293b" stroke-width="2"/>
+  <line x1="1385" y1="220" x2="1260" y2="255" stroke="#1e293b" stroke-width="2"/>
+  <line x1="1385" y1="250" x2="1260" y2="690" stroke="#1e293b" stroke-width="2"/>
+  <line x1="1385" y1="645" x2="1260" y2="560" stroke="#1e293b" stroke-width="2"/>
+  <line x1="1385" y1="670" x2="1260" y2="690" stroke="#1e293b" stroke-width="2"/>
+  <line x1="545" y1="210" x2="625" y2="178" stroke="#1e293b" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#open-arrow)"/>
+  <text x="580" y="180" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
+  <line x1="545" y1="238" x2="625" y2="266" stroke="#1e293b" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#open-arrow)"/>
+  <text x="580" y="270" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
+  <line x1="405" y1="401" x2="405" y2="364" stroke="#1e293b" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#open-arrow)"/>
+  <text x="460" y="386" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">&lt;&lt;extend&gt;&gt;</text>
+  <line x1="835" y1="405" x2="1030" y2="170" stroke="#1e293b" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#open-arrow)"/>
+  <text x="965" y="305" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">&lt;&lt;extend&gt;&gt;</text>
+  <line x1="1115" y1="221" x2="1115" y2="174" stroke="#1e293b" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#open-arrow)"/>
+  <text x="1172" y="202" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
+  <line x1="1035" y1="530" x2="825" y2="198" stroke="#1e293b" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#open-arrow)"/>
+  <text x="900" y="380" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
+</svg>

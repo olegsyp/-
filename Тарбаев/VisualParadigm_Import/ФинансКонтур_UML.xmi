@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.0">
+  <uml:Model xmi:id="Model_FinansKontur" name="АБС ФинансКонтур">
+    <packagedElement xmi:type="uml:Package" xmi:id="Pkg_UseCase" name="UseCase_Model">
+      <packagedElement xmi:type="uml:Actor" xmi:id="Act_Client" name="Контрагент (Клиент)"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="Act_Operator" name="Операционист РКО"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="Act_Inspector" name="Инспектор финмониторинга (115-ФЗ)"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="Act_ChiefAcc" name="Главный бухгалтер"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_1" name="Просмотр остатков и выписок"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_2" name="Подача платёжного поручения"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_3" name="Подписание ЭЦП"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_4" name="Регистрация контрагента"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_5" name="Открытие расчётного счёта"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_6" name="Приём и обработка платёжного поручения"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_7" name="Мониторинг операций по 115-ФЗ"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_8" name="Блокировка подозрительного ПП"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_9" name="Утверждение бухгалтерских проводок"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_10" name="Закрытие операционного дня"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="Pkg_Classes" name="Domain_Classes">
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Filial" name="Филиал">
+        <ownedAttribute xmi:id="A_F1" name="id_filiala: int"/>
+        <ownedAttribute xmi:id="A_F2" name="kod_bic: String"/>
+        <ownedAttribute xmi:id="A_F3" name="nazvanie: String"/>
+        <ownedOperation xmi:id="O_F1" name="otkrytSchet"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Role" name="Роль_и_право">
+        <ownedAttribute xmi:id="A_R1" name="id_roli: int"/>
+        <ownedAttribute xmi:id="A_R2" name="nazvanie_roli: String"/>
+        <ownedAttribute xmi:id="A_R3" name="limit_operacii: Decimal"/>
+        <ownedOperation xmi:id="O_R1" name="proveritPravo"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Operator" name="Операционист">
+        <ownedAttribute xmi:id="A_O1" name="id_operacionista: int"/>
+        <ownedAttribute xmi:id="A_O2" name="fio: String"/>
+        <ownedAttribute xmi:id="A_O3" name="tabelnyi_nomer: String"/>
+        <ownedOperation xmi:id="O_O1" name="prinyatPoruchenie"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Counterparty" name="Контрагент">
+        <ownedAttribute xmi:id="A_C1" name="id_kontragenta: int"/>
+        <ownedAttribute xmi:id="A_C2" name="naimenovanie: String"/>
+        <ownedAttribute xmi:id="A_C3" name="inn: String"/>
+        <ownedOperation xmi:id="O_C1" name="zaregistrirovat"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Account" name="Расчётный_счёт">
+        <ownedAttribute xmi:id="A_S1" name="id_scheta: int"/>
+        <ownedAttribute xmi:id="A_S2" name="nomer_scheta: String"/>
+        <ownedAttribute xmi:id="A_S3" name="balans: Decimal"/>
+        <ownedOperation xmi:id="O_S1" name="spisatSredstva"/>
+        <ownedOperation xmi:id="O_S2" name="zachislit"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Payment" name="Платёжное_поручение">
+        <ownedAttribute xmi:id="A_P1" name="id_porucheniya: int"/>
+        <ownedAttribute xmi:id="A_P2" name="nomer_dokumenta: String"/>
+        <ownedAttribute xmi:id="A_P3" name="summa: Decimal"/>
+        <ownedOperation xmi:id="O_P1" name="validirovatRekvizity"/>
+        <ownedOperation xmi:id="O_P2" name="ispolnit"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Ledger" name="Бухгалтерская_проводка">
+        <ownedAttribute xmi:id="A_L1" name="id_provodki: int"/>
+        <ownedAttribute xmi:id="A_L2" name="schet_debeta: String"/>
+        <ownedAttribute xmi:id="A_L3" name="schet_kredita: String"/>
+        <ownedOperation xmi:id="O_L1" name="provesti"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Finmon" name="Журнал_финмониторинга">
+        <ownedAttribute xmi:id="A_M1" name="id_zapisi: int"/>
+        <ownedAttribute xmi:id="A_M2" name="kod_115fz: String"/>
+        <ownedAttribute xmi:id="A_M3" name="reshenie: String"/>
+      </packagedElement>
+    </packagedElement>
+  </uml:Model>
+</xmi:XMI>

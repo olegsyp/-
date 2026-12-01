@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="920" viewBox="0 0 1520 920" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="open_arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#1f2937" stroke-width="1.6"/>
+    </marker>
+  </defs>  <rect width="1520" height="920" fill="#ffffff"/>
+<rect x="210" y="30" width="1100" height="860" rx="8" fill="#f8fafc" stroke="#1e3a8a" stroke-width="2.4"/>
+  <text x="760" y="62" text-anchor="middle" font-size="19" font-weight="700" fill="#111827">System: ИС «Бронирование туров в туристическом агентстве»</text>
+  <circle cx="105" cy="151" r="16" fill="#eff6ff" stroke="#111827" stroke-width="2.2"/><line x1="105" y1="167" x2="105" y2="205" stroke="#111827" stroke-width="2.2"/><line x1="83" y1="181" x2="127" y2="181" stroke="#111827" stroke-width="2.2"/><line x1="105" y1="205" x2="87" y2="235" stroke="#111827" stroke-width="2.2"/><line x1="105" y1="205" x2="123" y2="235" stroke="#111827" stroke-width="2.2"/><text x="105" y="257" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">Директор</text>
+  <circle cx="105" cy="606" r="16" fill="#eff6ff" stroke="#111827" stroke-width="2.2"/><line x1="105" y1="622" x2="105" y2="660" stroke="#111827" stroke-width="2.2"/><line x1="83" y1="636" x2="127" y2="636" stroke="#111827" stroke-width="2.2"/><line x1="105" y1="660" x2="87" y2="690" stroke="#111827" stroke-width="2.2"/><line x1="105" y1="660" x2="123" y2="690" stroke="#111827" stroke-width="2.2"/><text x="105" y="712" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">Менеджер</text><text x="105" y="731" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">по бронированию</text>
+  <circle cx="1415" cy="166" r="16" fill="#eff6ff" stroke="#111827" stroke-width="2.2"/><line x1="1415" y1="182" x2="1415" y2="220" stroke="#111827" stroke-width="2.2"/><line x1="1393" y1="196" x2="1437" y2="196" stroke="#111827" stroke-width="2.2"/><line x1="1415" y1="220" x2="1397" y2="250" stroke="#111827" stroke-width="2.2"/><line x1="1415" y1="220" x2="1433" y2="250" stroke="#111827" stroke-width="2.2"/><text x="1415" y="272" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">Клиент</text><text x="1415" y="291" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">(Турист)</text>
+  <circle cx="1415" cy="621" r="16" fill="#eff6ff" stroke="#111827" stroke-width="2.2"/><line x1="1415" y1="637" x2="1415" y2="675" stroke="#111827" stroke-width="2.2"/><line x1="1393" y1="651" x2="1437" y2="651" stroke="#111827" stroke-width="2.2"/><line x1="1415" y1="675" x2="1397" y2="705" stroke="#111827" stroke-width="2.2"/><line x1="1415" y1="675" x2="1433" y2="705" stroke="#111827" stroke-width="2.2"/><text x="1415" y="727" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">Специалист</text><text x="1415" y="746" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">по визам</text>
+  <ellipse cx="395" cy="125" rx="145" ry="36" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/><text x="395" y="121" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">Управление базой туров</text><text x="395" y="140" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">и комиссиями</text>
+  <ellipse cx="395" cy="220" rx="145" ry="36" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/><text x="395" y="216" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">Контроль финансовых</text><text x="395" y="235" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">отчётов</text>
+  <ellipse cx="395" cy="315" rx="145" ry="36" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/><text x="395" y="311" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">Анализ продаж и спроса</text><text x="395" y="330" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">по направлениям</text>
+  <ellipse cx="395" cy="480" rx="150" ry="36" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/><text x="395" y="476" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">Регистрация клиента и</text><text x="395" y="495" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">паспортных данных</text>
+  <ellipse cx="395" cy="585" rx="150" ry="36" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/><text x="395" y="581" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">Оформление бронирования</text><text x="395" y="600" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">и договора</text>
+  <ellipse cx="395" cy="695" rx="150" ry="36" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/><text x="395" y="691" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">Приём оплаты и</text><text x="395" y="710" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">выдача чека</text>
+  <ellipse cx="395" cy="800" rx="150" ry="36" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/><text x="395" y="796" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">Формирование сменного</text><text x="395" y="815" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">отчёта</text>
+  <ellipse cx="780" cy="585" rx="130" ry="34" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/><text x="780" y="581" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">Изменение / отмена</text><text x="780" y="600" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">бронирования</text>
+  <ellipse cx="1130" cy="130" rx="140" ry="36" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/><text x="1130" y="126" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">Просмотр каталога</text><text x="1130" y="145" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">туров и акций</text>
+  <ellipse cx="1130" cy="245" rx="140" ry="36" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/><text x="1130" y="241" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">Заявка на бронирование</text><text x="1130" y="260" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">тура</text>
+  <ellipse cx="725" cy="245" rx="140" ry="35" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/><text x="725" y="241" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">Безналичная оплата</text><text x="725" y="260" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">бронирования</text>
+  <ellipse cx="1130" cy="355" rx="140" ry="36" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/><text x="1130" y="351" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">Получение электронного</text><text x="1130" y="370" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">ваучера и полиса</text>
+  <ellipse cx="1130" cy="565" rx="140" ry="36" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/><text x="1130" y="561" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">Оформление визы и</text><text x="1130" y="580" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">медстраховки</text>
+  <ellipse cx="765" cy="705" rx="145" ry="36" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/><text x="765" y="701" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">Проверка загранпаспорта</text><text x="765" y="720" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">и визовых требований</text>
+  <ellipse cx="1130" cy="700" rx="140" ry="36" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/><text x="1130" y="696" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">Подготовка ваучера</text><text x="1130" y="715" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">и билетов</text>
+  <ellipse cx="1130" cy="810" rx="140" ry="36" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/><text x="1130" y="806" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">Фиксация статуса</text><text x="1130" y="825" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">выдачи документов</text>
+  <line x1="127" y1="178" x2="255" y2="125" stroke="#1f2937" stroke-width="1.8"/>
+  <line x1="127" y1="195" x2="250" y2="220" stroke="#1f2937" stroke-width="1.8"/>
+  <line x1="127" y1="212" x2="255" y2="315" stroke="#1f2937" stroke-width="1.8"/>
+  <line x1="127" y1="625" x2="250" y2="480" stroke="#1f2937" stroke-width="1.8"/>
+  <line x1="127" y1="645" x2="245" y2="585" stroke="#1f2937" stroke-width="1.8"/>
+  <line x1="127" y1="660" x2="245" y2="695" stroke="#1f2937" stroke-width="1.8"/>
+  <line x1="127" y1="680" x2="250" y2="800" stroke="#1f2937" stroke-width="1.8"/>
+  <line x1="1393" y1="192" x2="1265" y2="130" stroke="#1f2937" stroke-width="1.8"/>
+  <line x1="1393" y1="210" x2="1270" y2="245" stroke="#1f2937" stroke-width="1.8"/>
+  <line x1="1393" y1="232" x2="1265" y2="355" stroke="#1f2937" stroke-width="1.8"/>
+  <line x1="1393" y1="645" x2="1265" y2="565" stroke="#1f2937" stroke-width="1.8"/>
+  <line x1="1393" y1="665" x2="1270" y2="700" stroke="#1f2937" stroke-width="1.8"/>
+  <line x1="1393" y1="685" x2="1265" y2="810" stroke="#1f2937" stroke-width="1.8"/>
+  <line x1="1130" y1="209" x2="1130" y2="168" stroke="#1f2937" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#open_arrow)"/>
+  <text x="1142" y="193" text-anchor="start" font-size="13" font-weight="600" fill="#1e2937">&lt;&lt;include&gt;&gt;</text>
+  <line x1="865" y1="245" x2="987" y2="245" stroke="#1f2937" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#open_arrow)"/>
+  <text x="926" y="234" text-anchor="middle" font-size="13" font-weight="600" fill="#1e2937">&lt;&lt;extend&gt;&gt;</text>
+  <line x1="395" y1="621" x2="395" y2="657" stroke="#1f2937" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#open_arrow)"/>
+  <text x="407" y="643" text-anchor="start" font-size="13" font-weight="600" fill="#1e2937">&lt;&lt;include&gt;&gt;</text>
+  <line x1="650" y1="585" x2="548" y2="585" stroke="#1f2937" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#open_arrow)"/>
+  <text x="599" y="574" text-anchor="middle" font-size="13" font-weight="600" fill="#1e2937">&lt;&lt;extend&gt;&gt;</text>
+  <line x1="1005" y1="585" x2="868" y2="675" stroke="#1f2937" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#open_arrow)"/>
+  <text x="925" y="618" text-anchor="middle" font-size="13" font-weight="600" fill="#1e2937">&lt;&lt;include&gt;&gt;</text>
+  <line x1="1130" y1="774" x2="1130" y2="738" stroke="#1f2937" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#open_arrow)"/>
+  <text x="1142" y="760" text-anchor="start" font-size="13" font-weight="600" fill="#1e2937">&lt;&lt;extend&gt;&gt;</text>
+</svg>

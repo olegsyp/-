@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  id="Defs_TrainTickets"
+                  targetNamespace="http://rggu.ru/bpmn/train_tickets">
+
+  <bpmn:collaboration id="Collab_TrainTickets">
+    <bpmn:participant id="Part_Passenger" name="Пассажир" processRef="Proc_Passenger"/>
+    <bpmn:participant id="Part_TicketCenter" name="Билетный центр ЖД вокзала" processRef="Proc_TicketCenter"/>
+    <bpmn:messageFlow id="MF_SearchReq" name="Запрос на подбор рейса" sourceRef="Part_Passenger" targetRef="Evt_PassengerArrive"/>
+    <bpmn:messageFlow id="MF_TicketIssued" name="Билет и кассовый чек" sourceRef="Task_IssueTicket" targetRef="Part_Passenger"/>
+    <bpmn:messageFlow id="MF_RefundReq" name="Заявление на возврат" sourceRef="Part_Passenger" targetRef="Evt_RefundReq"/>
+    <bpmn:messageFlow id="MF_RefundReceipt" name="Квитанция возврата и средства" sourceRef="Task_ProcessRefund" targetRef="Part_Passenger"/>
+    <bpmn:messageFlow id="MF_BoardingCheck" name="Предъявление билета и паспорта" sourceRef="Part_Passenger" targetRef="Evt_BoardingApproach"/>
+    <bpmn:messageFlow id="MF_BoardingAllow" name="Посадочный допуск в вагон" sourceRef="Task_AuthorizeBoarding" targetRef="Part_Passenger"/>
+  </bpmn:collaboration>
+
+  <bpmn:process id="Proc_Passenger" isExecutable="false"/>
+
+  <bpmn:process id="Proc_TicketCenter" isExecutable="true">
+    <bpmn:laneSet id="LaneSet_TicketCenter">
+      <bpmn:lane id="Lane_Director" name="Начальник билетного центра">
+        <bpmn:flowNodeRef>Evt_ShiftStart</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ApproveTariffs</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AnalyzeOccupancy</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ApproveReports</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Evt_ShiftEnd</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Cashier" name="Билетный кассир">
+        <bpmn:flowNodeRef>Task_OpenCashShift</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Evt_PassengerArrive</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SearchTrips</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gw_SeatsAvailable</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_OfferAlternatives</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SelectSeatDoc</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AcceptPayment</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_IssueTicket</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Evt_RefundReq</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ProcessRefund</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Evt_EndOfShiftTimer</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ShiftReport</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_BoardingController" name="Контролёр посадки">
+        <bpmn:flowNodeRef>Evt_BoardingApproach</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_CheckIdentity</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ScanBarcode</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gw_TicketValid</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AuthorizeBoarding</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_RejectBoarding</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Evt_BoardingEnd</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+
+    <bpmn:dataObject id="DO_Schedule" name="Расписание рейсов и тарифы"/>
+    <bpmn:dataObjectReference id="DOR_Schedule" name="Расписание рейсов и тарифы" dataObjectRef="DO_Schedule"/>
+    <bpmn:dataObject id="DO_DailyReport" name="Суточный финансовый отчёт"/>
+    <bpmn:dataObjectReference id="DOR_DailyReport" name="Суточный финансовый отчёт" dataObjectRef="DO_DailyReport"/>
+
+    <!-- Lane Director Nodes -->
+    <bpmn:startEvent id="Evt_ShiftStart" name="Начало смены">
+      <bpmn:outgoing>SF_Dir_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Task_ApproveTariffs" name="Утверждение расписания и тарифов на смену">
+      <bpmn:incoming>SF_Dir_1</bpmn:incoming>
+      <bpmn:outgoing>SF_Dir_2</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_Schedule">
+        <bpmn:targetRef>DOR_Schedule</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_AnalyzeOccupancy" name="Анализ пассажиропотока и выручки за сутки">
+      <bpmn:incoming>SF_Cash_Rep</bpmn:incoming>
+      <bpmn:outgoing>SF_Dir_3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_ApproveReports" name="Утверждение суточного финансового отчёта">
+      <bpmn:incoming>SF_Dir_3</bpmn:incoming>
+      <bpmn:outgoing>SF_Dir_4</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_Report">
+        <bpmn:targetRef>DOR_DailyReport</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:userTask>
+    <bpmn:endEvent id="Evt_ShiftEnd" name="Смена закрыта">
+      <bpmn:incoming>SF_Dir_4</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <!-- Lane Cashier Nodes -->
+    <bpmn:userTask id="Task_OpenCashShift" name="Открытие кассовой смены в терминале">
+      <bpmn:incoming>SF_Dir_2</bpmn:incoming>
+      <bpmn:outgoing>SF_Cash_Ready</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:intermediateCatchEvent id="Evt_PassengerArrive" name="Обращение пассажира в кассу">
+      <bpmn:incoming>SF_Cash_Ready</bpmn:incoming>
+      <bpmn:incoming>SF_Alt_Return</bpmn:incoming>
+      <bpmn:outgoing>SF_Cash_1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_PassArrive"/>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:serviceTask id="Task_SearchTrips" name="Поиск рейсов и свободных мест в ИС">
+      <bpmn:incoming>SF_Cash_1</bpmn:incoming>
+      <bpmn:outgoing>SF_Cash_2</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gw_SeatsAvailable" name="Места в наличии?">
+      <bpmn:incoming>SF_Cash_2</bpmn:incoming>
+      <bpmn:outgoing>SF_Seats_Yes</bpmn:outgoing>
+      <bpmn:outgoing>SF_Seats_No</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_OfferAlternatives" name="Предложение альтернативных дат / поездов">
+      <bpmn:incoming>SF_Seats_No</bpmn:incoming>
+      <bpmn:outgoing>SF_Alt_Return</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_SelectSeatDoc" name="Выбор вагона, места и ввод данных паспорта">
+      <bpmn:incoming>SF_Seats_Yes</bpmn:incoming>
+      <bpmn:outgoing>SF_Cash_3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_AcceptPayment" name="Приём оплаты и фискализация чека в ИС">
+      <bpmn:incoming>SF_Cash_3</bpmn:incoming>
+      <bpmn:outgoing>SF_Cash_4</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Task_IssueTicket" name="Печать проездного документа (билета)">
+      <bpmn:incoming>SF_Cash_4</bpmn:incoming>
+      <bpmn:outgoing>SF_Cash_Done</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <!-- Refund Process -->
+    <bpmn:intermediateCatchEvent id="Evt_RefundReq" name="Запрос возврата билета">
+      <bpmn:outgoing>SF_Ref_1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_Refund"/>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:serviceTask id="Task_ProcessRefund" name="Расчёт удержания и возврат средств в ИС">
+      <bpmn:incoming>SF_Ref_1</bpmn:incoming>
+      <bpmn:outgoing>SF_Ref_Done</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <!-- Cashier End Shift -->
+    <bpmn:intermediateCatchEvent id="Evt_EndOfShiftTimer" name="Конец рабочей смены">
+      <bpmn:outgoing>SF_Timer_1</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TED_EndShift"/>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:userTask id="Task_ShiftReport" name="Закрытие смены и печать Z-отчёта">
+      <bpmn:incoming>SF_Timer_1</bpmn:incoming>
+      <bpmn:incoming>SF_Cash_Done</bpmn:incoming>
+      <bpmn:incoming>SF_Ref_Done</bpmn:incoming>
+      <bpmn:outgoing>SF_Cash_Rep</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <!-- Lane Boarding Controller Nodes -->
+    <bpmn:intermediateCatchEvent id="Evt_BoardingApproach" name="Пассажир подошёл к вагону">
+      <bpmn:outgoing>SF_Brd_1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_Boarding"/>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:userTask id="Task_CheckIdentity" name="Сверка удостоверения личности">
+      <bpmn:incoming>SF_Brd_1</bpmn:incoming>
+      <bpmn:outgoing>SF_Brd_2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_ScanBarcode" name="Сканирование штрихкода билета терминалом">
+      <bpmn:incoming>SF_Brd_2</bpmn:incoming>
+      <bpmn:outgoing>SF_Brd_3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gw_TicketValid" name="Билет действителен?">
+      <bpmn:incoming>SF_Brd_3</bpmn:incoming>
+      <bpmn:outgoing>SF_Valid_Yes</bpmn:outgoing>
+      <bpmn:outgoing>SF_Valid_No</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Task_AuthorizeBoarding" name="Фиксация посадки в ИС и допуск в вагон">
+      <bpmn:incoming>SF_Valid_Yes</bpmn:incoming>
+      <bpmn:outgoing>SF_Brd_OK</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Task_RejectBoarding" name="Отказ в посадке и составление акта">
+      <bpmn:incoming>SF_Valid_No</bpmn:incoming>
+      <bpmn:outgoing>SF_Brd_Reject</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="Evt_BoardingEnd" name="Посадка завершена">
+      <bpmn:incoming>SF_Brd_OK</bpmn:incoming>
+      <bpmn:incoming>SF_Brd_Reject</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <!-- Sequence Flows -->
+    <bpmn:sequenceFlow id="SF_Dir_1" sourceRef="Evt_ShiftStart" targetRef="Task_ApproveTariffs"/>
+    <bpmn:sequenceFlow id="SF_Dir_2" sourceRef="Task_ApproveTariffs" targetRef="Task_OpenCashShift"/>
+    <bpmn:sequenceFlow id="SF_Cash_Ready" sourceRef="Task_OpenCashShift" targetRef="Evt_PassengerArrive"/>
+    <bpmn:sequenceFlow id="SF_Cash_1" sourceRef="Evt_PassengerArrive" targetRef="Task_SearchTrips"/>
+    <bpmn:sequenceFlow id="SF_Cash_2" sourceRef="Task_SearchTrips" targetRef="Gw_SeatsAvailable"/>
+    <bpmn:sequenceFlow id="SF_Seats_Yes" name="Да" sourceRef="Gw_SeatsAvailable" targetRef="Task_SelectSeatDoc"/>
+    <bpmn:sequenceFlow id="SF_Seats_No" name="Нет" sourceRef="Gw_SeatsAvailable" targetRef="Task_OfferAlternatives"/>
+    <bpmn:sequenceFlow id="SF_Alt_Return" sourceRef="Task_OfferAlternatives" targetRef="Evt_PassengerArrive"/>
+    <bpmn:sequenceFlow id="SF_Cash_3" sourceRef="Task_SelectSeatDoc" targetRef="Task_AcceptPayment"/>
+    <bpmn:sequenceFlow id="SF_Cash_4" sourceRef="Task_AcceptPayment" targetRef="Task_IssueTicket"/>
+    <bpmn:sequenceFlow id="SF_Cash_Done" sourceRef="Task_IssueTicket" targetRef="Task_ShiftReport"/>
+
+    <bpmn:sequenceFlow id="SF_Ref_1" sourceRef="Evt_RefundReq" targetRef="Task_ProcessRefund"/>
+    <bpmn:sequenceFlow id="SF_Ref_Done" sourceRef="Task_ProcessRefund" targetRef="Task_ShiftReport"/>
+
+    <bpmn:sequenceFlow id="SF_Timer_1" sourceRef="Evt_EndOfShiftTimer" targetRef="Task_ShiftReport"/>
+    <bpmn:sequenceFlow id="SF_Cash_Rep" sourceRef="Task_ShiftReport" targetRef="Task_AnalyzeOccupancy"/>
+    <bpmn:sequenceFlow id="SF_Dir_3" sourceRef="Task_AnalyzeOccupancy" targetRef="Task_ApproveReports"/>
+    <bpmn:sequenceFlow id="SF_Dir_4" sourceRef="Task_ApproveReports" targetRef="Evt_ShiftEnd"/>
+
+    <bpmn:sequenceFlow id="SF_Brd_1" sourceRef="Evt_BoardingApproach" targetRef="Task_CheckIdentity"/>
+    <bpmn:sequenceFlow id="SF_Brd_2" sourceRef="Task_CheckIdentity" targetRef="Task_ScanBarcode"/>
+    <bpmn:sequenceFlow id="SF_Brd_3" sourceRef="Task_ScanBarcode" targetRef="Gw_TicketValid"/>
+    <bpmn:sequenceFlow id="SF_Valid_Yes" name="Да" sourceRef="Gw_TicketValid" targetRef="Task_AuthorizeBoarding"/>
+    <bpmn:sequenceFlow id="SF_Valid_No" name="Нет" sourceRef="Gw_TicketValid" targetRef="Task_RejectBoarding"/>
+    <bpmn:sequenceFlow id="SF_Brd_OK" sourceRef="Task_AuthorizeBoarding" targetRef="Evt_BoardingEnd"/>
+    <bpmn:sequenceFlow id="SF_Brd_Reject" sourceRef="Task_RejectBoarding" targetRef="Evt_BoardingEnd"/>
+  </bpmn:process>
+
+  <bpmndi:BPMNDiagram id="Diag_TrainTickets">
+    <bpmndi:BPMNPlane id="Plane_TrainTickets" bpmnElement="Collab_TrainTickets">
+      <!-- Pools & Lanes -->
+      <bpmndi:BPMNShape id="Shape_Part_Passenger" bpmnElement="Part_Passenger" isHorizontal="true">
+        <dc:Bounds x="20" y="20" width="2550" height="60"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Part_TicketCenter" bpmnElement="Part_TicketCenter" isHorizontal="true">
+        <dc:Bounds x="20" y="110" width="2550" height="700"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Director" bpmnElement="Lane_Director" isHorizontal="true">
+        <dc:Bounds x="50" y="110" width="2520" height="180"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Cashier" bpmnElement="Lane_Cashier" isHorizontal="true">
+        <dc:Bounds x="50" y="290" width="2520" height="260"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Boarding" bpmnElement="Lane_BoardingController" isHorizontal="true">
+        <dc:Bounds x="50" y="550" width="2520" height="260"/>
+      </bpmndi:BPMNShape>
+
+      <!-- Lane Director Shapes -->
+      <bpmndi:BPMNShape id="S_Evt_ShiftStart" bpmnElement="Evt_ShiftStart"><dc:Bounds x="120" y="180" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_ApproveTariffs" bpmnElement="Task_ApproveTariffs"><dc:Bounds x="210" y="160" width="200" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_AnalyzeOccupancy" bpmnElement="Task_AnalyzeOccupancy"><dc:Bounds x="1980" y="160" width="190" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_ApproveReports" bpmnElement="Task_ApproveReports"><dc:Bounds x="2220" y="160" width="190" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Evt_ShiftEnd" bpmnElement="Evt_ShiftEnd"><dc:Bounds x="2470" y="180" width="36" height="36"/></bpmndi:BPMNShape>
+
+      <!-- Lane Cashier Shapes -->
+      <bpmndi:BPMNShape id="S_Task_OpenCashShift" bpmnElement="Task_OpenCashShift"><dc:Bounds x="210" y="370" width="200" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Evt_PassengerArrive" bpmnElement="Evt_PassengerArrive"><dc:Bounds x="470" y="390" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_SearchTrips" bpmnElement="Task_SearchTrips"><dc:Bounds x="560" y="370" width="180" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Gw_SeatsAvailable" bpmnElement="Gw_SeatsAvailable" isMarkerVisible="true"><dc:Bounds x="790" y="382" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_OfferAlternatives" bpmnElement="Task_OfferAlternatives"><dc:Bounds x="720" y="460" width="190" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_SelectSeatDoc" bpmnElement="Task_SelectSeatDoc"><dc:Bounds x="900" y="370" width="190" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_AcceptPayment" bpmnElement="Task_AcceptPayment"><dc:Bounds x="1140" y="370" width="190" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_IssueTicket" bpmnElement="Task_IssueTicket"><dc:Bounds x="1380" y="370" width="190" height="75"/></bpmndi:BPMNShape>
+      
+      <bpmndi:BPMNShape id="S_Evt_RefundReq" bpmnElement="Evt_RefundReq"><dc:Bounds x="1320" y="475" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_ProcessRefund" bpmnElement="Task_ProcessRefund"><dc:Bounds x="1410" y="455" width="190" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Evt_EndOfShiftTimer" bpmnElement="Evt_EndOfShiftTimer"><dc:Bounds x="1650" y="330" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_ShiftReport" bpmnElement="Task_ShiftReport"><dc:Bounds x="1740" y="370" width="180" height="75"/></bpmndi:BPMNShape>
+
+      <!-- Lane Boarding Shapes -->
+      <bpmndi:BPMNShape id="S_Evt_BoardingApproach" bpmnElement="Evt_BoardingApproach"><dc:Bounds x="140" y="660" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_CheckIdentity" bpmnElement="Task_CheckIdentity"><dc:Bounds x="230" y="640" width="190" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_ScanBarcode" bpmnElement="Task_ScanBarcode"><dc:Bounds x="470" y="640" width="190" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Gw_TicketValid" bpmnElement="Gw_TicketValid" isMarkerVisible="true"><dc:Bounds x="720" y="652" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_AuthorizeBoarding" bpmnElement="Task_AuthorizeBoarding"><dc:Bounds x="830" y="590" width="190" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_RejectBoarding" bpmnElement="Task_RejectBoarding"><dc:Bounds x="830" y="700" width="190" height="75"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Evt_BoardingEnd" bpmnElement="Evt_BoardingEnd"><dc:Bounds x="1080" y="660" width="36" height="36"/></bpmndi:BPMNShape>
+
+      <!-- Data Objects -->
+      <bpmndi:BPMNShape id="S_DOR_Schedule" bpmnElement="DOR_Schedule"><dc:Bounds x="450" y="165" width="40" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_DOR_DailyReport" bpmnElement="DOR_DailyReport"><dc:Bounds x="2340" y="240" width="40" height="50"/></bpmndi:BPMNShape>
+
+      <!-- Edges for Sequence Flows -->
+      <bpmndi:BPMNEdge id="E_SF_Dir_1" bpmnElement="SF_Dir_1"><di:waypoint x="156" y="198"/><di:waypoint x="210" y="198"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_Dir_2" bpmnElement="SF_Dir_2"><di:waypoint x="310" y="235"/><di:waypoint x="310" y="370"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_Cash_Ready" bpmnElement="SF_Cash_Ready"><di:waypoint x="410" y="408"/><di:waypoint x="470" y="408"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_Cash_1" bpmnElement="SF_Cash_1"><di:waypoint x="506" y="408"/><di:waypoint x="560" y="408"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_Cash_2" bpmnElement="SF_Cash_2"><di:waypoint x="740" y="408"/><di:waypoint x="790" y="408"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_Seats_Yes" bpmnElement="SF_Seats_Yes"><di:waypoint x="840" y="408"/><di:waypoint x="900" y="408"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_Seats_No" bpmnElement="SF_Seats_No"><di:waypoint x="815" y="432"/><di:waypoint x="815" y="460"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_Alt_Return" bpmnElement="SF_Alt_Return"><di:waypoint x="720" y="495"/><di:waypoint x="488" y="495"/><di:waypoint x="488" y="426"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_Cash_3" bpmnElement="SF_Cash_3"><di:waypoint x="1090" y="408"/><di:waypoint x="1140" y="408"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_Cash_4" bpmnElement="SF_Cash_4"><di:waypoint x="1330" y="408"/><di:waypoint x="1380" y="408"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_Cash_Done" bpmnElement="SF_Cash_Done"><di:waypoint x="1570" y="408"/><di:waypoint x="1740" y="408"/></bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="E_SF_Ref_1" bpmnElement="SF_Ref_1"><di:waypoint x="1356" y="493"/><di:waypoint x="1410" y="493"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_Ref_Done" bpmnElement="SF_Ref_Done"><di:waypoint x="1600" y="493"/><di:waypoint x="1830" y="493"/><di:waypoint x="1830" y="445"/></bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="E_SF_Timer_1" bpmnElement="SF_Timer_1"><di:waypoint x="1686" y="348"/><di:waypoint x="1830" y="348"/><di:waypoint x="1830" y="370"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_Cash_Rep" bpmnElement="SF_Cash_Rep"><di:waypoint x="1920" y="408"/><di:waypoint x="2075" y="408"/><di:waypoint x="2075" y="235"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_Dir_3" bpmnElement="SF_Dir_3"><di:waypoint x="2170" y="198"/><di:waypoint x="2220" y="198"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_Dir_4" bpmnElement="SF_Dir_4"><di:waypoint x="2410" y="198"/><di:waypoint x="2470" y="198"/></bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="E_SF_Brd_1" bpmnElement="SF_Brd_1"><di:waypoint x="176" y="678"/><di:waypoint x="230" y="678"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_Brd_2" bpmnElement="SF_Brd_2"><di:waypoint x="420" y="678"/><di:waypoint x="470" y="678"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_Brd_3" bpmnElement="SF_Brd_3"><di:waypoint x="660" y="678"/><di:waypoint x="720" y="678"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_Valid_Yes" bpmnElement="SF_Valid_Yes"><di:waypoint x="745" y="652"/><di:waypoint x="745" y="628"/><di:waypoint x="830" y="628"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_Valid_No" bpmnElement="SF_Valid_No"><di:waypoint x="745" y="702"/><di:waypoint x="745" y="738"/><di:waypoint x="830" y="738"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_Brd_OK" bpmnElement="SF_Brd_OK"><di:waypoint x="1020" y="628"/><di:waypoint x="1098" y="628"/><di:waypoint x="1098" y="660"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_Brd_Reject" bpmnElement="SF_Brd_Reject"><di:waypoint x="1020" y="738"/><di:waypoint x="1098" y="738"/><di:waypoint x="1098" y="696"/></bpmndi:BPMNEdge>
+
+      <!-- Message Flows -->
+      <bpmndi:BPMNEdge id="E_MF_SearchReq" bpmnElement="MF_SearchReq"><di:waypoint x="488" y="80"/><di:waypoint x="488" y="390"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_MF_TicketIssued" bpmnElement="MF_TicketIssued"><di:waypoint x="1475" y="370"/><di:waypoint x="1475" y="80"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_MF_RefundReq" bpmnElement="MF_RefundReq"><di:waypoint x="1338" y="80"/><di:waypoint x="1338" y="475"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_MF_RefundReceipt" bpmnElement="MF_RefundReceipt"><di:waypoint x="1505" y="455"/><di:waypoint x="1505" y="80"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_MF_BoardingCheck" bpmnElement="MF_BoardingCheck"><di:waypoint x="158" y="80"/><di:waypoint x="158" y="660"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_MF_BoardingAllow" bpmnElement="MF_BoardingAllow"><di:waypoint x="925" y="590"/><di:waypoint x="925" y="80"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

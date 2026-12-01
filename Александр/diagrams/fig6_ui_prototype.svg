@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680">
+  <rect width="1200" height="680" fill="#F4F6F9"/>
+  <rect x="20" y="20" width="1160" height="640" rx="10" fill="#FFFFFF" stroke="#B8C4D4" stroke-width="2"/>
+  <rect x="20" y="20" width="1160" height="52" rx="10" fill="#1E3A5F"/>
+  <rect x="20" y="56" width="1160" height="16" fill="#1E3A5F"/>
+  <text x="42" y="52" font-family="DejaVu Sans" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">ИС «ОтчётКонтур» — Формирование и согласование отчётных документов</text>
+  <rect x="650" y="31" width="235" height="30" rx="6" fill="#2563EB"/>
+  <text x="767" y="51" font-family="DejaVu Sans" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Период: IV кв. 2026 (Открыт)</text>
+  <rect x="900" y="31" width="215" height="30" rx="6" fill="#334155"/>
+  <text x="1007" y="51" font-family="DejaVu Sans" font-size="12.5" font-weight="600" fill="#E2E8F0" text-anchor="middle">Специалист: Петрова А.В.</text>
+  <circle cx="1156" cy="46" r="6" fill="#EF4444"/>
+  <circle cx="1136" cy="46" r="6" fill="#F59E0B"/>
+  <rect x="20" y="72" width="220" height="588" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="38" y="102" font-family="DejaVu Sans" font-size="11.5" font-weight="700" fill="#64748B" text-anchor="start">НАВИГАЦИЯ</text>
+  <rect x="34" y="118" width="192" height="36" rx="6" fill="#2563EB"/>
+  <text x="48" y="141" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="start">Отчётные документы</text>
+  <rect x="34" y="164" width="192" height="36" rx="6" fill="#E2E8F0"/>
+  <text x="48" y="187" font-family="DejaVu Sans" font-size="13" font-weight="500" fill="#334155" text-anchor="start">Шаблоны отчётов</text>
+  <rect x="34" y="210" width="192" height="36" rx="6" fill="#E2E8F0"/>
+  <text x="48" y="233" font-family="DejaVu Sans" font-size="13" font-weight="500" fill="#334155" text-anchor="start">Отчётные периоды</text>
+  <rect x="34" y="256" width="192" height="36" rx="6" fill="#E2E8F0"/>
+  <text x="48" y="279" font-family="DejaVu Sans" font-size="13" font-weight="500" fill="#334155" text-anchor="start">Источники данных</text>
+  <rect x="34" y="302" width="192" height="36" rx="6" fill="#E2E8F0"/>
+  <text x="48" y="325" font-family="DejaVu Sans" font-size="13" font-weight="500" fill="#334155" text-anchor="start">Согласование и ЭП</text>
+  <rect x="34" y="348" width="192" height="36" rx="6" fill="#E2E8F0"/>
+  <text x="48" y="371" font-family="DejaVu Sans" font-size="13" font-weight="500" fill="#334155" text-anchor="start">Электронный архив</text>
+  <rect x="34" y="394" width="192" height="36" rx="6" fill="#E2E8F0"/>
+  <text x="48" y="417" font-family="DejaVu Sans" font-size="13" font-weight="500" fill="#334155" text-anchor="start">Журнал экспорта</text>
+  <rect x="256" y="88" width="214" height="62" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="270" y="110" font-family="DejaVu Sans" font-size="12" font-weight="600" fill="#475569" text-anchor="start">Всего отчётов</text>
+  <text x="270" y="138" font-family="DejaVu Sans" font-size="22" font-weight="700" fill="#1E40AF" text-anchor="start">18</text>
+  <rect x="486" y="88" width="214" height="62" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+  <text x="500" y="110" font-family="DejaVu Sans" font-size="12" font-weight="600" fill="#475569" text-anchor="start">Утверждено ЭП</text>
+  <text x="500" y="138" font-family="DejaVu Sans" font-size="22" font-weight="700" fill="#166534" text-anchor="start">11</text>
+  <rect x="716" y="88" width="214" height="62" rx="8" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.5"/>
+  <text x="730" y="110" font-family="DejaVu Sans" font-size="12" font-weight="600" fill="#475569" text-anchor="start">На согласовании</text>
+  <text x="730" y="138" font-family="DejaVu Sans" font-size="22" font-weight="700" fill="#854D0E" text-anchor="start">5</text>
+  <rect x="946" y="88" width="214" height="62" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="960" y="110" font-family="DejaVu Sans" font-size="12" font-weight="600" fill="#475569" text-anchor="start">На доработке</text>
+  <text x="960" y="138" font-family="DejaVu Sans" font-size="22" font-weight="700" fill="#991B1B" text-anchor="start">2</text>
+  <rect x="256" y="166" width="904" height="248" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="272" y="190" font-family="DejaVu Sans" font-size="14" font-weight="700" fill="#1E293B" text-anchor="start">Реестр отчётных документов — IV квартал 2026</text>
+  <rect x="270" y="202" width="876" height="32" rx="4" fill="#F1F5F9"/>
+  <text x="282" y="223" font-family="DejaVu Sans" font-size="12.5" font-weight="700" fill="#334155" text-anchor="start">№ документа</text>
+  <text x="405" y="223" font-family="DejaVu Sans" font-size="12.5" font-weight="700" fill="#334155" text-anchor="start">Наименование отчёта</text>
+  <text x="670" y="223" font-family="DejaVu Sans" font-size="12.5" font-weight="700" fill="#334155" text-anchor="start">Подразделение</text>
+  <text x="845" y="223" font-family="DejaVu Sans" font-size="12.5" font-weight="700" fill="#334155" text-anchor="start">Обновлён</text>
+  <text x="985" y="223" font-family="DejaVu Sans" font-size="12.5" font-weight="700" fill="#334155" text-anchor="start">Статус</text>
+  <text x="282" y="260" font-family="DejaVu Sans" font-size="12.5" font-weight="600" fill="#1E293B" text-anchor="start">ОТЧ-2026-041</text>
+  <text x="405" y="260" font-family="DejaVu Sans" font-size="12.5" font-weight="500" fill="#1E293B" text-anchor="start">Бухгалтерский баланс (Ф-1)</text>
+  <text x="670" y="260" font-family="DejaVu Sans" font-size="12.5" font-weight="500" fill="#475569" text-anchor="start">ФЭО</text>
+  <text x="845" y="260" font-family="DejaVu Sans" font-size="12.5" font-weight="500" fill="#475569" text-anchor="start">24.11.2026</text>
+  <rect x="978" y="242" width="148" height="26" rx="12" fill="#DCFCE7"/>
+  <text x="1052" y="259" font-family="DejaVu Sans" font-size="11.5" font-weight="700" fill="#166534" text-anchor="middle">Утверждён</text>
+  <line x1="270" y1="276" x2="1146" y2="276" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="270" y="278" width="876" height="36" rx="4" fill="#EFF6FF"/>
+  <text x="282" y="300" font-family="DejaVu Sans" font-size="12.5" font-weight="600" fill="#1E293B" text-anchor="start">ОТЧ-2026-042</text>
+  <text x="405" y="300" font-family="DejaVu Sans" font-size="12.5" font-weight="500" fill="#1E293B" text-anchor="start">Отчёт о финансовых результатах</text>
+  <text x="670" y="300" font-family="DejaVu Sans" font-size="12.5" font-weight="500" fill="#475569" text-anchor="start">ФЭО</text>
+  <text x="845" y="300" font-family="DejaVu Sans" font-size="12.5" font-weight="500" fill="#475569" text-anchor="start">25.11.2026</text>
+  <rect x="978" y="282" width="148" height="26" rx="12" fill="#FEF9C3"/>
+  <text x="1052" y="299" font-family="DejaVu Sans" font-size="11.5" font-weight="700" fill="#854D0E" text-anchor="middle">На согласовании</text>
+  <line x1="270" y1="316" x2="1146" y2="316" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="282" y="340" font-family="DejaVu Sans" font-size="12.5" font-weight="600" fill="#1E293B" text-anchor="start">ОТЧ-2026-043</text>
+  <text x="405" y="340" font-family="DejaVu Sans" font-size="12.5" font-weight="500" fill="#1E293B" text-anchor="start">План-фактный анализ затрат</text>
+  <text x="670" y="340" font-family="DejaVu Sans" font-size="12.5" font-weight="500" fill="#475569" text-anchor="start">ПЭО</text>
+  <text x="845" y="340" font-family="DejaVu Sans" font-size="12.5" font-weight="500" fill="#475569" text-anchor="start">26.11.2026</text>
+  <rect x="978" y="322" width="148" height="26" rx="12" fill="#FEE2E2"/>
+  <text x="1052" y="339" font-family="DejaVu Sans" font-size="11.5" font-weight="700" fill="#991B1B" text-anchor="middle">Доработка</text>
+  <line x1="270" y1="356" x2="1146" y2="356" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="282" y="380" font-family="DejaVu Sans" font-size="12.5" font-weight="600" fill="#1E293B" text-anchor="start">ОТЧ-2026-044</text>
+  <text x="405" y="380" font-family="DejaVu Sans" font-size="12.5" font-weight="500" fill="#1E293B" text-anchor="start">Сводка по движению средств</text>
+  <text x="670" y="380" font-family="DejaVu Sans" font-size="12.5" font-weight="500" fill="#475569" text-anchor="start">Операц. отд.</text>
+  <text x="845" y="380" font-family="DejaVu Sans" font-size="12.5" font-weight="500" fill="#475569" text-anchor="start">26.11.2026</text>
+  <rect x="978" y="362" width="148" height="26" rx="12" fill="#E2E8F0"/>
+  <text x="1052" y="379" font-family="DejaVu Sans" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">Черновик</text>
+  <rect x="256" y="430" width="580" height="212" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="274" y="456" font-family="DejaVu Sans" font-size="14" font-weight="700" fill="#1E293B" text-anchor="start">Панель контрольных соотношений (ОТЧ-2026-042)</text>
+  <rect x="272" y="472" width="548" height="32" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="284" y="492" font-family="DejaVu Sans" font-size="12" font-weight="500" fill="#1E293B" text-anchor="start">КС-01: Актив баланса = Пассив баланса (24 850,00 тыс. руб.)</text>
+  <rect x="708" y="476" width="102" height="24" rx="10" fill="#DCFCE7"/>
+  <text x="759" y="492" font-family="DejaVu Sans" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">Пройдено</text>
+  <rect x="272" y="512" width="548" height="32" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="284" y="532" font-family="DejaVu Sans" font-size="12" font-weight="500" fill="#1E293B" text-anchor="start">КС-02: Сверка оборотов с данными 1С:Бухгалтерия</text>
+  <rect x="708" y="516" width="102" height="24" rx="10" fill="#DCFCE7"/>
+  <text x="759" y="532" font-family="DejaVu Sans" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">Пройдено</text>
+  <rect x="272" y="552" width="548" height="32" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="284" y="572" font-family="DejaVu Sans" font-size="12" font-weight="500" fill="#1E293B" text-anchor="start">КС-03: Полнота аналитических расшифровок по ЦФО</text>
+  <rect x="708" y="556" width="102" height="24" rx="10" fill="#FEF9C3"/>
+  <text x="759" y="572" font-family="DejaVu Sans" font-size="11" font-weight="700" fill="#854D0E" text-anchor="middle">Предупреждение</text>
+  <rect x="272" y="592" width="548" height="32" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="284" y="612" font-family="DejaVu Sans" font-size="12" font-weight="500" fill="#1E293B" text-anchor="start">КС-04: Наличие пояснительной записки к отчёту</text>
+  <rect x="708" y="596" width="102" height="24" rx="10" fill="#DCFCE7"/>
+  <text x="759" y="612" font-family="DejaVu Sans" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">Пройдено</text>
+  <rect x="852" y="430" width="308" height="212" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="870" y="456" font-family="DejaVu Sans" font-size="14" font-weight="700" fill="#1E293B" text-anchor="start">Действия с отчётом</text>
+  <rect x="870" y="472" width="272" height="34" rx="6" fill="#2563EB"/>
+  <text x="1006" y="494" font-family="DejaVu Sans" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Сформировать проект отчёта</text>
+  <rect x="870" y="514" width="272" height="34" rx="6" fill="#0EA5E9"/>
+  <text x="1006" y="536" font-family="DejaVu Sans" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Проверить контрольные соотношения</text>
+  <rect x="870" y="556" width="272" height="34" rx="6" fill="#16A34A"/>
+  <text x="1006" y="578" font-family="DejaVu Sans" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Направить на согласование</text>
+  <rect x="870" y="598" width="272" height="34" rx="6" fill="#334155"/>
+  <text x="1006" y="620" font-family="DejaVu Sans" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Экспорт (PDF / XLSX / XML)</text>
+</svg>

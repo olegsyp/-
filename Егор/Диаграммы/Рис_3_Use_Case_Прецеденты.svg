@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="840" viewBox="0 0 1260 840">
+<defs>
+  <marker id="inc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#1E293B" stroke-width="1.6"/>
+  </marker>
+  <filter id="sh" x="-4%" y="-4%" width="110%" height="112%">
+    <feDropShadow dx="1" dy="2" stdDeviation="2" flood-opacity="0.10"/>
+  </filter>
+</defs>
+
+<!-- System Boundary -->
+<rect x="225" y="28" width="810" height="784" rx="6" fill="#FAFCFF" stroke="#1E293B" stroke-width="2"/>
+<text x="630" y="55" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Информационная система отдела кадров</text>
+
+<!-- ACTOR 1: Начальник отдела кадров (Left Top) -->
+<g>
+  <circle cx="110" cy="147" r="14" fill="#99F6E4" stroke="#0F172A" stroke-width="2"/>
+  <line x1="110" y1="161" x2="110" y2="191" stroke="#0F172A" stroke-width="2"/>
+  <line x1="90" y1="173" x2="130" y2="173" stroke="#0F172A" stroke-width="2"/>
+  <line x1="110" y1="191" x2="94" y2="217" stroke="#0F172A" stroke-width="2"/>
+  <line x1="110" y1="191" x2="126" y2="217" stroke="#0F172A" stroke-width="2"/>
+  <text x="110" y="237" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">
+    <tspan x="110" dy="0">Начальник</tspan>
+    <tspan x="110" dy="16">отдела кадров</tspan>
+  </text>
+</g>
+
+<!-- ACTOR 2: Специалист по кадрам (Left Bottom) -->
+<g>
+  <circle cx="110" cy="532" r="14" fill="#99F6E4" stroke="#0F172A" stroke-width="2"/>
+  <line x1="110" y1="546" x2="110" y2="576" stroke="#0F172A" stroke-width="2"/>
+  <line x1="90" y1="558" x2="130" y2="558" stroke="#0F172A" stroke-width="2"/>
+  <line x1="110" y1="576" x2="94" y2="602" stroke="#0F172A" stroke-width="2"/>
+  <line x1="110" y1="576" x2="126" y2="602" stroke="#0F172A" stroke-width="2"/>
+  <text x="110" y="622" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">
+    <tspan x="110" dy="0">Специалист</tspan>
+    <tspan x="110" dy="16">по кадрам</tspan>
+  </text>
+</g>
+
+<!-- ACTOR 3: Сотрудник (Right Top) -->
+<g>
+  <circle cx="1150" cy="187" r="14" fill="#99F6E4" stroke="#0F172A" stroke-width="2"/>
+  <line x1="1150" y1="201" x2="1150" y2="231" stroke="#0F172A" stroke-width="2"/>
+  <line x1="1130" y1="213" x2="1170" y2="213" stroke="#0F172A" stroke-width="2"/>
+  <line x1="1150" y1="231" x2="1134" y2="257" stroke="#0F172A" stroke-width="2"/>
+  <line x1="1150" y1="231" x2="1166" y2="257" stroke="#0F172A" stroke-width="2"/>
+  <text x="1150" y="277" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">
+    <tspan x="1150" dy="0">Сотрудник</tspan>
+  </text>
+</g>
+
+<!-- ACTOR 4: Табельщик (Right Bottom) -->
+<g>
+  <circle cx="1150" cy="597" r="14" fill="#99F6E4" stroke="#0F172A" stroke-width="2"/>
+  <line x1="1150" y1="611" x2="1150" y2="641" stroke="#0F172A" stroke-width="2"/>
+  <line x1="1130" y1="623" x2="1170" y2="623" stroke="#0F172A" stroke-width="2"/>
+  <line x1="1150" y1="641" x2="1134" y2="667" stroke="#0F172A" stroke-width="2"/>
+  <line x1="1150" y1="641" x2="1166" y2="667" stroke="#0F172A" stroke-width="2"/>
+  <text x="1150" y="687" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">
+    <tspan x="1150" dy="0">Табельщик</tspan>
+  </text>
+</g>
+
+<!-- USE CASES: Начальник отдела кадров -->
+<!-- UC 1: Управление штатным расписанием -->
+<ellipse cx="370" cy="95" rx="115" ry="24" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8" filter="url(#sh)"/>
+<text x="370" y="95" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Управление штатным расписанием</text>
+
+<!-- UC 2: Утверждение кадровых приказов -->
+<ellipse cx="370" cy="155" rx="115" ry="24" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8" filter="url(#sh)"/>
+<text x="370" y="155" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Утверждение кадровых приказов</text>
+
+<!-- UC 3: Формирование кадровой отчётности -->
+<ellipse cx="370" cy="215" rx="115" ry="24" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8" filter="url(#sh)"/>
+<text x="370" y="215" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Формирование сводной отчётности</text>
+
+<!-- UC 4: Управление доступом и ролями -->
+<ellipse cx="370" cy="275" rx="115" ry="24" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8" filter="url(#sh)"/>
+<text x="370" y="275" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Управление доступом и ролями</text>
+
+<!-- Associations from Actor 1 -->
+<line x1="130" y1="160" x2="260" y2="100" stroke="#0F172A" stroke-width="1.5"/>
+<line x1="130" y1="170" x2="255" y2="155" stroke="#0F172A" stroke-width="1.5"/>
+<line x1="130" y1="180" x2="260" y2="210" stroke="#0F172A" stroke-width="1.5"/>
+<line x1="130" y1="190" x2="265" y2="265" stroke="#0F172A" stroke-width="1.5"/>
+
+<!-- USE CASES: Специалист по кадрам -->
+<!-- UC 5: Регистрация нового сотрудника -->
+<ellipse cx="380" cy="375" rx="120" ry="24" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8" filter="url(#sh)"/>
+<text x="380" y="375" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Регистрация нового сотрудника</text>
+
+<!-- UC 6: Оформление трудового договора -->
+<ellipse cx="380" cy="445" rx="120" ry="24" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8" filter="url(#sh)"/>
+<text x="380" y="445" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Оформление трудового договора</text>
+
+<!-- UC 7: Формирование приказа о приёме Т-1 -->
+<ellipse cx="380" cy="515" rx="120" ry="24" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8" filter="url(#sh)"/>
+<text x="380" y="515" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Подготовка приказа о приёме (Т-1)</text>
+
+<!-- UC 8: Оформление кадрового перевода Т-5 -->
+<ellipse cx="380" cy="585" rx="120" ry="24" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8" filter="url(#sh)"/>
+<text x="380" y="585" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Оформление перевода (Т-5)</text>
+
+<!-- UC 9: Оформление увольнения Т-8 -->
+<ellipse cx="380" cy="655" rx="120" ry="24" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8" filter="url(#sh)"/>
+<text x="380" y="655" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Оформление увольнения (Т-8)</text>
+
+<!-- UC 10: Ведение личных карточек Т-2 -->
+<ellipse cx="380" cy="725" rx="120" ry="24" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8" filter="url(#sh)"/>
+<text x="380" y="725" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Ведение личных карточек (Т-2)</text>
+
+<!-- Associations from Actor 2 -->
+<line x1="130" y1="545" x2="265" y2="385" stroke="#0F172A" stroke-width="1.5"/>
+<line x1="130" y1="555" x2="262" y2="450" stroke="#0F172A" stroke-width="1.5"/>
+<line x1="130" y1="565" x2="260" y2="515" stroke="#0F172A" stroke-width="1.5"/>
+<line x1="130" y1="575" x2="262" y2="580" stroke="#0F172A" stroke-width="1.5"/>
+<line x1="130" y1="585" x2="265" y2="650" stroke="#0F172A" stroke-width="1.5"/>
+<line x1="130" y1="595" x2="270" y2="715" stroke="#0F172A" stroke-width="1.5"/>
+
+<!-- CENTER USE CASES: Included / Shared -->
+<!-- UC 11: Проверка документов и СНИЛС -->
+<ellipse cx="650" cy="445" rx="115" ry="24" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.8" filter="url(#sh)"/>
+<text x="650" y="445" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Проверка документов и СНИЛС</text>
+
+<!-- Include arrow: Contract -> Verify docs -->
+<line x1="500" y1="445" x2="535" y2="445" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#inc-arrow)"/>
+<text x="517" y="433" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">&lt;&lt;include&gt;&gt;</text>
+
+<!-- UC 12: Проверка ставки в штатном расписании -->
+<ellipse cx="650" cy="515" rx="115" ry="24" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.8" filter="url(#sh)"/>
+<text x="650" y="515" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Проверка вакантной ставки ШР</text>
+
+<!-- Include arrow: Order T1 -> Check Staff Schedule -->
+<line x1="500" y1="515" x2="535" y2="515" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#inc-arrow)"/>
+<text x="517" y="503" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">&lt;&lt;include&gt;&gt;</text>
+
+<!-- USE CASES: Сотрудник (Right Top) -->
+<!-- UC 13: Подача заявления на отпуск -->
+<ellipse cx="880" cy="130" rx="115" ry="24" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8" filter="url(#sh)"/>
+<text x="880" y="130" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Подача заявления на отпуск</text>
+
+<!-- UC 14: Просмотр персональных данных и графика -->
+<ellipse cx="880" cy="195" rx="115" ry="24" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8" filter="url(#sh)"/>
+<text x="880" y="195" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Просмотр личных данных</text>
+
+<!-- UC 15: Заказ справки с места работы -->
+<ellipse cx="880" cy="260" rx="115" ry="24" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8" filter="url(#sh)"/>
+<text x="880" y="260" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Заказ справки с места работы</text>
+
+<!-- Associations from Actor 3 -->
+<line x1="1130" y1="195" x2="995" y2="140" stroke="#0F172A" stroke-width="1.5"/>
+<line x1="1130" y1="205" x2="995" y2="195" stroke="#0F172A" stroke-width="1.5"/>
+<line x1="1130" y1="215" x2="995" y2="250" stroke="#0F172A" stroke-width="1.5"/>
+
+<!-- USE CASES: Табельщик (Right Bottom) -->
+<!-- UC 16: График отпусков Т-7 -->
+<ellipse cx="880" cy="530" rx="115" ry="24" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.8" filter="url(#sh)"/>
+<text x="880" y="530" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Учёт графика отпусков (Т-7)</text>
+
+<!-- UC 17: Ведение табеля рабочего времени Т-13 -->
+<ellipse cx="880" cy="600" rx="115" ry="24" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.8" filter="url(#sh)"/>
+<text x="880" y="600" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Ведение табеля учёта (Т-13)</text>
+
+<!-- UC 18: Регистрация больничных и отгулов -->
+<ellipse cx="880" cy="670" rx="115" ry="24" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.8" filter="url(#sh)"/>
+<text x="880" y="670" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Регистрация невыходов и больничных</text>
+
+<!-- UC 19: Расчёт фактически отработанных часов -->
+<ellipse cx="880" cy="740" rx="115" ry="24" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.8" filter="url(#sh)"/>
+<text x="880" y="740" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Расчёт отработанных часов</text>
+
+<!-- Associations from Actor 4 -->
+<line x1="1130" y1="610" x2="995" y2="545" stroke="#0F172A" stroke-width="1.5"/>
+<line x1="1130" y1="620" x2="995" y2="600" stroke="#0F172A" stroke-width="1.5"/>
+<line x1="1130" y1="630" x2="995" y2="665" stroke="#0F172A" stroke-width="1.5"/>
+<line x1="1130" y1="640" x2="995" y2="730" stroke="#0F172A" stroke-width="1.5"/>
+
+<!-- Include arrow: Timesheet -> Calculate hours -->
+<line x1="880" y1="624" x2="880" y2="716" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#inc-arrow)"/>
+<text x="930" y="670" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">&lt;&lt;include&gt;&gt;</text>
+
+</svg>

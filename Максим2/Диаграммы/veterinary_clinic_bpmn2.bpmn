@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  id="Defs_VetClinic"
+                  targetNamespace="http://rggu.ru/bpmn/vet-clinic">
+
+  <bpmn:collaboration id="Collab_VetClinic">
+    <bpmn:participant id="Part_Client" name="Владелец животного (Клиент)" processRef="Proc_Client"/>
+    <bpmn:participant id="Part_Clinic" name="Ветеринарная клиника «БиоВет»" processRef="Proc_Clinic"/>
+    <bpmn:messageFlow id="MF_AppReq" name="Заявка на приём / консультацию" sourceRef="Part_Client" targetRef="Evt_ClientReq"/>
+    <bpmn:messageFlow id="MF_Talon" name="Талон записи и памятка" sourceRef="Task_RegApp" targetRef="Part_Client"/>
+    <bpmn:messageFlow id="MF_Bill" name="Счёт за ветеринарные услуги" sourceRef="Task_CalcCost" targetRef="Part_Client"/>
+    <bpmn:messageFlow id="MF_Pay" name="Оплата услуг" sourceRef="Part_Client" targetRef="Evt_PayRecv"/>
+    <bpmn:messageFlow id="MF_Docs" name="Чек, выписка из ЭМК и ветпаспорт" sourceRef="Task_FixPay" targetRef="Part_Client"/>
+  </bpmn:collaboration>
+
+  <bpmn:process id="Proc_Client" isExecutable="false"/>
+
+  <bpmn:process id="Proc_Clinic" isExecutable="true">
+    <bpmn:laneSet id="LaneSet_Clinic">
+      <bpmn:lane id="Lane_Director" name="Главный врач">
+        <bpmn:flowNodeRef>Evt_ShiftStart</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ApproveSched</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AnalyzeRev</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ApproveReport</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Evt_ShiftEnd</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Admin" name="Администратор (Регистратура)">
+        <bpmn:flowNodeRef>Evt_ClientReq</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SearchPet</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_LoadSched</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_CheckSlot</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gw_SlotAvail</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_OfferAlt</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_RegApp</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_CalcCost</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Evt_PayRecv</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_FixPay</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Evt_ShiftTimer</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ShiftReport</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_VetDoctor" name="Ветеринарный врач">
+        <bpmn:flowNodeRef>Task_ExaminePet</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Diagnosis</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gw_ParallelFork</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_TreatPet</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_WriteOffMed</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gw_ParallelJoin</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_FillEMK</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Evt_AppDone</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+
+    <!-- Lane Director Nodes -->
+    <bpmn:startEvent id="Evt_ShiftStart" name="Начало смены"/>
+    <bpmn:task id="Task_ApproveSched" name="Утверждение расписания врачей и прейскуранта"/>
+    <bpmn:task id="Task_AnalyzeRev" name="Анализ выручки, приёмов и актов списания вакцин"/>
+    <bpmn:task id="Task_ApproveReport" name="Утверждение отчёта и отправка данных в ветслужбу"/>
+    <bpmn:endEvent id="Evt_ShiftEnd" name="Смена закрыта"/>
+
+    <!-- Lane Admin Nodes -->
+    <bpmn:startEvent id="Evt_ClientReq" name="Запрос на приём">
+      <bpmn:messageEventDefinition id="MED_ClientReq"/>
+    </bpmn:startEvent>
+    <bpmn:task id="Task_SearchPet" name="Поиск владельца и ЭМК питомца в ИС"/>
+    <bpmn:task id="Task_LoadSched" name="Загрузка актуального графика дежурств врачей в ИС"/>
+    <bpmn:task id="Task_CheckSlot" name="Проверка свободного слота к профильному ветврачу"/>
+    <bpmn:exclusiveGateway id="Gw_SlotAvail" name="Время свободно?"/>
+    <bpmn:task id="Task_OfferAlt" name="Предложение другого слота или дежурного терапевта"/>
+    <bpmn:task id="Task_RegApp" name="Регистрация записи в ИС и печать талона приёма"/>
+    <bpmn:task id="Task_CalcCost" name="Калькуляция стоимости приёма, услуг и вакцин"/>
+    <bpmn:intermediateCatchEvent id="Evt_PayRecv" name="Поступление оплаты">
+      <bpmn:messageEventDefinition id="MED_PayRecv"/>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:task id="Task_FixPay" name="Фиксация оплаты в ИС и фискализация чека"/>
+    <bpmn:intermediateCatchEvent id="Evt_ShiftTimer" name="Конец смены">
+      <bpmn:timerEventDefinition id="TED_Shift"/>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:task id="Task_ShiftReport" name="Формирование сменного отчёта (касса, приёмы, вак)"/>
+
+    <!-- Lane Doctor Nodes -->
+    <bpmn:task id="Task_ExaminePet" name="Клинический осмотр питомца, сбор анамнеза и замер веса"/>
+    <bpmn:task id="Task_Diagnosis" name="Постановка диагноза и протокола лечения"/>
+    <bpmn:parallelGateway id="Gw_ParallelFork"/>
+    <bpmn:task id="Task_TreatPet" name="Проведение процедур, вакцинации, чипирования"/>
+    <bpmn:task id="Task_WriteOffMed" name="Списание медикаментов и биопрепаратов в ИС"/>
+    <bpmn:parallelGateway id="Gw_ParallelJoin"/>
+    <bpmn:task id="Task_FillEMK" name="Внесение протокола осмотра и листа назначений в ЭМК"/>
+    <bpmn:endEvent id="Evt_AppDone" name="Приём окончен"/>
+
+    <!-- Sequence Flows -->
+    <bpmn:sequenceFlow id="SF_1" sourceRef="Evt_ShiftStart" targetRef="Task_ApproveSched"/>
+    <bpmn:sequenceFlow id="SF_2" sourceRef="Task_ApproveSched" targetRef="Task_LoadSched"/>
+    <bpmn:sequenceFlow id="SF_3" sourceRef="Evt_ClientReq" targetRef="Task_SearchPet"/>
+    <bpmn:sequenceFlow id="SF_4" sourceRef="Task_LoadSched" targetRef="Task_SearchPet"/>
+    <bpmn:sequenceFlow id="SF_5" sourceRef="Task_SearchPet" targetRef="Task_CheckSlot"/>
+    <bpmn:sequenceFlow id="SF_6" sourceRef="Task_CheckSlot" targetRef="Gw_SlotAvail"/>
+    <bpmn:sequenceFlow id="SF_7_No" name="Нет" sourceRef="Gw_SlotAvail" targetRef="Task_OfferAlt"/>
+    <bpmn:sequenceFlow id="SF_7_Loop" sourceRef="Task_OfferAlt" targetRef="Task_CheckSlot"/>
+    <bpmn:sequenceFlow id="SF_7_Yes" name="Да" sourceRef="Gw_SlotAvail" targetRef="Task_RegApp"/>
+    <bpmn:sequenceFlow id="SF_8" sourceRef="Task_RegApp" targetRef="Task_ExaminePet"/>
+    <bpmn:sequenceFlow id="SF_9" sourceRef="Task_ExaminePet" targetRef="Task_Diagnosis"/>
+    <bpmn:sequenceFlow id="SF_10" sourceRef="Task_Diagnosis" targetRef="Gw_ParallelFork"/>
+    <bpmn:sequenceFlow id="SF_11_Treat" sourceRef="Gw_ParallelFork" targetRef="Task_TreatPet"/>
+    <bpmn:sequenceFlow id="SF_11_Med" sourceRef="Gw_ParallelFork" targetRef="Task_WriteOffMed"/>
+    <bpmn:sequenceFlow id="SF_12_Treat" sourceRef="Task_TreatPet" targetRef="Gw_ParallelJoin"/>
+    <bpmn:sequenceFlow id="SF_12_Med" sourceRef="Task_WriteOffMed" targetRef="Gw_ParallelJoin"/>
+    <bpmn:sequenceFlow id="SF_13" sourceRef="Gw_ParallelJoin" targetRef="Task_FillEMK"/>
+    <bpmn:sequenceFlow id="SF_14" sourceRef="Task_FillEMK" targetRef="Evt_AppDone"/>
+    <bpmn:sequenceFlow id="SF_15" sourceRef="Task_FillEMK" targetRef="Task_CalcCost"/>
+    <bpmn:sequenceFlow id="SF_16" sourceRef="Task_CalcCost" targetRef="Evt_PayRecv"/>
+    <bpmn:sequenceFlow id="SF_17" sourceRef="Evt_PayRecv" targetRef="Task_FixPay"/>
+    <bpmn:sequenceFlow id="SF_18" sourceRef="Evt_ShiftTimer" targetRef="Task_ShiftReport"/>
+    <bpmn:sequenceFlow id="SF_19" sourceRef="Task_ShiftReport" targetRef="Task_AnalyzeRev"/>
+    <bpmn:sequenceFlow id="SF_20" sourceRef="Task_AnalyzeRev" targetRef="Task_ApproveReport"/>
+    <bpmn:sequenceFlow id="SF_21" sourceRef="Task_ApproveReport" targetRef="Evt_ShiftEnd"/>
+  </bpmn:process>
+
+  <bpmndi:BPMNDiagram id="BPMNDiagram_VetClinic">
+    <bpmndi:BPMNPlane id="BPMNPlane_VetClinic" bpmnElement="Collab_VetClinic">
+      <bpmndi:BPMNShape id="BPMNShape_Part_Client" bpmnElement="Part_Client" isHorizontal="true">
+        <dc:Bounds x="20" y="18" width="1520" height="62"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_Part_Clinic" bpmnElement="Part_Clinic" isHorizontal="true">
+        <dc:Bounds x="20" y="102" width="1520" height="698"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_Lane_Director" bpmnElement="Lane_Director" isHorizontal="true">
+        <dc:Bounds x="64" y="102" width="1476" height="165"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_Lane_Admin" bpmnElement="Lane_Admin" isHorizontal="true">
+        <dc:Bounds x="64" y="267" width="1476" height="290"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_Lane_VetDoctor" bpmnElement="Lane_VetDoctor" isHorizontal="true">
+        <dc:Bounds x="64" y="557" width="1476" height="243"/>
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

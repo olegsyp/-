@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="1450" viewBox="0 0 2100 1450" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F2942"/>
+    </marker>
+    <marker id="diamond-filled" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="12" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 5 L 8 1 L 15 5 L 8 9 z" fill="#0F2942"/>
+    </marker>
+    <marker id="diamond-open" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="12" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 5 L 8 1 L 15 5 L 8 9 z" fill="#FFFFFF" stroke="#0F2942" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="2100" height="1450" fill="#FFFFFF"/>
+  <line x1="300" y1="260" x2="110" y2="150" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="300" y1="260" x2="290" y2="125" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="300" y1="260" x2="470" y2="150" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="300" y1="260" x2="90" y2="230" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="300" y1="260" x2="100" y2="315" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="300" y1="260" x2="165" y2="390" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="300" y1="260" x2="345" y2="390" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1050" y1="220" x2="870" y2="105" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1050" y1="220" x2="1050" y2="90" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1050" y1="220" x2="1235" y2="105" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1050" y1="220" x2="890" y2="330" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1050" y1="220" x2="1190" y2="330" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1750" y1="260" x2="1580" y2="145" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1750" y1="260" x2="1765" y2="125" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1750" y1="260" x2="1945" y2="155" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1750" y1="260" x2="1965" y2="240" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1750" y1="260" x2="1965" y2="320" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1750" y1="260" x2="1895" y2="390" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1750" y1="260" x2="1725" y2="395" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="300" y1="740" x2="105" y2="625" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="300" y1="740" x2="285" y2="605" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="300" y1="740" x2="475" y2="625" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="300" y1="740" x2="85" y2="705" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="300" y1="740" x2="85" y2="785" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="300" y1="740" x2="130" y2="865" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="300" y1="740" x2="460" y2="860" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="300" y1="1180" x2="110" y2="1075" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="300" y1="1180" x2="105" y2="1155" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="300" y1="1180" x2="105" y2="1235" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="300" y1="1180" x2="170" y2="1310" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="300" y1="1180" x2="345" y2="1320" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="300" y1="1180" x2="500" y2="1295" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="300" y1="1180" x2="515" y2="1215" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="300" y1="1180" x2="515" y2="1135" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1050" y1="740" x2="860" y2="620" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1050" y1="740" x2="1050" y2="600" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1050" y1="740" x2="1240" y2="620" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1050" y1="740" x2="845" y2="695" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1050" y1="740" x2="1265" y2="695" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1050" y1="740" x2="855" y2="855" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1050" y1="740" x2="1245" y2="855" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1050" y1="740" x2="1050" y2="530" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1050" y1="1200" x2="850" y2="1110" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1050" y1="1200" x2="850" y2="1190" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1050" y1="1200" x2="855" y2="1275" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1050" y1="1200" x2="990" y2="1340" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1050" y1="1200" x2="1175" y2="1340" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1050" y1="1200" x2="1265" y2="1270" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1050" y1="1200" x2="1265" y2="1185" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1050" y1="1200" x2="1260" y2="1105" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1750" y1="960" x2="1570" y2="840" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1750" y1="960" x2="1765" y2="825" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1750" y1="960" x2="1945" y2="855" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1750" y1="960" x2="1965" y2="940" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1750" y1="960" x2="1965" y2="1025" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1750" y1="960" x2="1920" y2="1100" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1750" y1="960" x2="1740" y2="1105" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="1750" y1="960" x2="1565" y2="1080" stroke="#1B4965" stroke-width="1.6"/>
+  <line x1="410" y1="260" x2="680" y2="460" stroke="#065F46" stroke-width="2.2"/>
+  <line x1="680" y1="460" x2="1640" y2="260" stroke="#065F46" stroke-width="2.2"/>
+  <line x1="1160" y1="220" x2="1400" y2="240" stroke="#065F46" stroke-width="2.2"/>
+  <line x1="1400" y1="240" x2="1640" y2="260" stroke="#065F46" stroke-width="2.2"/>
+  <line x1="300" y1="768" x2="300" y2="960" stroke="#065F46" stroke-width="2.2"/>
+  <line x1="300" y1="960" x2="300" y2="1152" stroke="#065F46" stroke-width="2.2"/>
+  <line x1="410" y1="1180" x2="675" y2="960" stroke="#065F46" stroke-width="2.2"/>
+  <line x1="675" y1="960" x2="940" y2="740" stroke="#065F46" stroke-width="2.2"/>
+  <line x1="1750" y1="288" x2="1400" y2="500" stroke="#065F46" stroke-width="2.2"/>
+  <line x1="1400" y1="500" x2="1160" y2="740" stroke="#065F46" stroke-width="2.2"/>
+  <line x1="1050" y1="768" x2="1050" y2="970" stroke="#065F46" stroke-width="2.2"/>
+  <line x1="1050" y1="970" x2="1050" y2="1172" stroke="#065F46" stroke-width="2.2"/>
+  <line x1="1160" y1="740" x2="1410" y2="850" stroke="#065F46" stroke-width="2.2"/>
+  <line x1="1410" y1="850" x2="1640" y2="960" stroke="#065F46" stroke-width="2.2"/>
+  <line x1="1750" y1="288" x2="1750" y2="610" stroke="#065F46" stroke-width="2.2"/>
+  <line x1="1750" y1="610" x2="1750" y2="932" stroke="#065F46" stroke-width="2.2"/>
+  <rect x="190.0" y="232.0" width="220" height="56" rx="4" fill="#0F2942" stroke="#0F2942" stroke-width="2.5"/>
+  <text x="300" y="266" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">Филиал</text>
+  <rect x="940.0" y="192.0" width="220" height="56" rx="4" fill="#0F2942" stroke="#0F2942" stroke-width="2.5"/>
+  <text x="1050" y="226" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">Роль_и_право</text>
+  <rect x="1640.0" y="232.0" width="220" height="56" rx="4" fill="#0F2942" stroke="#0F2942" stroke-width="2.5"/>
+  <text x="1750" y="266" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">Операционист</text>
+  <rect x="190.0" y="712.0" width="220" height="56" rx="4" fill="#0F2942" stroke="#0F2942" stroke-width="2.5"/>
+  <text x="300" y="746" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">Контрагент</text>
+  <rect x="190.0" y="1152.0" width="220" height="56" rx="4" fill="#0F2942" stroke="#0F2942" stroke-width="2.5"/>
+  <text x="300" y="1186" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">Расчётный_счёт</text>
+  <rect x="940.0" y="712.0" width="220" height="56" rx="4" fill="#0F2942" stroke="#0F2942" stroke-width="2.5"/>
+  <text x="1050" y="746" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">Платёжное_поручение</text>
+  <rect x="940.0" y="1172.0" width="220" height="56" rx="4" fill="#0F2942" stroke="#0F2942" stroke-width="2.5"/>
+  <text x="1050" y="1206" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">Бухгалтерская_проводка</text>
+  <rect x="1640.0" y="932.0" width="220" height="56" rx="4" fill="#0F2942" stroke="#0F2942" stroke-width="2.5"/>
+  <text x="1750" y="966" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">Журнал_финмониторинга</text>
+  <ellipse cx="110" cy="150" rx="76" ry="22" fill="#E6F7F1" stroke="#065F46" stroke-width="1.8"/>
+  <text x="110" y="155" text-anchor="middle" font-size="13" font-weight="700" font-style="normal" text-decoration="underline" fill="#0F172A">id_filiala</text>
+  <ellipse cx="290" cy="125" rx="76" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="290" y="130" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">kod_bic</text>
+  <ellipse cx="470" cy="150" rx="76" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="470" y="155" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">nazvanie</text>
+  <ellipse cx="90" cy="230" rx="76" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="90" y="235" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">gorod</text>
+  <ellipse cx="100" cy="315" rx="76" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="100" y="320" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">adres</text>
+  <ellipse cx="165" cy="390" rx="76" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="165" y="395" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">telefon</text>
+  <ellipse cx="345" cy="390" rx="76" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="345" y="395" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">status</text>
+  <ellipse cx="870" cy="105" rx="82" ry="22" fill="#E6F7F1" stroke="#065F46" stroke-width="1.8"/>
+  <text x="870" y="110" text-anchor="middle" font-size="13" font-weight="700" font-style="normal" text-decoration="underline" fill="#0F172A">id_roli</text>
+  <ellipse cx="1050" cy="90" rx="82" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="1050" y="95" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">nazvanie_roli</text>
+  <ellipse cx="1235" cy="105" rx="82" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="1235" y="110" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">uroven_dostupa</text>
+  <ellipse cx="890" cy="330" rx="82" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="890" y="335" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">limit_operacii</text>
+  <ellipse cx="1190" cy="330" rx="82" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="1190" y="335" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">opisanie</text>
+  <ellipse cx="1580" cy="145" rx="86" ry="22" fill="#E6F7F1" stroke="#065F46" stroke-width="1.8"/>
+  <text x="1580" y="150" text-anchor="middle" font-size="13" font-weight="700" font-style="normal" text-decoration="underline" fill="#0F172A">id_operacionista</text>
+  <ellipse cx="1765" cy="125" rx="86" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="1765" y="130" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">fio</text>
+  <ellipse cx="1945" cy="155" rx="86" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="1945" y="160" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">tabelnyi_nomer</text>
+  <ellipse cx="1965" cy="240" rx="86" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="1965" y="245" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">telefon</text>
+  <ellipse cx="1965" cy="320" rx="86" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="1965" y="325" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">email</text>
+  <ellipse cx="1895" cy="390" rx="86" ry="22" fill="#E6F0F7" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="1895" y="395" text-anchor="middle" font-size="13" font-weight="600" font-style="italic" text-decoration="none" fill="#0F172A">id_filiala</text>
+  <ellipse cx="1725" cy="395" rx="86" ry="22" fill="#E6F0F7" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="1725" y="400" text-anchor="middle" font-size="13" font-weight="600" font-style="italic" text-decoration="none" fill="#0F172A">id_roli</text>
+  <ellipse cx="105" cy="625" rx="82" ry="22" fill="#E6F7F1" stroke="#065F46" stroke-width="1.8"/>
+  <text x="105" y="630" text-anchor="middle" font-size="13" font-weight="700" font-style="normal" text-decoration="underline" fill="#0F172A">id_kontragenta</text>
+  <ellipse cx="285" cy="605" rx="82" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="285" y="610" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">naimenovanie</text>
+  <ellipse cx="475" cy="625" rx="82" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="475" y="630" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">inn</text>
+  <ellipse cx="85" cy="705" rx="82" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="85" y="710" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">kpp</text>
+  <ellipse cx="85" cy="785" rx="82" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="85" y="790" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">ogrn</text>
+  <ellipse cx="130" cy="865" rx="82" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="130" y="870" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">tip_lica</text>
+  <ellipse cx="460" cy="860" rx="82" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="460" y="865" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">uroven_riska</text>
+  <ellipse cx="110" cy="1075" rx="84" ry="22" fill="#E6F7F1" stroke="#065F46" stroke-width="1.8"/>
+  <text x="110" y="1080" text-anchor="middle" font-size="13" font-weight="700" font-style="normal" text-decoration="underline" fill="#0F172A">id_scheta</text>
+  <ellipse cx="105" cy="1155" rx="84" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="105" y="1160" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">nomer_scheta</text>
+  <ellipse cx="105" cy="1235" rx="84" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="105" y="1240" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">valyuta</text>
+  <ellipse cx="170" cy="1310" rx="84" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="170" y="1315" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">balans</text>
+  <ellipse cx="345" cy="1320" rx="84" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="345" y="1325" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">status_scheta</text>
+  <ellipse cx="500" cy="1295" rx="84" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="500" y="1300" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">data_otkrytiya</text>
+  <ellipse cx="515" cy="1215" rx="84" ry="22" fill="#E6F0F7" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="515" y="1220" text-anchor="middle" font-size="13" font-weight="600" font-style="italic" text-decoration="none" fill="#0F172A">id_kontragenta</text>
+  <ellipse cx="515" cy="1135" rx="84" ry="22" fill="#E6F0F7" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="515" y="1140" text-anchor="middle" font-size="13" font-weight="600" font-style="italic" text-decoration="none" fill="#0F172A">id_filiala</text>
+  <ellipse cx="860" cy="620" rx="88" ry="22" fill="#E6F7F1" stroke="#065F46" stroke-width="1.8"/>
+  <text x="860" y="625" text-anchor="middle" font-size="13" font-weight="700" font-style="normal" text-decoration="underline" fill="#0F172A">id_porucheniya</text>
+  <ellipse cx="1050" cy="600" rx="88" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="1050" y="605" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">nomer_dokumenta</text>
+  <ellipse cx="1240" cy="620" rx="88" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="1240" y="625" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">data_sozdaniya</text>
+  <ellipse cx="845" cy="695" rx="88" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="845" y="700" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">summa</text>
+  <ellipse cx="1265" cy="695" rx="88" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="1265" y="700" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">naznachenie</text>
+  <ellipse cx="855" cy="855" rx="88" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="855" y="860" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">status_platezha</text>
+  <ellipse cx="1245" cy="855" rx="88" ry="22" fill="#E6F0F7" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="1245" y="860" text-anchor="middle" font-size="13" font-weight="600" font-style="italic" text-decoration="none" fill="#0F172A">id_scheta_otpr</text>
+  <ellipse cx="1050" cy="530" rx="88" ry="22" fill="#E6F0F7" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="1050" y="535" text-anchor="middle" font-size="13" font-weight="600" font-style="italic" text-decoration="none" fill="#0F172A">id_operacionista</text>
+  <ellipse cx="850" cy="1110" rx="86" ry="22" fill="#E6F7F1" stroke="#065F46" stroke-width="1.8"/>
+  <text x="850" y="1115" text-anchor="middle" font-size="13" font-weight="700" font-style="normal" text-decoration="underline" fill="#0F172A">id_provodki</text>
+  <ellipse cx="850" cy="1190" rx="86" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="850" y="1195" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">data_provodki</text>
+  <ellipse cx="855" cy="1275" rx="86" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="855" y="1280" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">schet_debeta</text>
+  <ellipse cx="990" cy="1340" rx="86" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="990" y="1345" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">schet_kredita</text>
+  <ellipse cx="1175" cy="1340" rx="86" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="1175" y="1345" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">summa</text>
+  <ellipse cx="1265" cy="1270" rx="86" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="1265" y="1275" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">osnovanie</text>
+  <ellipse cx="1265" cy="1185" rx="86" ry="22" fill="#E6F0F7" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="1265" y="1190" text-anchor="middle" font-size="13" font-weight="600" font-style="italic" text-decoration="none" fill="#0F172A">id_porucheniya</text>
+  <ellipse cx="1260" cy="1105" rx="86" ry="22" fill="#E6F0F7" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="1260" y="1110" text-anchor="middle" font-size="13" font-weight="600" font-style="italic" text-decoration="none" fill="#0F172A">id_operacionista</text>
+  <ellipse cx="1570" cy="840" rx="88" ry="22" fill="#E6F7F1" stroke="#065F46" stroke-width="1.8"/>
+  <text x="1570" y="845" text-anchor="middle" font-size="13" font-weight="700" font-style="normal" text-decoration="underline" fill="#0F172A">id_zapisi</text>
+  <ellipse cx="1765" cy="825" rx="88" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="1765" y="830" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">data_proverki</text>
+  <ellipse cx="1945" cy="855" rx="88" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="1945" y="860" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">kod_115fz</text>
+  <ellipse cx="1965" cy="940" rx="88" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="1965" y="945" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">podozritelnost</text>
+  <ellipse cx="1965" cy="1025" rx="88" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="1965" y="1030" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">reshenie</text>
+  <ellipse cx="1920" cy="1100" rx="88" ry="22" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="1920" y="1105" text-anchor="middle" font-size="13" font-weight="500" font-style="normal" text-decoration="none" fill="#0F172A">kommentarii</text>
+  <ellipse cx="1740" cy="1105" rx="88" ry="22" fill="#E6F0F7" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="1740" y="1110" text-anchor="middle" font-size="13" font-weight="600" font-style="italic" text-decoration="none" fill="#0F172A">id_porucheniya</text>
+  <ellipse cx="1565" cy="1080" rx="88" ry="22" fill="#E6F0F7" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="1565" y="1085" text-anchor="middle" font-size="13" font-weight="600" font-style="italic" text-decoration="none" fill="#0F172A">id_operacionista</text>
+  <circle cx="545.0" cy="360.0" r="13" fill="#FFFFFF" stroke="#065F46" stroke-width="1.5"/>
+  <text x="545.0" y="365.0" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">N</text>
+  <circle cx="1160.0" cy="360.0" r="13" fill="#FFFFFF" stroke="#065F46" stroke-width="1.5"/>
+  <text x="1160.0" y="365.0" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">1</text>
+  <polygon points="680,420 766,460 680,500 594,460" fill="#FEF3C7" stroke="#B45309" stroke-width="2.2"/>
+  <text x="680" y="465" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">работает в</text>
+  <circle cx="1280.0" cy="230.0" r="13" fill="#FFFFFF" stroke="#065F46" stroke-width="1.5"/>
+  <text x="1280.0" y="235.0" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">1</text>
+  <circle cx="1520.0" cy="250.0" r="13" fill="#FFFFFF" stroke="#065F46" stroke-width="1.5"/>
+  <text x="1520.0" y="255.0" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">N</text>
+  <polygon points="1400,200 1486,240 1400,280 1314,240" fill="#FEF3C7" stroke="#B45309" stroke-width="2.2"/>
+  <text x="1400" y="245" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">имеет роль</text>
+  <circle cx="300.0" cy="864.0" r="13" fill="#FFFFFF" stroke="#065F46" stroke-width="1.5"/>
+  <text x="300.0" y="869.0" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">1</text>
+  <circle cx="300.0" cy="1056.0" r="13" fill="#FFFFFF" stroke="#065F46" stroke-width="1.5"/>
+  <text x="300.0" y="1061.0" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">N</text>
+  <polygon points="300,920 386,960 300,1000 214,960" fill="#FEF3C7" stroke="#B45309" stroke-width="2.2"/>
+  <text x="300" y="965" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">владеет</text>
+  <circle cx="542.5" cy="1070.0" r="13" fill="#FFFFFF" stroke="#065F46" stroke-width="1.5"/>
+  <text x="542.5" y="1075.0" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">1</text>
+  <circle cx="807.5" cy="850.0" r="13" fill="#FFFFFF" stroke="#065F46" stroke-width="1.5"/>
+  <text x="807.5" y="855.0" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">N</text>
+  <polygon points="675,920 761,960 675,1000 589,960" fill="#FEF3C7" stroke="#B45309" stroke-width="2.2"/>
+  <text x="675" y="965" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">участвует в</text>
+  <circle cx="1575.0" cy="394.0" r="13" fill="#FFFFFF" stroke="#065F46" stroke-width="1.5"/>
+  <text x="1575.0" y="399.0" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">1</text>
+  <circle cx="1280.0" cy="620.0" r="13" fill="#FFFFFF" stroke="#065F46" stroke-width="1.5"/>
+  <text x="1280.0" y="625.0" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">N</text>
+  <polygon points="1400,460 1486,500 1400,540 1314,500" fill="#FEF3C7" stroke="#B45309" stroke-width="2.2"/>
+  <text x="1400" y="505" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">оформляет</text>
+  <circle cx="1050.0" cy="869.0" r="13" fill="#FFFFFF" stroke="#065F46" stroke-width="1.5"/>
+  <text x="1050.0" y="874.0" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">1</text>
+  <circle cx="1050.0" cy="1071.0" r="13" fill="#FFFFFF" stroke="#065F46" stroke-width="1.5"/>
+  <text x="1050.0" y="1076.0" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">N</text>
+  <polygon points="1050,930 1136,970 1050,1010 964,970" fill="#FEF3C7" stroke="#B45309" stroke-width="2.2"/>
+  <text x="1050" y="975" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">порождает</text>
+  <circle cx="1285.0" cy="795.0" r="13" fill="#FFFFFF" stroke="#065F46" stroke-width="1.5"/>
+  <text x="1285.0" y="800.0" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">1</text>
+  <circle cx="1525.0" cy="905.0" r="13" fill="#FFFFFF" stroke="#065F46" stroke-width="1.5"/>
+  <text x="1525.0" y="910.0" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">1</text>
+  <polygon points="1410,810 1496,850 1410,890 1324,850" fill="#FEF3C7" stroke="#B45309" stroke-width="2.2"/>
+  <text x="1410" y="855" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">проверяется</text>
+  <circle cx="1750.0" cy="449.0" r="13" fill="#FFFFFF" stroke="#065F46" stroke-width="1.5"/>
+  <text x="1750.0" y="454.0" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">1</text>
+  <circle cx="1750.0" cy="771.0" r="13" fill="#FFFFFF" stroke="#065F46" stroke-width="1.5"/>
+  <text x="1750.0" y="776.0" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">N</text>
+  <polygon points="1750,570 1836,610 1750,650 1664,610" fill="#FEF3C7" stroke="#B45309" stroke-width="2.2"/>
+  <text x="1750" y="615" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">фиксирует</text>
+  <rect x="40" y="1385" width="24" height="18" rx="3" fill="#0F2942"/>
+  <text x="72" y="1399" font-size="14" fill="#0F172A">Сущность</text>
+  <ellipse cx="215" cy="1394" rx="22" ry="11" fill="#E6F7F1" stroke="#065F46" stroke-width="1.8"/>
+  <text x="245" y="1399" font-size="14" fill="#0F172A">Первичный ключ (PK)</text>
+  <ellipse cx="455" cy="1394" rx="22" ry="11" fill="#E6F0F7" stroke="#1B4965" stroke-width="1.8"/>
+  <text x="485" y="1399" font-size="14" fill="#0F172A">Внешний ключ (FK)</text>
+  <polygon points="690,1382 715,1394 690,1406 665,1394" fill="#FEF3C7" stroke="#B45309" stroke-width="1.8"/>
+  <text x="725" y="1399" font-size="14" fill="#0F172A">Связь (1:N / 1:1)</text>
+</svg>

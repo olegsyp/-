@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="920" viewBox="0 0 1520 920" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F2942"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D7A5F"/>
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#1B4965" stroke-width="1.6"/>
+    </marker>
+    <marker id="msg-start" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7">
+      <circle cx="5" cy="5" r="3.5" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="1.6"/>
+    </marker>
+    
+  </defs>
+  <rect width="1520" height="920" fill="#FFFFFF"/>
+  <text x="760.0" y="34" text-anchor="middle" font-size="21" font-weight="700" fill="#0F2942">Диаграмма прецедентов (UML Use Case) АБС «ФинансКонтур»</text>
+  <rect x="260" y="60" width="1000" height="825" rx="12" fill="#F8FAFC" stroke="#0F2942" stroke-width="2.5"/>
+  <text x="760" y="92" text-anchor="middle" font-size="18" font-weight="700" fill="#0F2942">АБС «ФинансКонтур»</text>
+  <circle cx="120" cy="172" r="16" fill="#FFFFFF" stroke="#065F46" stroke-width="2.4"/>
+  <line x1="120" y1="188" x2="120" y2="226" stroke="#065F46" stroke-width="2.4"/>
+  <line x1="98" y1="202" x2="142" y2="202" stroke="#065F46" stroke-width="2.4"/>
+  <line x1="120" y1="226" x2="102" y2="254" stroke="#065F46" stroke-width="2.4"/>
+  <line x1="120" y1="226" x2="138" y2="254" stroke="#065F46" stroke-width="2.4"/>
+  <text x="120" y="274" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0F172A">Контрагент</text>
+  <text x="120" y="292" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0F172A">(Клиент)</text>
+  <circle cx="120" cy="522" r="16" fill="#FFFFFF" stroke="#0F2942" stroke-width="2.4"/>
+  <line x1="120" y1="538" x2="120" y2="576" stroke="#0F2942" stroke-width="2.4"/>
+  <line x1="98" y1="552" x2="142" y2="552" stroke="#0F2942" stroke-width="2.4"/>
+  <line x1="120" y1="576" x2="102" y2="604" stroke="#0F2942" stroke-width="2.4"/>
+  <line x1="120" y1="576" x2="138" y2="604" stroke="#0F2942" stroke-width="2.4"/>
+  <text x="120" y="624" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0F172A">Операционист</text>
+  <text x="120" y="642" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0F172A">РКО</text>
+  <circle cx="1400" cy="222" r="16" fill="#FFFFFF" stroke="#B45309" stroke-width="2.4"/>
+  <line x1="1400" y1="238" x2="1400" y2="276" stroke="#B45309" stroke-width="2.4"/>
+  <line x1="1378" y1="252" x2="1422" y2="252" stroke="#B45309" stroke-width="2.4"/>
+  <line x1="1400" y1="276" x2="1382" y2="304" stroke="#B45309" stroke-width="2.4"/>
+  <line x1="1400" y1="276" x2="1418" y2="304" stroke="#B45309" stroke-width="2.4"/>
+  <text x="1400" y="324" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0F172A">Инспектор</text>
+  <text x="1400" y="342" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0F172A">финмониторинга</text>
+  <text x="1400" y="360" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0F172A">(115-ФЗ)</text>
+  <circle cx="1400" cy="642" r="16" fill="#FFFFFF" stroke="#1B4965" stroke-width="2.4"/>
+  <line x1="1400" y1="658" x2="1400" y2="696" stroke="#1B4965" stroke-width="2.4"/>
+  <line x1="1378" y1="672" x2="1422" y2="672" stroke="#1B4965" stroke-width="2.4"/>
+  <line x1="1400" y1="696" x2="1382" y2="724" stroke="#1B4965" stroke-width="2.4"/>
+  <line x1="1400" y1="696" x2="1418" y2="724" stroke="#1B4965" stroke-width="2.4"/>
+  <text x="1400" y="744" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0F172A">Главный</text>
+  <text x="1400" y="762" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0F172A">бухгалтер</text>
+  <ellipse cx="460" cy="145" rx="145" ry="34" fill="#E6F7F1" stroke="#0D7A5F" stroke-width="2"/>
+  <text x="460" y="141.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">Просмотр остатков</text>
+  <text x="460" y="158.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">и выписок</text>
+  <ellipse cx="460" cy="240" rx="150" ry="34" fill="#E6F7F1" stroke="#0D7A5F" stroke-width="2"/>
+  <text x="460" y="236.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">Подача платёжного</text>
+  <text x="460" y="253.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">поручения</text>
+  <ellipse cx="815" cy="165" rx="130" ry="32" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="2"/>
+  <text x="815" y="169.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">Подписание ЭЦП</text>
+  <ellipse cx="815" cy="250" rx="145" ry="34" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="2"/>
+  <text x="815" y="246.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">Отзыв неисполненного</text>
+  <text x="815" y="263.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">платежа</text>
+  <ellipse cx="460" cy="375" rx="145" ry="34" fill="#FFFFFF" stroke="#1B4965" stroke-width="2"/>
+  <text x="460" y="371.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">Регистрация</text>
+  <text x="460" y="388.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">контрагента</text>
+  <ellipse cx="460" cy="475" rx="150" ry="34" fill="#FFFFFF" stroke="#1B4965" stroke-width="2"/>
+  <text x="460" y="471.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">Открытие расчётного</text>
+  <text x="460" y="488.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">счёта</text>
+  <ellipse cx="460" cy="580" rx="150" ry="34" fill="#FFFFFF" stroke="#1B4965" stroke-width="2"/>
+  <text x="460" y="576.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">Приём и обработка</text>
+  <text x="460" y="593.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">платёжного поручения</text>
+  <ellipse cx="815" cy="580" rx="145" ry="34" fill="#FFFFFF" stroke="#1B4965" stroke-width="2"/>
+  <text x="815" y="576.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">Проверка баланса</text>
+  <text x="815" y="593.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">и реквизитов</text>
+  <ellipse cx="460" cy="680" rx="150" ry="34" fill="#FFFFFF" stroke="#1B4965" stroke-width="2"/>
+  <text x="460" y="676.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">Формирование выписки</text>
+  <text x="460" y="693.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">по счёту</text>
+  <ellipse cx="1060" cy="340" rx="155" ry="36" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="1060" y="336.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">Мониторинг операций</text>
+  <text x="1060" y="353.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">по 115-ФЗ</text>
+  <ellipse cx="1060" cy="445" rx="155" ry="36" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="1060" y="441.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">Блокировка</text>
+  <text x="1060" y="458.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">подозрительного ПП</text>
+  <ellipse cx="1060" cy="540" rx="155" ry="34" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="1060" y="536.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">Ведение журнала</text>
+  <text x="1060" y="553.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">финмониторинга</text>
+  <ellipse cx="1050" cy="665" rx="160" ry="36" fill="#E6F0F7" stroke="#0F2942" stroke-width="2"/>
+  <text x="1050" y="661.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">Утверждение</text>
+  <text x="1050" y="678.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">бухгалтерских проводок</text>
+  <ellipse cx="1050" cy="755" rx="160" ry="34" fill="#E6F0F7" stroke="#0F2942" stroke-width="2"/>
+  <text x="1050" y="751.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">Закрытие</text>
+  <text x="1050" y="768.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">операционного дня</text>
+  <ellipse cx="740" cy="785" rx="160" ry="36" fill="#E6F0F7" stroke="#0F2942" stroke-width="2"/>
+  <text x="740" y="781.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">Контроль оборотно-</text>
+  <text x="740" y="798.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">сальдовой ведомости</text>
+  <line x1="145" y1="200" x2="315" y2="145" stroke="#065F46" stroke-width="1.8"/>
+  <line x1="145" y1="210" x2="310" y2="240" stroke="#065F46" stroke-width="1.8"/>
+  <line x1="145" y1="540" x2="315" y2="375" stroke="#0F2942" stroke-width="1.8"/>
+  <line x1="145" y1="550" x2="310" y2="475" stroke="#0F2942" stroke-width="1.8"/>
+  <line x1="145" y1="560" x2="310" y2="580" stroke="#0F2942" stroke-width="1.8"/>
+  <line x1="145" y1="575" x2="310" y2="680" stroke="#0F2942" stroke-width="1.8"/>
+  <line x1="1375" y1="260" x2="1215" y2="340" stroke="#B45309" stroke-width="1.8"/>
+  <line x1="1375" y1="275" x2="1215" y2="540" stroke="#B45309" stroke-width="1.8"/>
+  <line x1="1375" y1="670" x2="1210" y2="665" stroke="#1B4965" stroke-width="1.8"/>
+  <line x1="1375" y1="685" x2="1210" y2="755" stroke="#1B4965" stroke-width="1.8"/>
+  <line x1="1375" y1="700" x2="900" y2="785" stroke="#1B4965" stroke-width="1.8"/>
+  <line x1="600" y1="225" x2="685" y2="175" stroke="#475569" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+  <rect x="603" y="177" width="84" height="15" rx="3" fill="#F8FAFC"/>
+  <text x="645" y="188" text-anchor="middle" font-size="11.5" font-style="italic" fill="#475569">«include»</text>
+  <line x1="670" y1="250" x2="610" y2="242" stroke="#475569" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+  <rect x="600" y="254" width="84" height="15" rx="3" fill="#F8FAFC"/>
+  <text x="642" y="265" text-anchor="middle" font-size="11.5" font-style="italic" fill="#475569">«extend»</text>
+  <line x1="460" y1="441" x2="460" y2="409" stroke="#475569" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+  <rect x="470" y="417" width="84" height="15" rx="3" fill="#F8FAFC"/>
+  <text x="512" y="428" text-anchor="middle" font-size="11.5" font-style="italic" fill="#475569">«include»</text>
+  <line x1="610" y1="580" x2="670" y2="580" stroke="#475569" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+  <rect x="598" y="557" width="84" height="15" rx="3" fill="#F8FAFC"/>
+  <text x="640" y="568" text-anchor="middle" font-size="11.5" font-style="italic" fill="#475569">«include»</text>
+  <line x1="1060" y1="409" x2="1060" y2="376" stroke="#475569" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+  <rect x="1068" y="385" width="84" height="15" rx="3" fill="#F8FAFC"/>
+  <text x="1110" y="396" text-anchor="middle" font-size="11.5" font-style="italic" fill="#475569">«extend»</text>
+</svg>

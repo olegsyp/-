@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="940" viewBox="0 0 1360 940">
+<defs>
+  <marker id="inherit" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+    <polygon points="1,1 13,7 1,13" fill="#ffffff" stroke="#1E293B" stroke-width="1.6"/>
+  </marker>
+  <marker id="comp" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="10" orient="auto">
+    <polygon points="1,6 7,1 13,6 7,11" fill="#1E293B" stroke="#1E293B" stroke-width="1.2"/>
+  </marker>
+  <filter id="sh" x="-4%" y="-4%" width="110%" height="112%">
+    <feDropShadow dx="1" dy="2" stdDeviation="2" flood-opacity="0.12"/>
+  </filter>
+</defs>
+
+<!--  Class 1: Department (Подразделение)  -->
+<g filter="url(#sh)">
+  <rect x="40" y="30" width="250" height="165" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+  <rect x="40" y="30" width="250" height="32" rx="4" fill="#E0F2FE" stroke="#1E293B" stroke-width="1.8"/>
+  <text x="165" y="51" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Department (Подразделение)</text>
+  <line x1="40" y1="115" x2="290" y2="115" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="50" y="80" font-family="Consolas, monospace" font-size="11" fill="#334155">- departmentId: int</text>
+  <text x="50" y="95" font-family="Consolas, monospace" font-size="11" fill="#334155">- title: string</text>
+  <text x="50" y="110" font-family="Consolas, monospace" font-size="11" fill="#334155">- managerFIO: string</text>
+  <text x="50" y="132" font-family="Consolas, monospace" font-size="11" fill="#1E293B">+ getVacantPositions(): list</text>
+  <text x="50" y="147" font-family="Consolas, monospace" font-size="11" fill="#1E293B">+ getStaffCount(): int</text>
+  <text x="50" y="162" font-family="Consolas, monospace" font-size="11" fill="#1E293B">+ addEmployee(emp: Employee)</text>
+  <text x="50" y="177" font-family="Consolas, monospace" font-size="11" fill="#1E293B">+ removeEmployee(emp: Employee)</text>
+</g>
+
+<!--  Class 2: Position (Должность)  -->
+<g filter="url(#sh)">
+  <rect x="380" y="30" width="260" height="165" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+  <rect x="380" y="30" width="260" height="32" rx="4" fill="#E0F2FE" stroke="#1E293B" stroke-width="1.8"/>
+  <text x="510" y="51" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Position (Должность)</text>
+  <line x1="380" y1="120" x2="640" y2="120" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="390" y="80" font-family="Consolas, monospace" font-size="11" fill="#334155">- positionId: int</text>
+  <text x="390" y="95" font-family="Consolas, monospace" font-size="11" fill="#334155">- title: string</text>
+  <text x="390" y="110" font-family="Consolas, monospace" font-size="11" fill="#334155">- baseSalary: decimal</text>
+  <text x="390" y="137" font-family="Consolas, monospace" font-size="11" fill="#1E293B">+ updateSalary(newSal: decimal)</text>
+  <text x="390" y="152" font-family="Consolas, monospace" font-size="11" fill="#1E293B">+ checkRequirements(c): bool</text>
+  <text x="390" y="167" font-family="Consolas, monospace" font-size="11" fill="#1E293B">+ getBonusRate(): float</text>
+</g>
+
+<!--  Class 3: StaffSchedule (Штатное расписание)  -->
+<g filter="url(#sh)">
+  <rect x="730" y="30" width="250" height="165" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+  <rect x="730" y="30" width="250" height="32" rx="4" fill="#E0F2FE" stroke="#1E293B" stroke-width="1.8"/>
+  <text x="855" y="51" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">StaffSchedule (Штатное расписание)</text>
+  <line x1="730" y1="115" x2="980" y2="115" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="740" y="80" font-family="Consolas, monospace" font-size="11" fill="#334155">- scheduleId: int</text>
+  <text x="740" y="95" font-family="Consolas, monospace" font-size="11" fill="#334155">- totalRates: float</text>
+  <text x="740" y="110" font-family="Consolas, monospace" font-size="11" fill="#334155">- occupiedRates: float</text>
+  <text x="740" y="132" font-family="Consolas, monospace" font-size="11" fill="#1E293B">+ isRateAvailable(): bool</text>
+  <text x="740" y="147" font-family="Consolas, monospace" font-size="11" fill="#1E293B">+ reserveRate(rate: float)</text>
+  <text x="740" y="162" font-family="Consolas, monospace" font-size="11" fill="#1E293B">+ releaseRate(rate: float)</text>
+</g>
+
+<!--  Class 4: Employee (Сотрудник / Личное дело)  -->
+<g filter="url(#sh)">
+  <rect x="380" y="270" width="260" height="225" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+  <rect x="380" y="270" width="260" height="32" rx="4" fill="#FEF3C7" stroke="#1E293B" stroke-width="1.8"/>
+  <text x="510" y="291" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Employee (Сотрудник)</text>
+  <line x1="380" y1="395" x2="640" y2="395" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="390" y="318" font-family="Consolas, monospace" font-size="11" fill="#334155">- employeeId: int</text>
+  <text x="390" y="333" font-family="Consolas, monospace" font-size="11" fill="#334155">- fio: string</text>
+  <text x="390" y="348" font-family="Consolas, monospace" font-size="11" fill="#334155">- passportData: string</text>
+  <text x="390" y="363" font-family="Consolas, monospace" font-size="11" fill="#334155">- snils: string</text>
+  <text x="390" y="378" font-family="Consolas, monospace" font-size="11" fill="#334155">- status: string</text>
+  <text x="390" y="412" font-family="Consolas, monospace" font-size="11" fill="#1E293B">+ updatePersonalData()</text>
+  <text x="390" y="427" font-family="Consolas, monospace" font-size="11" fill="#1E293B">+ calculateSeniority(): int</text>
+  <text x="390" y="442" font-family="Consolas, monospace" font-size="11" fill="#1E293B">+ changeStatus(st: string)</text>
+  <text x="390" y="457" font-family="Consolas, monospace" font-size="11" fill="#1E293B">+ getRemainingVacation(): int</text>
+</g>
+
+<!--  Class 5: EmploymentContract (Трудовой договор)  -->
+<g filter="url(#sh)">
+  <rect x="40" y="290" width="250" height="190" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+  <rect x="40" y="290" width="250" height="32" rx="4" fill="#E0F2FE" stroke="#1E293B" stroke-width="1.8"/>
+  <text x="165" y="311" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">EmploymentContract (Договор)</text>
+  <line x1="40" y1="395" x2="290" y2="395" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="50" y="338" font-family="Consolas, monospace" font-size="11" fill="#334155">- contractId: int</text>
+  <text x="50" y="353" font-family="Consolas, monospace" font-size="11" fill="#334155">- contractNumber: string</text>
+  <text x="50" y="368" font-family="Consolas, monospace" font-size="11" fill="#334155">- signDate: date</text>
+  <text x="50" y="383" font-family="Consolas, monospace" font-size="11" fill="#334155">- salary: decimal</text>
+  <text x="50" y="412" font-family="Consolas, monospace" font-size="11" fill="#1E293B">+ prolongContract(m: int)</text>
+  <text x="50" y="427" font-family="Consolas, monospace" font-size="11" fill="#1E293B">+ terminateContract()</text>
+  <text x="50" y="442" font-family="Consolas, monospace" font-size="11" fill="#1E293B">+ generateDoc(): byte[]</text>
+</g>
+
+<!--  Class 6: PersonnelOrder (Абстрактный кадровый приказ)  -->
+<g filter="url(#sh)">
+  <rect x="730" y="280" width="250" height="195" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+  <rect x="730" y="280" width="250" height="32" rx="4" fill="#FEF3C7" stroke="#1E293B" stroke-width="1.8"/>
+  <text x="855" y="298" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-style="italic" fill="#0F172A">&lt;&lt;abstract&gt;&gt;</text>
+  <text x="855" y="310" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">PersonnelOrder (Приказ)</text>
+  <line x1="730" y1="390" x2="980" y2="390" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="740" y="335" font-family="Consolas, monospace" font-size="11" fill="#334155">- orderId: int</text>
+  <text x="740" y="350" font-family="Consolas, monospace" font-size="11" fill="#334155">- orderNumber: string</text>
+  <text x="740" y="365" font-family="Consolas, monospace" font-size="11" fill="#334155">- orderDate: date</text>
+  <text x="740" y="380" font-family="Consolas, monospace" font-size="11" fill="#334155">- status: string</text>
+  <text x="740" y="410" font-family="Consolas, monospace" font-size="11" fill="#1E293B">+ registerOrder()</text>
+  <text x="740" y="425" font-family="Consolas, monospace" font-size="11" fill="#1E293B">+ approveOrder()</text>
+  <text x="740" y="440" font-family="Consolas, monospace" font-size="11" fill="#1E293B">+ printOrderForm(): byte[]</text>
+</g>
+
+<!--  Class 7: HiringOrder (Приказ о приёме Т-1)  -->
+<g filter="url(#sh)">
+  <rect x="610" y="560" width="230" height="140" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+  <rect x="610" y="560" width="230" height="30" rx="4" fill="#E0F2FE" stroke="#1E293B" stroke-width="1.8"/>
+  <text x="725" y="580" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">HiringOrder (Приказ Т-1)</text>
+  <line x1="610" y1="630" x2="840" y2="630" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="620" y="605" font-family="Consolas, monospace" font-size="11" fill="#334155">- probationEndDate: date</text>
+  <text x="620" y="620" font-family="Consolas, monospace" font-size="11" fill="#334155">- initialSalary: decimal</text>
+  <text x="620" y="652" font-family="Consolas, monospace" font-size="11" fill="#1E293B">+ executeHiring()</text>
+  <text x="620" y="667" font-family="Consolas, monospace" font-size="11" fill="#1E293B">+ setProbation(m: int)</text>
+</g>
+
+<!--  Class 8: VacationOrder (Приказ об отпуске Т-6)  -->
+<g filter="url(#sh)">
+  <rect x="880" y="560" width="230" height="140" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+  <rect x="880" y="560" width="230" height="30" rx="4" fill="#E0F2FE" stroke="#1E293B" stroke-width="1.8"/>
+  <text x="995" y="580" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">VacationOrder (Приказ Т-6)</text>
+  <line x1="880" y1="630" x2="1110" y2="630" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="890" y="605" font-family="Consolas, monospace" font-size="11" fill="#334155">- startDate: date</text>
+  <text x="890" y="620" font-family="Consolas, monospace" font-size="11" fill="#334155">- daysCount: int</text>
+  <text x="890" y="652" font-family="Consolas, monospace" font-size="11" fill="#1E293B">+ recalculateDays()</text>
+  <text x="890" y="667" font-family="Consolas, monospace" font-size="11" fill="#1E293B">+ checkBalance(): bool</text>
+</g>
+
+<!--  Class 9: Vacation (Отпуск)  -->
+<g filter="url(#sh)">
+  <rect x="1040" y="280" width="260" height="180" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+  <rect x="1040" y="280" width="260" height="32" rx="4" fill="#E0F2FE" stroke="#1E293B" stroke-width="1.8"/>
+  <text x="1170" y="301" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Vacation (Учёт отпуска)</text>
+  <line x1="1040" y1="375" x2="1300" y2="375" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="1050" y="328" font-family="Consolas, monospace" font-size="11" fill="#334155">- vacationId: int</text>
+  <text x="1050" y="343" font-family="Consolas, monospace" font-size="11" fill="#334155">- vacationType: string</text>
+  <text x="1050" y="358" font-family="Consolas, monospace" font-size="11" fill="#334155">- daysAllocated: int</text>
+  <text x="1050" y="392" font-family="Consolas, monospace" font-size="11" fill="#1E293B">+ requestVacation(d: int)</text>
+  <text x="1050" y="407" font-family="Consolas, monospace" font-size="11" fill="#1E293B">+ calculateRemaining(): int</text>
+  <text x="1050" y="422" font-family="Consolas, monospace" font-size="11" fill="#1E293B">+ approveVacation()</text>
+</g>
+
+<!--  Class 10: TimeSheetRecord (Запись табеля Т-13)  -->
+<g filter="url(#sh)">
+  <rect x="380" y="580" width="260" height="180" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+  <rect x="380" y="580" width="260" height="32" rx="4" fill="#E0F2FE" stroke="#1E293B" stroke-width="1.8"/>
+  <text x="510" y="601" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">TimeSheetRecord (Табель Т-13)</text>
+  <line x1="380" y1="675" x2="640" y2="675" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="390" y="628" font-family="Consolas, monospace" font-size="11" fill="#334155">- recordId: int</text>
+  <text x="390" y="643" font-family="Consolas, monospace" font-size="11" fill="#334155">- monthYear: string</text>
+  <text x="390" y="658" font-family="Consolas, monospace" font-size="11" fill="#334155">- hoursWorked: int</text>
+  <text x="390" y="692" font-family="Consolas, monospace" font-size="11" fill="#1E293B">+ recordHours(h: int)</text>
+  <text x="390" y="707" font-family="Consolas, monospace" font-size="11" fill="#1E293B">+ calculateNormRatio(): float</text>
+  <text x="390" y="722" font-family="Consolas, monospace" font-size="11" fill="#1E293B">+ exportToPayroll()</text>
+</g>
+
+<!--  CONNECTORS & MULTIPLICITIES  -->
+<!--  Department -> Position (1 to 1..*)  -->
+<line x1="290" y1="100" x2="380" y2="100" stroke="#1E293B" stroke-width="1.6"/>
+<text x="305" y="92" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">1</text>
+<text x="360" y="92" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">1..*</text>
+
+<!--  Position -> StaffSchedule (1 to 1)  -->
+<line x1="640" y1="100" x2="730" y2="100" stroke="#1E293B" stroke-width="1.6"/>
+<text x="655" y="92" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">1</text>
+<text x="710" y="92" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">1</text>
+
+<!--  Position -> Employee (1 to 0..*)  -->
+<line x1="510" y1="195" x2="510" y2="270" stroke="#1E293B" stroke-width="1.6"/>
+<text x="520" y="215" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">1</text>
+<text x="520" y="255" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">0..*</text>
+
+<!--  Employee -> EmploymentContract (1 to 1 composition)  -->
+<line x1="380" y1="380" x2="290" y2="380" stroke="#1E293B" stroke-width="1.6" marker-start="url(#comp)"/>
+<text x="360" y="372" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">1</text>
+<text x="305" y="372" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">1</text>
+
+<!--  Employee -> PersonnelOrder (1 to 0..*)  -->
+<line x1="640" y1="370" x2="730" y2="370" stroke="#1E293B" stroke-width="1.6"/>
+<text x="655" y="362" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">1</text>
+<text x="710" y="362" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">0..*</text>
+
+<!--  PersonnelOrder -> Vacation (1 to 1)  -->
+<line x1="980" y1="370" x2="1040" y2="370" stroke="#1E293B" stroke-width="1.6"/>
+<text x="995" y="362" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">1</text>
+<text x="1025" y="362" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">1</text>
+
+<!--  Generalization: HiringOrder -> PersonnelOrder  -->
+<line x1="725" y1="560" x2="725" y2="510" stroke="#1E293B" stroke-width="1.6"/>
+<line x1="725" y1="510" x2="840" y2="510" stroke="#1E293B" stroke-width="1.6"/>
+<line x1="840" y1="510" x2="840" y2="475" stroke="#1E293B" stroke-width="1.6" marker-end="url(#inherit)"/>
+
+<!--  Generalization: VacationOrder -> PersonnelOrder  -->
+<line x1="995" y1="560" x2="995" y2="510" stroke="#1E293B" stroke-width="1.6"/>
+<line x1="995" y1="510" x2="860" y2="510" stroke="#1E293B" stroke-width="1.6"/>
+<line x1="860" y1="510" x2="860" y2="475" stroke="#1E293B" stroke-width="1.6" marker-end="url(#inherit)"/>
+
+<!--  Employee -> TimeSheetRecord (1 to 0..*)  -->
+<line x1="510" y1="495" x2="510" y2="580" stroke="#1E293B" stroke-width="1.6"/>
+<text x="520" y="515" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">1</text>
+<text x="520" y="565" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">0..*</text>
+
+</svg>

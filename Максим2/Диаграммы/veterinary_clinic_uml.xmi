@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1">
+  <uml:Model xmi:id="Model_VetClinic" name="ИС Проектирование информационной системы ветеринарной клиники">
+    <packagedElement xmi:type="uml:PrimitiveType" xmi:id="Type_String" name="String"/>
+    <packagedElement xmi:type="uml:PrimitiveType" xmi:id="Type_Int" name="int"/>
+    <packagedElement xmi:type="uml:PrimitiveType" xmi:id="Type_Decimal" name="Decimal"/>
+    <packagedElement xmi:type="uml:PrimitiveType" xmi:id="Type_Date" name="Date"/>
+    <packagedElement xmi:type="uml:PrimitiveType" xmi:id="Type_DateTime" name="DateTime"/>
+
+    <!-- Package 1: Use Case Model -->
+    <packagedElement xmi:type="uml:Package" xmi:id="Pkg_UseCase" name="Диаграмма прецедентов">
+      <packagedElement xmi:type="uml:Actor" xmi:id="Actor_Director" name="Главный врач (Директор)"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="Actor_Admin" name="Администратор регистратуры"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="Actor_Owner" name="Владелец животного (Клиент)"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="Actor_VetDoc" name="Ветеринарный врач (специалист)"/>
+
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_ManagePricelist" name="Управление прейскурантом услуг и тарифами"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_ControlReports" name="Контроль сменной и финансовой отчётности"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_VaccineReport" name="Формирование отчёта по расходу вакцин для надзора"/>
+
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_RegOwnerPet" name="Регистрация владельца и оформление ЭМК питомца"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_BookApp" name="Запись питомца на приём к профильному ветврачу">
+        <include xmi:type="uml:Include" xmi:id="Inc_Book_Check" addition="UC_CheckSched"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_CheckSched" name="Проверка графика работы и занятости врачей"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_ChangeApp" name="Перенос или отмена записи на приём">
+        <extend xmi:type="uml:Extend" xmi:id="Ext_Change_Book" extendedCase="UC_BookApp"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_AcceptPay" name="Оформление счёта и приём оплаты услуг клиники"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_ShiftReport" name="Формирование сменного кассового отчёта"/>
+
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_ViewServices" name="Просмотр прейскуранта услуг и графика работы"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_OnlineBooking" name="Подача онлайн-заявки на приём к ветврачу">
+        <include xmi:type="uml:Include" xmi:id="Inc_Online_View" addition="UC_ViewServices"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_OnlinePay" name="Безналичная онлайн-оплата ветеринарных услуг">
+        <extend xmi:type="uml:Extend" xmi:id="Ext_Online_Pay" extendedCase="UC_OnlineBooking"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_GetEMKExtract" name="Получение электронной выписки и листа назначений"/>
+
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_MaintainEMK" name="Ведение протокола приёма и истории болезни (ЭМК)">
+        <include xmi:type="uml:Include" xmi:id="Inc_EMK_Diag" addition="UC_MakeDiagnosis"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_MakeDiagnosis" name="Внесение диагноза и назначение исследований"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_RegVaccine" name="Регистрация вакцинации и чипирования питомца">
+        <extend xmi:type="uml:Extend" xmi:id="Ext_Vacc_EMK" extendedCase="UC_MaintainEMK"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_WriteOffMeds" name="Списание медикаментов и биопрепаратов в ИС"/>
+
+      <!-- Associations -->
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_1"><memberEnd xmi:idref="E1_A"/><memberEnd xmi:idref="E1_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E1_A" type="Actor_Director" association="Assoc_1"/><ownedEnd xmi:type="uml:Property" xmi:id="E1_B" type="UC_ManagePricelist" association="Assoc_1"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_2"><memberEnd xmi:idref="E2_A"/><memberEnd xmi:idref="E2_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E2_A" type="Actor_Director" association="Assoc_2"/><ownedEnd xmi:type="uml:Property" xmi:id="E2_B" type="UC_ControlReports" association="Assoc_2"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_3"><memberEnd xmi:idref="E3_A"/><memberEnd xmi:idref="E3_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E3_A" type="Actor_Director" association="Assoc_3"/><ownedEnd xmi:type="uml:Property" xmi:id="E3_B" type="UC_VaccineReport" association="Assoc_3"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_4"><memberEnd xmi:idref="E4_A"/><memberEnd xmi:idref="E4_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E4_A" type="Actor_Admin" association="Assoc_4"/><ownedEnd xmi:type="uml:Property" xmi:id="E4_B" type="UC_RegOwnerPet" association="Assoc_4"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_5"><memberEnd xmi:idref="E5_A"/><memberEnd xmi:idref="E5_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E5_A" type="Actor_Admin" association="Assoc_5"/><ownedEnd xmi:type="uml:Property" xmi:id="E5_B" type="UC_BookApp" association="Assoc_5"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_6"><memberEnd xmi:idref="E6_A"/><memberEnd xmi:idref="E6_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E6_A" type="Actor_Admin" association="Assoc_6"/><ownedEnd xmi:type="uml:Property" xmi:id="E6_B" type="UC_AcceptPay" association="Assoc_6"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_7"><memberEnd xmi:idref="E7_A"/><memberEnd xmi:idref="E7_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E7_A" type="Actor_Admin" association="Assoc_7"/><ownedEnd xmi:type="uml:Property" xmi:id="E7_B" type="UC_ShiftReport" association="Assoc_7"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_8"><memberEnd xmi:idref="E8_A"/><memberEnd xmi:idref="E8_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E8_A" type="Actor_Owner" association="Assoc_8"/><ownedEnd xmi:type="uml:Property" xmi:id="E8_B" type="UC_ViewServices" association="Assoc_8"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_9"><memberEnd xmi:idref="E9_A"/><memberEnd xmi:idref="E9_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E9_A" type="Actor_Owner" association="Assoc_9"/><ownedEnd xmi:type="uml:Property" xmi:id="E9_B" type="UC_OnlineBooking" association="Assoc_9"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_10"><memberEnd xmi:idref="E10_A"/><memberEnd xmi:idref="E10_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E10_A" type="Actor_Owner" association="Assoc_10"/><ownedEnd xmi:type="uml:Property" xmi:id="E10_B" type="UC_GetEMKExtract" association="Assoc_10"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_11"><memberEnd xmi:idref="E11_A"/><memberEnd xmi:idref="E11_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E11_A" type="Actor_VetDoc" association="Assoc_11"/><ownedEnd xmi:type="uml:Property" xmi:id="E11_B" type="UC_MaintainEMK" association="Assoc_11"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="Assoc_12"><memberEnd xmi:idref="E12_A"/><memberEnd xmi:idref="E12_B"/><ownedEnd xmi:type="uml:Property" xmi:id="E12_A" type="Actor_VetDoc" association="Assoc_12"/><ownedEnd xmi:type="uml:Property" xmi:id="E12_B" type="UC_WriteOffMeds" association="Assoc_12"/></packagedElement>
+    </packagedElement>
+
+    <!-- Package 2: Class Model -->
+    <packagedElement xmi:type="uml:Package" xmi:id="Pkg_Class" name="Диаграмма классов">
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Position" name="Должность">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Pos_Id" name="ID_должности" type="Type_Int" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Pos_Title" name="Название" type="Type_String" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Pos_Salary" name="Оклад" type="Type_Decimal" visibility="private"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Op_Pos_GetInfo" name="получитьИнфо" visibility="public"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Employee" name="Сотрудник">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Emp_Id" name="ID_сотрудника" type="Type_Int" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Emp_FCs" name="ФИО" type="Type_String" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Emp_Phone" name="Телефон" type="Type_String" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Emp_PosId" name="ID_должности" type="Type_Int" visibility="private"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Op_Emp_Open" name="открытьСмену" visibility="public"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Op_Emp_Close" name="закрытьСмену" visibility="public"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_VetDoctor" name="ВетВрач">
+        <generalization xmi:type="uml:Generalization" xmi:id="Gen_VetDoc_Emp" general="Cls_Employee"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Doc_Spec" name="Специализация" type="Type_String" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Doc_Lic" name="НомерЛицензии" type="Type_String" visibility="private"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Op_Doc_Examine" name="провестиОсмотр" visibility="public"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Op_Doc_Diag" name="поставитьДиагноз" visibility="public"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Op_Doc_WriteOff" name="списатьМедикаменты" visibility="public"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Owner" name="Владелец">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Own_Id" name="ID_владельца" type="Type_Int" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Own_FCs" name="ФИО" type="Type_String" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Own_Phone" name="Телефон" type="Type_String" visibility="private"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Op_Own_Reg" name="зарегистрироваться" visibility="public"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Pet" name="Питомец">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Pet_Id" name="ID_питомца" type="Type_Int" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Pet_Name" name="Кличка" type="Type_String" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Pet_Species" name="ВидЖивотного" type="Type_String" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Pet_Chip" name="НомерЧипа" type="Type_String" visibility="private"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Op_Pet_EMK" name="получитьМедкарту" visibility="public"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Appointment" name="Приём">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_App_Id" name="ID_приёма" type="Type_Int" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_App_Date" name="ДатаВремя" type="Type_DateTime" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_App_Diag" name="Диагноз" type="Type_String" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_App_Cost" name="ИтоговаяСтоимость" type="Type_Decimal" visibility="private"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Op_App_Finish" name="завершитьПриём" visibility="public"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Op_App_Calc" name="рассчитатьСтоимость" visibility="public"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Service" name="Услуга">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Srv_Id" name="ID_услуги" type="Type_Int" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Srv_Title" name="Название" type="Type_String" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Srv_Price" name="БазоваяЦена" type="Type_Decimal" visibility="private"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Op_Srv_Update" name="обновитьЦену" visibility="public"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Payment" name="Платёж">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Pay_Id" name="ID_платежа" type="Type_Int" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Pay_Amount" name="Сумма" type="Type_Decimal" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Attr_Pay_Receipt" name="НомерЧека" type="Type_String" visibility="private"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Op_Pay_Process" name="провестиПлатёж" visibility="public"/>
+      </packagedElement>
+    </packagedElement>
+  </uml:Model>
+</xmi:XMI>
