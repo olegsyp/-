@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="920" viewBox="0 0 1520 920">
+<rect x="0" y="0" width="1520" height="920" fill="#FFFFFF"/>
+<text x="760" y="36" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#0F172A" text-anchor="middle">Диаграмма прецедентов (UML Use Case) ИС автовокзала</text>
+<rect x="280" y="62" width="960" height="825" rx="12" ry="12" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.5"/>
+<text x="760" y="92" font-family="DejaVu Sans" font-size="16" font-weight="bold" fill="#1E3A8A" text-anchor="middle">ИС «Учёт пассажирских перевозок автовокзала»</text>
+<ellipse cx="125" cy="195" rx="18" ry="18" fill="#EFF6FF" stroke="#1E40AF" stroke-width="2.4"/>
+<line x1="125" y1="213" x2="125" y2="257" stroke="#1E40AF" stroke-width="2.4"/>
+<line x1="101" y1="229" x2="149" y2="229" stroke="#1E40AF" stroke-width="2.4"/>
+<line x1="125" y1="257" x2="105" y2="287" stroke="#1E40AF" stroke-width="2.4"/>
+<line x1="125" y1="257" x2="145" y2="287" stroke="#1E40AF" stroke-width="2.4"/>
+<text x="125" y="307" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">Билетный</text>
+<text x="125" y="323" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">кассир</text>
+<ellipse cx="125" cy="580" rx="18" ry="18" fill="#EFF6FF" stroke="#1E40AF" stroke-width="2.4"/>
+<line x1="125" y1="598" x2="125" y2="642" stroke="#1E40AF" stroke-width="2.4"/>
+<line x1="101" y1="614" x2="149" y2="614" stroke="#1E40AF" stroke-width="2.4"/>
+<line x1="125" y1="642" x2="105" y2="672" stroke="#1E40AF" stroke-width="2.4"/>
+<line x1="125" y1="642" x2="145" y2="672" stroke="#1E40AF" stroke-width="2.4"/>
+<text x="125" y="692" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">Контролёр</text>
+<text x="125" y="708" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">перрона</text>
+<ellipse cx="1395" cy="220" rx="18" ry="18" fill="#EFF6FF" stroke="#1E40AF" stroke-width="2.4"/>
+<line x1="1395" y1="238" x2="1395" y2="282" stroke="#1E40AF" stroke-width="2.4"/>
+<line x1="1371" y1="254" x2="1419" y2="254" stroke="#1E40AF" stroke-width="2.4"/>
+<line x1="1395" y1="282" x2="1375" y2="312" stroke="#1E40AF" stroke-width="2.4"/>
+<line x1="1395" y1="282" x2="1415" y2="312" stroke="#1E40AF" stroke-width="2.4"/>
+<text x="1395" y="332" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">Диспетчер</text>
+<ellipse cx="1395" cy="610" rx="18" ry="18" fill="#EFF6FF" stroke="#1E40AF" stroke-width="2.4"/>
+<line x1="1395" y1="628" x2="1395" y2="672" stroke="#1E40AF" stroke-width="2.4"/>
+<line x1="1371" y1="644" x2="1419" y2="644" stroke="#1E40AF" stroke-width="2.4"/>
+<line x1="1395" y1="672" x2="1375" y2="702" stroke="#1E40AF" stroke-width="2.4"/>
+<line x1="1395" y1="672" x2="1415" y2="702" stroke="#1E40AF" stroke-width="2.4"/>
+<text x="1395" y="722" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">Начальник</text>
+<text x="1395" y="738" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">автовокзала</text>
+<line x1="155" y1="240" x2="610" y2="145" stroke="#64748B" stroke-width="1.8"/>
+<line x1="155" y1="240" x2="325" y2="225" stroke="#64748B" stroke-width="1.8"/>
+<line x1="155" y1="240" x2="295" y2="340" stroke="#64748B" stroke-width="1.8"/>
+<line x1="155" y1="240" x2="295" y2="455" stroke="#64748B" stroke-width="1.8"/>
+<line x1="155" y1="240" x2="595" y2="795" stroke="#64748B" stroke-width="1.8"/>
+<line x1="155" y1="610" x2="295" y2="595" stroke="#64748B" stroke-width="1.8"/>
+<line x1="155" y1="590" x2="610" y2="155" stroke="#94A3B8" stroke-width="1.4"/>
+<line x1="1365" y1="260" x2="910" y2="145" stroke="#64748B" stroke-width="1.8"/>
+<line x1="1365" y1="260" x2="1200" y2="235" stroke="#64748B" stroke-width="1.8"/>
+<line x1="1365" y1="260" x2="1200" y2="340" stroke="#64748B" stroke-width="1.8"/>
+<line x1="1365" y1="260" x2="1200" y2="445" stroke="#64748B" stroke-width="1.8"/>
+<line x1="1365" y1="660" x2="1190" y2="695" stroke="#64748B" stroke-width="1.8"/>
+<line x1="1365" y1="660" x2="925" y2="795" stroke="#64748B" stroke-width="1.8"/>
+<line x1="1365" y1="625" x2="910" y2="155" stroke="#94A3B8" stroke-width="1.4"/>
+<line x1="455" y1="304" x2="465" y2="259" stroke="#16A34A" stroke-width="1.8" stroke-dasharray="6,4"/>
+<polygon points="465,259 461,267 469,267" fill="#16A34A" stroke="#16A34A" stroke-width="1"/>
+<line x1="580" y1="328" x2="682" y2="285" stroke="#16A34A" stroke-width="1.8" stroke-dasharray="6,4"/>
+<polygon points="682,285 674,281 674,289" fill="#16A34A" stroke="#16A34A" stroke-width="1"/>
+<line x1="682" y1="385" x2="580" y2="350" stroke="#0284C7" stroke-width="1.8" stroke-dasharray="6,4"/>
+<polygon points="580,350 588,346 588,354" fill="#0284C7" stroke="#0284C7" stroke-width="1"/>
+<line x1="585" y1="595" x2="680" y2="595" stroke="#0284C7" stroke-width="1.8" stroke-dasharray="6,4"/>
+<polygon points="680,595 672,591 672,599" fill="#0284C7" stroke="#0284C7" stroke-width="1"/>
+<ellipse cx="760" cy="145" rx="150" ry="32" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+<text x="760" y="141" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">UC-01 Авторизация</text>
+<text x="760" y="157" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">в системе</text>
+<ellipse cx="470" cy="225" rx="145" ry="34" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+<text x="470" y="221" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">UC-02 Поиск рейса</text>
+<text x="470" y="237" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">и свободных мест</text>
+<ellipse cx="440" cy="340" rx="145" ry="36" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+<text x="440" y="336" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">UC-03 Оформление</text>
+<text x="440" y="352" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">и продажа билета</text>
+<ellipse cx="815" cy="275" rx="135" ry="34" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+<text x="815" y="271" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">UC-04 Расчёт</text>
+<text x="815" y="287" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">стоимости и льгот</text>
+<ellipse cx="815" cy="395" rx="135" ry="34" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+<text x="815" y="391" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">UC-05 Бронирование</text>
+<text x="815" y="407" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">места на рейс</text>
+<ellipse cx="440" cy="455" rx="145" ry="34" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+<text x="440" y="451" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">UC-06 Оформление</text>
+<text x="440" y="467" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">возврата билета</text>
+<ellipse cx="440" cy="595" rx="145" ry="36" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+<text x="440" y="591" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">UC-07 Контроль посадки</text>
+<text x="440" y="607" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">по ведомости</text>
+<ellipse cx="820" cy="595" rx="140" ry="34" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+<text x="820" y="591" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">UC-08 Проверка</text>
+<text x="820" y="607" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">подлинности билета</text>
+<ellipse cx="1050" cy="235" rx="150" ry="34" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+<text x="1050" y="231" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">UC-09 Формирование</text>
+<text x="1050" y="247" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">расписания рейсов</text>
+<ellipse cx="1050" cy="340" rx="150" ry="34" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+<text x="1050" y="336" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">UC-10 Назначение</text>
+<text x="1050" y="352" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">перрона и автобуса</text>
+<ellipse cx="1050" cy="445" rx="150" ry="34" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+<text x="1050" y="441" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">UC-11 Фиксация</text>
+<text x="1050" y="457" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">отправления/прибытия</text>
+<ellipse cx="1035" cy="695" rx="155" ry="36" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="1035" y="691" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">UC-12 Ведение</text>
+<text x="1035" y="707" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">справочников и тарифов</text>
+<ellipse cx="760" cy="795" rx="165" ry="36" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="760" y="791" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">UC-13 Формирование</text>
+<text x="760" y="807" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">сменных и сводных отчётов</text>
+<text x="508" y="284" font-family="DejaVu Sans" font-size="11" font-weight="bold" fill="#15803D" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
+<text x="632" y="294" font-family="DejaVu Sans" font-size="11" font-weight="bold" fill="#15803D" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
+<text x="632" y="382" font-family="DejaVu Sans" font-size="11" font-weight="bold" fill="#0369A1" text-anchor="middle">&lt;&lt;extend&gt;&gt;</text>
+<text x="632" y="582" font-family="DejaVu Sans" font-size="11" font-weight="bold" fill="#0369A1" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
+</svg>

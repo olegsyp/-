@@ -61,9 +61,9 @@
   <ellipse cx="760" cy="275" rx="140" ry="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/>
   <text x="760" y="271" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">Проверка контрольных</text>
   <text x="760" y="289" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">соотношений</text>
-  <ellipse cx="760" cy="435" rx="140" ry="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/>
-  <text x="760" y="431" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">Фиксация замечаний</text>
-  <text x="760" y="449" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">и возврат на доработку</text>
+  <ellipse cx="1115" cy="390" rx="140" ry="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/>
+  <text x="1115" y="386" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">Фиксация замечаний</text>
+  <text x="1115" y="404" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">и возврат на доработку</text>
   <ellipse cx="1115" cy="140" rx="145" ry="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/>
   <text x="1115" y="136" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">Проверка и согласование</text>
   <text x="1115" y="154" font-family="DejaVu Sans" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">отчёта</text>
@@ -89,15 +89,15 @@
   <line x1="1385" y1="645" x2="1260" y2="560" stroke="#1e293b" stroke-width="2"/>
   <line x1="1385" y1="670" x2="1260" y2="690" stroke="#1e293b" stroke-width="2"/>
   <line x1="545" y1="210" x2="625" y2="178" stroke="#1e293b" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#open-arrow)"/>
-  <text x="580" y="180" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
+  <text x="580" y="168" font-family="DejaVu Sans" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
   <line x1="545" y1="238" x2="625" y2="266" stroke="#1e293b" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#open-arrow)"/>
-  <text x="580" y="270" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
+  <text x="580" y="284" font-family="DejaVu Sans" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
   <line x1="405" y1="401" x2="405" y2="364" stroke="#1e293b" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#open-arrow)"/>
   <text x="460" y="386" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">&lt;&lt;extend&gt;&gt;</text>
-  <line x1="835" y1="405" x2="1030" y2="170" stroke="#1e293b" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#open-arrow)"/>
-  <text x="965" y="305" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">&lt;&lt;extend&gt;&gt;</text>
+  <path d="M 975 390 L 935 390 L 935 140 L 970 140" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#open-arrow)"/>
+  <text x="935" y="340" font-family="DejaVu Sans" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">&lt;&lt;extend&gt;&gt;</text>
   <line x1="1115" y1="221" x2="1115" y2="174" stroke="#1e293b" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#open-arrow)"/>
   <text x="1172" y="202" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
-  <line x1="1035" y1="530" x2="825" y2="198" stroke="#1e293b" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#open-arrow)"/>
-  <text x="900" y="380" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
+  <line x1="1035" y1="530" x2="775" y2="199" stroke="#1e293b" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#open-arrow)"/>
+  <text x="845" y="425" font-family="DejaVu Sans" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
 </svg>

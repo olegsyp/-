@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="820" viewBox="0 0 1560 820">
+<rect x="0" y="0" width="1560" height="820" fill="#FFFFFF"/>
+<text x="780" y="34" font-family="DejaVu Sans" font-size="20" font-weight="bold" fill="#0F172A" text-anchor="middle">BPMN 2.0 (Часть 1): Планирование рейсов, продажа и возврат билетов</text>
+<rect x="40" y="55" width="1480" height="140" rx="4" ry="4" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<rect x="40" y="55" width="58" height="140" rx="0" ry="0" fill="#FFEDD5" stroke="#EA580C" stroke-width="2"/>
+<text x="69" y="118" font-family="DejaVu Sans" font-size="11" font-weight="bold" fill="#9A3412" text-anchor="middle">Пасса-</text>
+<text x="69" y="134" font-family="DejaVu Sans" font-size="11" font-weight="bold" fill="#9A3412" text-anchor="middle">жир</text>
+<rect x="40" y="225" width="1480" height="560" rx="4" ry="4" fill="#F8FAFC" stroke="#1E293B" stroke-width="2"/>
+<rect x="40" y="225" width="58" height="560" rx="0" ry="0" fill="#E2E8F0" stroke="#1E293B" stroke-width="2"/>
+<text x="69" y="480" font-family="DejaVu Sans" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">ИС</text>
+<text x="69" y="496" font-family="DejaVu Sans" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">авто-</text>
+<text x="69" y="512" font-family="DejaVu Sans" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">вок-</text>
+<text x="69" y="528" font-family="DejaVu Sans" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">зала</text>
+<rect x="98" y="225" width="1422" height="150" rx="0" ry="0" fill="#FEFCE8" stroke="#64748B" stroke-width="1.5"/>
+<rect x="98" y="225" width="92" height="150" rx="0" ry="0" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+<text x="144" y="305.0" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">Начальник</text>
+<rect x="98" y="375" width="1422" height="180" rx="0" ry="0" fill="#EFF6FF" stroke="#64748B" stroke-width="1.5"/>
+<rect x="98" y="375" width="92" height="180" rx="0" ry="0" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+<text x="144" y="470.0" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">Диспетчер</text>
+<rect x="98" y="555" width="1422" height="230" rx="0" ry="0" fill="#F0FDF4" stroke="#64748B" stroke-width="1.5"/>
+<rect x="98" y="555" width="92" height="230" rx="0" ry="0" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+<text x="144" y="675.0" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">Кассир</text>
+<ellipse cx="240" cy="120" rx="18" ry="18" fill="#DCFCE7" stroke="#16A34A" stroke-width="2.5"/>
+<text x="240" y="153" font-family="DejaVu Sans" font-size="11" font-weight="normal" fill="#334155" text-anchor="middle">Обращение</text>
+<text x="240" y="167" font-family="DejaVu Sans" font-size="11" font-weight="normal" fill="#334155" text-anchor="middle">на автовокзал</text>
+<rect x="340" y="92" width="180" height="56" rx="10" ry="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+<text x="430.0" y="116.0" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">Выбор маршрута,</text>
+<text x="430.0" y="132.0" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">даты и места</text>
+<rect x="960" y="92" width="180" height="56" rx="10" ry="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+<text x="1050.0" y="116.0" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">Оплата билета</text>
+<text x="1050.0" y="132.0" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">(карта / наличные)</text>
+<rect x="1240" y="92" width="200" height="56" rx="10" ry="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+<text x="1340.0" y="116.0" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">Получение билета</text>
+<text x="1340.0" y="132.0" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">или возврат средств</text>
+<line x1="258" y1="120" x2="340" y2="120" stroke="#EA580C" stroke-width="2"/>
+<polygon points="340,120 332,116 332,124" fill="#EA580C" stroke="#EA580C" stroke-width="1"/>
+<line x1="1140" y1="120" x2="1240" y2="120" stroke="#EA580C" stroke-width="2"/>
+<polygon points="1240,120 1232,116 1232,124" fill="#EA580C" stroke="#EA580C" stroke-width="1"/>
+<ellipse cx="240" cy="300" rx="18" ry="18" fill="#DCFCE7" stroke="#16A34A" stroke-width="2.5"/>
+<text x="240" y="333" font-family="DejaVu Sans" font-size="11" font-weight="normal" fill="#334155" text-anchor="middle">Начало смены</text>
+<rect x="330" y="270" width="210" height="58" rx="10" ry="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="435.0" y="295.0" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">Утверждение маршрутов</text>
+<text x="435.0" y="311.0" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">и тарифной сетки</text>
+<line x1="258" y1="300" x2="330" y2="300" stroke="#475569" stroke-width="2"/>
+<polygon points="330,300 322,296 322,304" fill="#475569" stroke="#475569" stroke-width="1"/>
+<rect x="330" y="435" width="210" height="60" rx="10" ry="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+<text x="435.0" y="461.0" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">Формирование суточного</text>
+<text x="435.0" y="477.0" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">расписания рейсов</text>
+<rect x="610" y="435" width="210" height="60" rx="10" ry="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+<text x="715.0" y="461.0" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">Назначение автобуса</text>
+<text x="715.0" y="477.0" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">и перрона (платформы)</text>
+<rect x="890" y="435" width="210" height="60" rx="10" ry="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+<text x="995.0" y="461.0" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">Открытие продажи</text>
+<text x="995.0" y="477.0" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">билетов в ИС</text>
+<line x1="435" y1="328" x2="435" y2="435" stroke="#475569" stroke-width="2"/>
+<polygon points="435,435 431,427 439,427" fill="#475569" stroke="#475569" stroke-width="1"/>
+<line x1="540" y1="465" x2="610" y2="465" stroke="#475569" stroke-width="2"/>
+<polygon points="610,465 602,461 602,469" fill="#475569" stroke="#475569" stroke-width="1"/>
+<line x1="820" y1="465" x2="890" y2="465" stroke="#475569" stroke-width="2"/>
+<polygon points="890,465 882,461 882,469" fill="#475569" stroke="#475569" stroke-width="1"/>
+<rect x="330" y="625" width="190" height="62" rx="10" ry="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+<text x="425.0" y="652.0" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">Поиск рейса и проверка</text>
+<text x="425.0" y="668.0" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">свободных мест в ИС</text>
+<polygon points="585,632 609,656 585,680 561,656" fill="#FEF3C7" stroke="#D97706" stroke-width="2.2"/>
+<text x="585" y="662" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#92400E" text-anchor="middle">X</text>
+<text x="585" y="695" font-family="DejaVu Sans" font-size="11" font-weight="bold" fill="#78350F" text-anchor="middle">Места есть?</text>
+<rect x="675" y="580" width="195" height="56" rx="10" ry="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+<text x="772.5" y="604.0" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">Расчёт стоимости</text>
+<text x="772.5" y="620.0" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">(льготы, багаж)</text>
+<rect x="675" y="695" width="195" height="56" rx="10" ry="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+<text x="772.5" y="719.0" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">Предложение другого</text>
+<text x="772.5" y="735.0" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">рейса / отмена</text>
+<rect x="940" y="580" width="200" height="60" rx="10" ry="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+<text x="1040.0" y="606.0" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">Регистрация билета в БД</text>
+<text x="1040.0" y="622.0" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">и печать чека</text>
+<rect x="1210" y="580" width="210" height="60" rx="10" ry="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+<text x="1315.0" y="606.0" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">Оформление возврата</text>
+<text x="1315.0" y="622.0" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">(при обращении до рейса)</text>
+<ellipse cx="1465" cy="610" rx="18" ry="18" fill="#FEE2E2" stroke="#DC2626" stroke-width="4"/>
+<text x="1465" y="643" font-family="DejaVu Sans" font-size="11" font-weight="normal" fill="#334155" text-anchor="middle">Переход</text>
+<text x="1465" y="657" font-family="DejaVu Sans" font-size="11" font-weight="normal" fill="#334155" text-anchor="middle">к посадке</text>
+<line x1="520" y1="656" x2="561" y2="656" stroke="#475569" stroke-width="2"/>
+<polygon points="561,656 553,652 553,660" fill="#475569" stroke="#475569" stroke-width="1"/>
+<polyline points="585,632 585,608 675,608" fill="none" stroke="#16A34A" stroke-width="2"/>
+<polygon points="675,608 667,604 667,612" fill="#16A34A" stroke="#16A34A" stroke-width="1"/>
+<text x="622" y="600" font-family="DejaVu Sans" font-size="12" font-weight="bold" fill="#16A34A" text-anchor="middle">Да</text>
+<polyline points="585,680 585,723 675,723" fill="none" stroke="#DC2626" stroke-width="2"/>
+<polygon points="675,723 667,719 667,727" fill="#DC2626" stroke="#DC2626" stroke-width="1"/>
+<text x="622" y="715" font-family="DejaVu Sans" font-size="12" font-weight="bold" fill="#DC2626" text-anchor="middle">Нет</text>
+<line x1="870" y1="608" x2="940" y2="608" stroke="#475569" stroke-width="2"/>
+<polygon points="940,608 932,604 932,612" fill="#475569" stroke="#475569" stroke-width="1"/>
+<line x1="1140" y1="608" x2="1210" y2="608" stroke="#475569" stroke-width="2"/>
+<polygon points="1210,608 1202,604 1202,612" fill="#475569" stroke="#475569" stroke-width="1"/>
+<line x1="1420" y1="610" x2="1447" y2="610" stroke="#475569" stroke-width="2"/>
+<polygon points="1447,610 1439,606 1439,614" fill="#475569" stroke="#475569" stroke-width="1"/>
+<polyline points="995,495 995,535 425,535 425,625" fill="none" stroke="#2563EB" stroke-width="1.8"/>
+<polygon points="425,625 421,617 429,617" fill="#2563EB" stroke="#2563EB" stroke-width="1"/>
+<line x1="430" y1="148" x2="430" y2="625" stroke="#EA580C" stroke-width="1.8" stroke-dasharray="6,4"/>
+<polygon points="430,625 426,617 434,617" fill="#EA580C" stroke="#EA580C" stroke-width="1"/>
+<line x1="1050" y1="148" x2="1050" y2="580" stroke="#EA580C" stroke-width="1.8" stroke-dasharray="6,4"/>
+<polygon points="1050,580 1046,572 1054,572" fill="#EA580C" stroke="#EA580C" stroke-width="1"/>
+<line x1="1315" y1="580" x2="1315" y2="148" stroke="#16A34A" stroke-width="1.8" stroke-dasharray="6,4"/>
+<polygon points="1315,148 1311,156 1319,156" fill="#16A34A" stroke="#16A34A" stroke-width="1"/>
+</svg>

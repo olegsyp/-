@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <uml:Model xmi:id="Model_BusStation" name="ИС Автовокзал">
+    <packagedElement xmi:type="uml:Package" xmi:id="Pkg_UseCase" name="Диаграмма прецедентов">
+      <packagedElement xmi:type="uml:Actor" xmi:id="Act_Cashier" name="Билетный кассир"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="Act_Dispatcher" name="Диспетчер"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="Act_Controller" name="Контролёр перрона"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="Act_Chief" name="Начальник автовокзала"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_01" name="UC-01 Авторизация в системе"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_02" name="UC-02 Поиск рейса и свободных мест"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_03" name="UC-03 Оформление и продажа билета"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_04" name="UC-04 Расчёт стоимости и льгот"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_05" name="UC-05 Бронирование места на рейс"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_06" name="UC-06 Оформление возврата билета"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_07" name="UC-07 Контроль посадки по ведомости"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_08" name="UC-08 Проверка подлинности билета"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_09" name="UC-09 Формирование расписания рейсов"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_10" name="UC-10 Назначение перрона и автобуса"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_11" name="UC-11 Фиксация отправления/прибытия"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_12" name="UC-12 Ведение справочников и тарифов"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_13" name="UC-13 Формирование сменных и сводных отчётов"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="Pkg_Class" name="Диаграмма классов">
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Route" name="Route"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Bus" name="Bus"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Platform" name="Platform"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Trip" name="Trip"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Ticket" name="Ticket"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Payment" name="Payment"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Employee" name="Employee"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_Passenger" name="Passenger"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="Cls_ShiftReport" name="ShiftReport"/>
+    </packagedElement>
+  </uml:Model>
+</xmi:XMI>

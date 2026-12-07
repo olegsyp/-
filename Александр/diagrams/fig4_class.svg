@@ -32,9 +32,9 @@
   <text x="1175" y="310" font-family="DejaVu Sans" font-size="13" font-weight="600" fill="#1e293b" text-anchor="middle">питает</text>
   <text x="1158" y="370" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">1..*</text>
   <text x="1158" y="256" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">0..*</text>
-  <path d="M 680 603 L 680 710" fill="none" stroke="#1e293b" stroke-width="2" marker-start="url(#comp)"/>
-  <text x="730" y="660" font-family="DejaVu Sans" font-size="13" font-weight="600" fill="#1e293b" text-anchor="middle">согласуется</text>
-  <text x="662" y="625" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">1</text>
+  <path d="M 680 617 L 680 710" fill="none" stroke="#1e293b" stroke-width="2" marker-start="url(#comp)"/>
+  <text x="730" y="665" font-family="DejaVu Sans" font-size="13" font-weight="600" fill="#1e293b" text-anchor="middle">согласуется</text>
+  <text x="660" y="642" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">1</text>
   <text x="660" y="696" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">1..*</text>
   <path d="M 490 238 L 490 790 L 520 790" fill="none" stroke="#1e293b" stroke-width="2"/>
   <text x="445" y="620" font-family="DejaVu Sans" font-size="13" font-weight="600" fill="#1e293b" text-anchor="middle">выполняет</text>
@@ -97,7 +97,7 @@
   <text x="1300" y="174" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#1e293b" text-anchor="start">- isClosed: bool</text>
   <text x="1300" y="204" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#0f172a" text-anchor="start">+ openPeriod()</text>
   <text x="1300" y="224" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#0f172a" text-anchor="start">+ closePeriod()</text>
-  <rect x="520" y="385" width="320" height="218" fill="#dbeafe" stroke="#1e40af" stroke-width="2"/>
+  <rect x="520" y="385" width="320" height="232" fill="#dbeafe" stroke="#1e40af" stroke-width="2"/>
   <rect x="520" y="385" width="320" height="34" fill="#93c5fd" stroke="#1e40af" stroke-width="2"/>
   <text x="680.0" y="408" font-family="DejaVu Sans" font-size="15.5" font-weight="700" fill="#0f172a" text-anchor="middle">ReportDocument</text>
   <line x1="520" y1="549" x2="840" y2="549" stroke="#1e40af" stroke-width="1.6"/>

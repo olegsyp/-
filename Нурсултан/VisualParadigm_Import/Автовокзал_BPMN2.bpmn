@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  id="Definitions_BusStation" targetNamespace="http://busstation.local/bpmn">
+  <bpmn:collaboration id="Collab_BusStation">
+    <bpmn:participant id="Part_Passenger" name="Пассажир" processRef="Proc_Passenger"/>
+    <bpmn:participant id="Part_IS" name="ИС автовокзала" processRef="Proc_IS"/>
+    <bpmn:messageFlow id="MF_Req" sourceRef="Task_SelectRoute" targetRef="Task_SearchSeats"/>
+    <bpmn:messageFlow id="MF_Pay" sourceRef="Task_PayTicket" targetRef="Task_IssueTicket"/>
+    <bpmn:messageFlow id="MF_Ticket" sourceRef="Task_IssueTicket" targetRef="Task_GetTicket"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Proc_Passenger" isExecutable="false">
+    <bpmn:startEvent id="Start_Pass" name="Обращение на автовокзал"/>
+    <bpmn:task id="Task_SelectRoute" name="Выбор маршрута, даты и места"/>
+    <bpmn:task id="Task_PayTicket" name="Оплата билета"/>
+    <bpmn:task id="Task_GetTicket" name="Получение билета"/>
+    <bpmn:sequenceFlow id="SF_P1" sourceRef="Start_Pass" targetRef="Task_SelectRoute"/>
+    <bpmn:sequenceFlow id="SF_P2" sourceRef="Task_SelectRoute" targetRef="Task_PayTicket"/>
+    <bpmn:sequenceFlow id="SF_P3" sourceRef="Task_PayTicket" targetRef="Task_GetTicket"/>
+  </bpmn:process>
+  <bpmn:process id="Proc_IS" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_IS">
+      <bpmn:lane id="Lane_Chief" name="Начальник автовокзала"><bpmn:flowNodeRef>Start_Shift</bpmn:flowNodeRef><bpmn:flowNodeRef>Task_ApproveTariffs</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="Lane_Disp" name="Диспетчер"><bpmn:flowNodeRef>Task_Schedule</bpmn:flowNodeRef><bpmn:flowNodeRef>Task_AssignPlatform</bpmn:flowNodeRef><bpmn:flowNodeRef>Task_RecordDeparture</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="Lane_Cashier" name="Билетный кассир"><bpmn:flowNodeRef>Task_SearchSeats</bpmn:flowNodeRef><bpmn:flowNodeRef>GW_Seats</bpmn:flowNodeRef><bpmn:flowNodeRef>Task_CalcFare</bpmn:flowNodeRef><bpmn:flowNodeRef>Task_IssueTicket</bpmn:flowNodeRef><bpmn:flowNodeRef>Task_CloseShift</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="Lane_Controller" name="Контролёр перрона"><bpmn:flowNodeRef>Task_CheckBoarding</bpmn:flowNodeRef><bpmn:flowNodeRef>End_Shift</bpmn:flowNodeRef></bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_Shift" name="Начало смены"/>
+    <bpmn:task id="Task_ApproveTariffs" name="Утверждение маршрутов и тарифов"/>
+    <bpmn:task id="Task_Schedule" name="Формирование расписания рейсов"/>
+    <bpmn:task id="Task_AssignPlatform" name="Назначение перрона и автобуса"/>
+    <bpmn:task id="Task_SearchSeats" name="Поиск рейса и свободных мест"/>
+    <bpmn:exclusiveGateway id="GW_Seats" name="Места есть?"/>
+    <bpmn:task id="Task_CalcFare" name="Расчёт стоимости и льгот"/>
+    <bpmn:task id="Task_IssueTicket" name="Регистрация билета в БД"/>
+    <bpmn:task id="Task_CheckBoarding" name="Проверка билетов и посадка"/>
+    <bpmn:task id="Task_RecordDeparture" name="Фиксация отправления рейса"/>
+    <bpmn:task id="Task_CloseShift" name="Закрытие смены и отчёт"/>
+    <bpmn:endEvent id="End_Shift" name="Конец смены"/>
+    <bpmn:sequenceFlow id="SF_1" sourceRef="Start_Shift" targetRef="Task_ApproveTariffs"/>
+    <bpmn:sequenceFlow id="SF_2" sourceRef="Task_ApproveTariffs" targetRef="Task_Schedule"/>
+    <bpmn:sequenceFlow id="SF_3" sourceRef="Task_Schedule" targetRef="Task_AssignPlatform"/>
+    <bpmn:sequenceFlow id="SF_4" sourceRef="Task_AssignPlatform" targetRef="Task_SearchSeats"/>
+    <bpmn:sequenceFlow id="SF_5" sourceRef="Task_SearchSeats" targetRef="GW_Seats"/>
+    <bpmn:sequenceFlow id="SF_6" name="Да" sourceRef="GW_Seats" targetRef="Task_CalcFare"/>
+    <bpmn:sequenceFlow id="SF_7" sourceRef="Task_CalcFare" targetRef="Task_IssueTicket"/>
+    <bpmn:sequenceFlow id="SF_8" sourceRef="Task_IssueTicket" targetRef="Task_CheckBoarding"/>
+    <bpmn:sequenceFlow id="SF_9" sourceRef="Task_CheckBoarding" targetRef="Task_RecordDeparture"/>
+    <bpmn:sequenceFlow id="SF_10" sourceRef="Task_RecordDeparture" targetRef="Task_CloseShift"/>
+    <bpmn:sequenceFlow id="SF_11" sourceRef="Task_CloseShift" targetRef="End_Shift"/>
+  </bpmn:process>
+</bpmn:definitions>

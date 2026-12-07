@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1520" viewBox="0 0 2200 1520">
+<rect x="0" y="0" width="2200" height="1520" fill="#FFFFFF"/>
+<text x="1100" y="42" font-family="DejaVu Sans" font-size="26" font-weight="bold" fill="#0F172A" text-anchor="middle">Концептуальная модель БД в нотации Питера Чена (3НФ, 7 сущностей)</text>
+<line x1="330" y1="260" x2="580" y2="260" stroke="#15803D" stroke-width="2.4"/>
+<line x1="580" y1="260" x2="830" y2="260" stroke="#15803D" stroke-width="2.4"/>
+<text x="437.0" y="248.0" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#B91C1C" text-anchor="middle">1</text>
+<text x="723.0" y="248.0" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#B91C1C" text-anchor="middle">N</text>
+<line x1="330" y1="740" x2="580" y2="740" stroke="#15803D" stroke-width="2.4"/>
+<line x1="580" y1="740" x2="830" y2="740" stroke="#15803D" stroke-width="2.4"/>
+<text x="437.0" y="728.0" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#B91C1C" text-anchor="middle">1</text>
+<text x="723.0" y="728.0" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#B91C1C" text-anchor="middle">N</text>
+<line x1="330" y1="1220" x2="520" y2="1020" stroke="#15803D" stroke-width="2.4"/>
+<line x1="520" y1="1020" x2="830" y2="740" stroke="#15803D" stroke-width="2.4"/>
+<text x="407.0" y="1108.0" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#B91C1C" text-anchor="middle">1</text>
+<text x="693.0" y="868.0" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#B91C1C" text-anchor="middle">N</text>
+<line x1="830" y1="260" x2="830" y2="500" stroke="#15803D" stroke-width="2.4"/>
+<line x1="830" y1="500" x2="830" y2="740" stroke="#15803D" stroke-width="2.4"/>
+<text x="812.0" y="368.0" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#B91C1C" text-anchor="middle">1</text>
+<text x="848.0" y="608.0" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#B91C1C" text-anchor="middle">N</text>
+<line x1="830" y1="260" x2="1130" y2="500" stroke="#15803D" stroke-width="2.4"/>
+<line x1="1130" y1="500" x2="1430" y2="740" stroke="#15803D" stroke-width="2.4"/>
+<text x="962.0" y="368.0" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#B91C1C" text-anchor="middle">1</text>
+<text x="1298.0" y="608.0" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#B91C1C" text-anchor="middle">N</text>
+<line x1="830" y1="740" x2="1130" y2="740" stroke="#15803D" stroke-width="2.4"/>
+<line x1="1130" y1="740" x2="1430" y2="740" stroke="#15803D" stroke-width="2.4"/>
+<text x="962.0" y="728.0" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#B91C1C" text-anchor="middle">1</text>
+<text x="1298.0" y="728.0" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#B91C1C" text-anchor="middle">N</text>
+<line x1="1430" y1="260" x2="1430" y2="500" stroke="#15803D" stroke-width="2.4"/>
+<line x1="1430" y1="500" x2="1430" y2="740" stroke="#15803D" stroke-width="2.4"/>
+<text x="1412.0" y="368.0" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#B91C1C" text-anchor="middle">1</text>
+<text x="1448.0" y="608.0" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#B91C1C" text-anchor="middle">N</text>
+<line x1="330" y1="260" x2="140" y2="130" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="330" y1="260" x2="330" y2="120" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="330" y1="260" x2="520" y2="130" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="330" y1="260" x2="140" y2="390" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="830" y1="260" x2="680" y2="120" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="830" y1="260" x2="880" y2="120" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="830" y1="260" x2="1070" y2="130" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="830" y1="260" x2="1070" y2="210" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="830" y1="260" x2="680" y2="380" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="1430" y1="260" x2="1280" y2="120" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="1430" y1="260" x2="1480" y2="120" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="1430" y1="260" x2="1680" y2="140" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="1430" y1="260" x2="1680" y2="240" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="1430" y1="260" x2="1680" y2="340" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="330" y1="740" x2="130" y2="610" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="330" y1="740" x2="330" y2="600" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="330" y1="740" x2="130" y2="700" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="330" y1="740" x2="130" y2="790" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="330" y1="740" x2="130" y2="880" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="330" y1="740" x2="330" y2="880" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="330" y1="1220" x2="130" y2="1100" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="330" y1="1220" x2="330" y2="1080" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="330" y1="1220" x2="130" y2="1220" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="330" y1="1220" x2="130" y2="1340" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="330" y1="1220" x2="330" y2="1360" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="330" y1="1220" x2="520" y2="1340" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="830" y1="740" x2="710" y2="910" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="830" y1="740" x2="950" y2="910" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="830" y1="740" x2="710" y2="1010" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="830" y1="740" x2="950" y2="1010" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="830" y1="740" x2="710" y2="1110" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="830" y1="740" x2="950" y2="1110" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="830" y1="740" x2="710" y2="1210" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="830" y1="740" x2="950" y2="1210" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="1430" y1="740" x2="1660" y2="600" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="1430" y1="740" x2="1900" y2="600" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="1430" y1="740" x2="1660" y2="690" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="1430" y1="740" x2="1900" y2="690" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="1430" y1="740" x2="1660" y2="780" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="1430" y1="740" x2="1900" y2="780" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="1430" y1="740" x2="1660" y2="870" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="1430" y1="740" x2="1900" y2="870" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="1430" y1="740" x2="1660" y2="960" stroke="#94A3B8" stroke-width="1.5"/>
+<line x1="1430" y1="740" x2="1900" y2="960" stroke="#94A3B8" stroke-width="1.5"/>
+<polygon points="580,224 656,260 580,296 504,260" fill="#DCFCE7" stroke="#15803D" stroke-width="2.4"/>
+<text x="580" y="265" font-family="DejaVu Sans" font-size="12.5" font-weight="bold" fill="#14532D" text-anchor="middle">занимает</text>
+<polygon points="580,704 656,740 580,776 504,740" fill="#DCFCE7" stroke="#15803D" stroke-width="2.4"/>
+<text x="580" y="745" font-family="DejaVu Sans" font-size="12.5" font-weight="bold" fill="#14532D" text-anchor="middle">следует по</text>
+<polygon points="520,984 596,1020 520,1056 444,1020" fill="#DCFCE7" stroke="#15803D" stroke-width="2.4"/>
+<text x="520" y="1025" font-family="DejaVu Sans" font-size="12.5" font-weight="bold" fill="#14532D" text-anchor="middle">обслуживает</text>
+<polygon points="830,464 906,500 830,536 754,500" fill="#DCFCE7" stroke="#15803D" stroke-width="2.4"/>
+<text x="830" y="505" font-family="DejaVu Sans" font-size="12.5" font-weight="bold" fill="#14532D" text-anchor="middle">формирует</text>
+<polygon points="1130,464 1206,500 1130,536 1054,500" fill="#DCFCE7" stroke="#15803D" stroke-width="2.4"/>
+<text x="1130" y="505" font-family="DejaVu Sans" font-size="12.5" font-weight="bold" fill="#14532D" text-anchor="middle">оформляет</text>
+<polygon points="1130,704 1206,740 1130,776 1054,740" fill="#DCFCE7" stroke="#15803D" stroke-width="2.4"/>
+<text x="1130" y="745" font-family="DejaVu Sans" font-size="12.5" font-weight="bold" fill="#14532D" text-anchor="middle">включает</text>
+<polygon points="1430,464 1506,500 1430,536 1354,500" fill="#DCFCE7" stroke="#15803D" stroke-width="2.4"/>
+<text x="1430" y="505" font-family="DejaVu Sans" font-size="12.5" font-weight="bold" fill="#14532D" text-anchor="middle">покупает</text>
+<ellipse cx="140" cy="130" rx="84" ry="22" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="140" y="135" font-family="DejaVu Sans" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="middle">position_id (PK)</text>
+<line x1="92" y1="139" x2="188" y2="139" stroke="#92400E" stroke-width="1.5"/>
+<ellipse cx="330" cy="120" rx="84" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+<text x="330" y="125" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">title</text>
+<ellipse cx="520" cy="130" rx="84" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+<text x="520" y="135" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">access_level</text>
+<ellipse cx="140" cy="390" rx="84" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+<text x="140" y="395" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">base_salary</text>
+<ellipse cx="680" cy="120" rx="84" ry="22" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="680" y="125" font-family="DejaVu Sans" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="middle">employee_id (PK)</text>
+<line x1="632" y1="129" x2="728" y2="129" stroke="#92400E" stroke-width="1.5"/>
+<ellipse cx="880" cy="120" rx="84" ry="22" fill="#E0E7FF" stroke="#4338CA" stroke-width="2"/>
+<text x="880" y="125" font-family="DejaVu Sans" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="middle">position_id (FK)</text>
+<ellipse cx="1070" cy="130" rx="84" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+<text x="1070" y="135" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">full_name</text>
+<ellipse cx="1070" cy="210" rx="84" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+<text x="1070" y="215" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">login</text>
+<ellipse cx="680" cy="380" rx="84" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+<text x="680" y="385" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">phone</text>
+<ellipse cx="1280" cy="120" rx="84" ry="22" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="1280" y="125" font-family="DejaVu Sans" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="middle">passenger_id (PK)</text>
+<line x1="1232" y1="129" x2="1328" y2="129" stroke="#92400E" stroke-width="1.5"/>
+<ellipse cx="1480" cy="120" rx="84" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+<text x="1480" y="125" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">full_name</text>
+<ellipse cx="1680" cy="140" rx="84" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+<text x="1680" y="145" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">document_number</text>
+<ellipse cx="1680" cy="240" rx="84" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+<text x="1680" y="245" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">phone</text>
+<ellipse cx="1680" cy="340" rx="84" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+<text x="1680" y="345" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">benefit_category</text>
+<ellipse cx="130" cy="610" rx="84" ry="22" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="130" y="615" font-family="DejaVu Sans" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="middle">route_id (PK)</text>
+<line x1="82" y1="619" x2="178" y2="619" stroke="#92400E" stroke-width="1.5"/>
+<ellipse cx="330" cy="600" rx="84" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+<text x="330" y="605" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">route_number</text>
+<ellipse cx="130" cy="700" rx="84" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+<text x="130" y="705" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">departure_point</text>
+<ellipse cx="130" cy="790" rx="84" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+<text x="130" y="795" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">arrival_point</text>
+<ellipse cx="130" cy="880" rx="84" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+<text x="130" y="885" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">distance_km</text>
+<ellipse cx="330" cy="880" rx="84" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+<text x="330" y="885" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">base_fare</text>
+<ellipse cx="130" cy="1100" rx="84" ry="22" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="130" y="1105" font-family="DejaVu Sans" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="middle">bus_id (PK)</text>
+<line x1="82" y1="1109" x2="178" y2="1109" stroke="#92400E" stroke-width="1.5"/>
+<ellipse cx="330" cy="1080" rx="84" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+<text x="330" y="1085" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">plate_number</text>
+<ellipse cx="130" cy="1220" rx="84" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+<text x="130" y="1225" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">model</text>
+<ellipse cx="130" cy="1340" rx="84" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+<text x="130" y="1345" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">seat_capacity</text>
+<ellipse cx="330" cy="1360" rx="84" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+<text x="330" y="1365" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">carrier_name</text>
+<ellipse cx="520" cy="1340" rx="84" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+<text x="520" y="1345" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">status</text>
+<ellipse cx="710" cy="910" rx="84" ry="22" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="710" y="915" font-family="DejaVu Sans" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="middle">trip_id (PK)</text>
+<line x1="662" y1="919" x2="758" y2="919" stroke="#92400E" stroke-width="1.5"/>
+<ellipse cx="950" cy="910" rx="84" ry="22" fill="#E0E7FF" stroke="#4338CA" stroke-width="2"/>
+<text x="950" y="915" font-family="DejaVu Sans" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="middle">route_id (FK)</text>
+<ellipse cx="710" cy="1010" rx="84" ry="22" fill="#E0E7FF" stroke="#4338CA" stroke-width="2"/>
+<text x="710" y="1015" font-family="DejaVu Sans" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="middle">bus_id (FK)</text>
+<ellipse cx="950" cy="1010" rx="84" ry="22" fill="#E0E7FF" stroke="#4338CA" stroke-width="2"/>
+<text x="950" y="1015" font-family="DejaVu Sans" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="middle">dispatcher_id (FK)</text>
+<ellipse cx="710" cy="1110" rx="84" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+<text x="710" y="1115" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">platform_number</text>
+<ellipse cx="950" cy="1110" rx="84" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+<text x="950" y="1115" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">departure_dt</text>
+<ellipse cx="710" cy="1210" rx="84" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+<text x="710" y="1215" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">arrival_dt</text>
+<ellipse cx="950" cy="1210" rx="84" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+<text x="950" y="1215" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">status</text>
+<ellipse cx="1660" cy="600" rx="84" ry="22" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="1660" y="605" font-family="DejaVu Sans" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="middle">ticket_id (PK)</text>
+<line x1="1612" y1="609" x2="1708" y2="609" stroke="#92400E" stroke-width="1.5"/>
+<ellipse cx="1900" cy="600" rx="84" ry="22" fill="#E0E7FF" stroke="#4338CA" stroke-width="2"/>
+<text x="1900" y="605" font-family="DejaVu Sans" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="middle">trip_id (FK)</text>
+<ellipse cx="1660" cy="690" rx="84" ry="22" fill="#E0E7FF" stroke="#4338CA" stroke-width="2"/>
+<text x="1660" y="695" font-family="DejaVu Sans" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="middle">passenger_id (FK)</text>
+<ellipse cx="1900" cy="690" rx="84" ry="22" fill="#E0E7FF" stroke="#4338CA" stroke-width="2"/>
+<text x="1900" y="695" font-family="DejaVu Sans" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="middle">cashier_id (FK)</text>
+<ellipse cx="1660" cy="780" rx="84" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+<text x="1660" y="785" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">seat_number</text>
+<ellipse cx="1900" cy="780" rx="84" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+<text x="1900" y="785" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">fare_amount</text>
+<ellipse cx="1660" cy="870" rx="84" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+<text x="1660" y="875" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">baggage_places</text>
+<ellipse cx="1900" cy="870" rx="84" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+<text x="1900" y="875" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">payment_method</text>
+<ellipse cx="1660" cy="960" rx="84" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+<text x="1660" y="965" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">sold_at</text>
+<ellipse cx="1900" cy="960" rx="84" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+<text x="1900" y="965" font-family="DejaVu Sans" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="middle">status</text>
+<rect x="225.0" y="232.0" width="210" height="56" rx="4" ry="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="3"/>
+<text x="330" y="266" font-family="DejaVu Sans" font-size="16" font-weight="bold" fill="#0F172A" text-anchor="middle">ДОЛЖНОСТЬ (position)</text>
+<rect x="720.0" y="232.0" width="220" height="56" rx="4" ry="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="3"/>
+<text x="830" y="266" font-family="DejaVu Sans" font-size="16" font-weight="bold" fill="#0F172A" text-anchor="middle">СОТРУДНИК (employee)</text>
+<rect x="225.0" y="712.0" width="210" height="56" rx="4" ry="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="3"/>
+<text x="330" y="746" font-family="DejaVu Sans" font-size="16" font-weight="bold" fill="#0F172A" text-anchor="middle">МАРШРУТ (route)</text>
+<rect x="225.0" y="1192.0" width="210" height="56" rx="4" ry="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="3"/>
+<text x="330" y="1226" font-family="DejaVu Sans" font-size="16" font-weight="bold" fill="#0F172A" text-anchor="middle">АВТОБУС (bus)</text>
+<rect x="725.0" y="712.0" width="210" height="56" rx="4" ry="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="3"/>
+<text x="830" y="746" font-family="DejaVu Sans" font-size="16" font-weight="bold" fill="#0F172A" text-anchor="middle">РЕЙС (trip)</text>
+<rect x="1325.0" y="712.0" width="210" height="56" rx="4" ry="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="3"/>
+<text x="1430" y="746" font-family="DejaVu Sans" font-size="16" font-weight="bold" fill="#0F172A" text-anchor="middle">БИЛЕТ (ticket)</text>
+<rect x="1320.0" y="232.0" width="220" height="56" rx="4" ry="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="3"/>
+<text x="1430" y="266" font-family="DejaVu Sans" font-size="16" font-weight="bold" fill="#0F172A" text-anchor="middle">ПАССАЖИР (passenger)</text>
+</svg>
