@@ -1,0 +1,61 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f4f6f9;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header, footer {
+  background: #1f3b5c;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+footer {
+  margin-top: auto;
+}
+
+main {
+  width: 90%;
+  max-width: 750px;
+  margin: 20px auto;
+  padding: 20px;
+  background: white;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 8px;
+}
+
+th {
+  background: #e8eef5;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  box-sizing: border-box;
+}
+
+button {
+  margin-top: 15px;
+  background: #1f3b5c;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
