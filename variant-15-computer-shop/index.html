@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Магазин компьютерной техники</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Магазин компьютерной техники</h1>
+    <p>Оформление заявки на покупку компьютерной техники</p>
+  </header>
+
+  <main>
+    <h2>Заявки</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Имя клиента</th>
+          <th>Устройство</th>
+          <th>Количество устройств</th>
+          <th>Дата получения</th>
+          <th>Электронная почта</th>
+        </tr>
+      </thead>
+      <tbody id="table-body">
+        <tr>
+          <td>Иван</td>
+          <td>Ноутбук</td>
+          <td>1</td>
+          <td>2026-12-20</td>
+          <td>ivan@mail.ru</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Новая заявка</h2>
+    <form id="form">
+      <label>Имя клиента:</label>
+      <input type="text" id="name" required>
+
+      <label>Устройство:</label>
+      <select id="device">
+        <option value="Ноутбук">Ноутбук</option>
+        <option value="Монитор">Монитор</option>
+        <option value="Клавиатура">Клавиатура</option>
+        <option value="Мышь">Мышь</option>
+      </select>
+
+      <label>Количество устройств:</label>
+      <input type="number" id="count" min="1" value="1" required>
+
+      <label>Дата получения:</label>
+      <input type="date" id="date" required>
+
+      <label>Электронная почта:</label>
+      <input type="email" id="email" required>
+
+      <button type="submit">Добавить</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>Магазин компьютерной техники, 2026</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
